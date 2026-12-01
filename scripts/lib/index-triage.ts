@@ -23,10 +23,8 @@ export type UrlFacts = {
   /** URL検査スナップショットで「登録」だった回数 / 取得回数 */
   indexedSnapshots: number;
   totalSnapshots: number;
-  /** 直近90日の日次スナップショット（各28日集計）の表示回数の最大値 */
+  /** 直近90日分の日次スナップショット（各28日集計）の表示回数の最大値 */
   maxImpressions90d: number;
-  /** 最新スナップショット（28日）の表示回数 */
-  currentImpressions: number;
   /** 本文の文字数（空白除く、MDXタグ込み） */
   chars: number;
   /** 他の記事本文からのリンク元記事数（ナビ・関連記事枠は含まない） */
@@ -66,6 +64,8 @@ export type Triage = UrlFacts & {
   action: Action;
   reason: string;
   target?: string;
+  /** 統合先のURL検査の状態 */
+  targetState?: string;
 };
 
 export function isIndexed(f: Pick<UrlFacts, "coverageState">): boolean {
@@ -104,7 +104,7 @@ export function classify(
   const errors = validateGroups(groups);
   if (errors.length) throw new Error(`トピックグループの定義が不正です:\n${errors.join("\n")}`);
 
-  const known = new Set(facts.map((f) => f.path));
+  const byPath = new Map(facts.map((f) => [f.path, f]));
   const groupOf = new Map<string, TopicGroup>();
   const keepers = new Set<string>();
   for (const g of groups) {
@@ -125,14 +125,19 @@ export function classify(
           reason: `「${g.topic}」で ${g.keeper} と重複するが、直近90日に最大${f.maxImpressions90d}表示の需要があるため統合より再登録を優先`,
         };
       }
-      if (!known.has(g.keeper)) {
+      const keeper = byPath.get(g.keeper);
+      if (!keeper) {
         return { ...f, action: "expand", reason: `統合先 ${g.keeper} が記事一覧に無いため保留（定義を見直す）` };
       }
+      const notes = [`「${g.topic}」が重複（${g.evidence}）`, `直近90日の表示は最大${f.maxImpressions90d}`];
+      if (f.indexedSnapshots > 0) notes.push(`過去に登録あり（${history}）。統合で評価を統合先へ寄せる`);
+      if (!isIndexed(keeper)) notes.push("統合先も未登録のため、統合先の強化とセットで行う");
       return {
         ...f,
         action: "consolidate",
         target: g.keeper,
-        reason: `「${g.topic}」が重複（${g.evidence}）。直近90日の表示は最大${f.maxImpressions90d}`,
+        targetState: keeper.coverageState,
+        reason: notes.join("。"),
       };
     }
 
@@ -153,11 +158,11 @@ export function classify(
     }
 
     const why: string[] = [];
-    if (keepers.has(f.path)) why.push("統合先（ハブ）");
     if (f.inboundBodyLinks >= t.hubInboundLinks) why.push(`本文から${f.inboundBodyLinks}記事がリンク`);
     if (f.chars >= t.thinChars) why.push(`本文${f.chars}字`);
     if (f.indexedSnapshots > 0) why.push(history);
-    return { ...f, action: "expand", reason: `重複が無い単独トピック。${why.join("、") || "条件に該当なし"}` };
+    const head = keepers.has(f.path) ? "重複記事の統合先（ハブ）" : "重複が無い単独トピック";
+    return { ...f, action: "expand", reason: why.length ? `${head}。${why.join("、")}` : head };
   });
 }
 
@@ -202,6 +207,10 @@ function shortState(s: string): string {
   return STATE_SHORT[s] ?? s;
 }
 
+function cell(s: string): string {
+  return s.replace(/\|/g, "／");
+}
+
 function row(r: Triage, withTarget: boolean): string {
   const cells = [
     `\`${r.path}\``,
@@ -211,8 +220,11 @@ function row(r: Triage, withTarget: boolean): string {
     String(r.chars),
     String(r.inboundBodyLinks),
   ];
-  if (withTarget) cells.push(r.target ? `\`${r.target}\`` : "—");
-  cells.push(r.reason.replace(/\|/g, "／"));
+  if (withTarget) {
+    cells.push(r.target ? `\`${r.target}\`` : "—");
+    cells.push(r.targetState ? shortState(r.targetState) : "—");
+  }
+  cells.push(cell(r.reason));
   return `| ${cells.join(" | ")} |`;
 }
 
@@ -237,7 +249,7 @@ export function renderTriage(input: RenderInput): string {
   const c = countBy(rows);
   const nonArticleUnindexed = input.nonArticle.filter((n) => n.coverageState !== INDEXED);
   const header = "| URL | 状態 | 登録履歴 | 90日最大表示 | 文字数 | 被リンク | 理由 |\n|---|---|---|---|---|---|---|";
-  const headerT = "| URL | 状態 | 登録履歴 | 90日最大表示 | 文字数 | 被リンク | 統合先 | 理由 |\n|---|---|---|---|---|---|---|---|";
+  const headerT = "| URL | 状態 | 登録履歴 | 90日最大表示 | 文字数 | 被リンク | 統合先 | 統合先の状態 | 理由 |\n|---|---|---|---|---|---|---|---|---|";
   const section = (a: Action) => {
     const list = notIndexed.filter((r) => r.action === a);
     if (!list.length) return "（該当なし）";
@@ -258,7 +270,8 @@ export function renderTriage(input: RenderInput): string {
 
 ## データ
 - URL検査：\`${input.coverageFile}\`（取得 ${input.coverageFetchedAt}）と、それ以前の全スナップショット（登録履歴）
-- 表示回数：GSC日次スナップショット ${input.gscFrom}〜${input.gscTo} の各28日集計の最大値（推定ではなく実測だが、28日窓の最大なので合計値ではない）
+- 表示回数：GSC日次スナップショット ${input.gscFrom}〜${input.gscTo}（直近90日分）の各28日集計の最大値。実測だが28日窓の最大なので合計値ではなく、対象期間は実質 約118日
+- 登録履歴：URL検査スナップショットで「登録」だった回数／取得回数。8月初旬は数日おきに取得しているため、回数＝週数ではない
 - 文字数：MDX本文の空白を除いた文字数（コンポーネントのタグも含む）
 - 被リンク：他の記事の**本文**からリンクしている記事の数。ヘッダー・関連記事枠・国別ハブページからのリンクは含まない
 ${input.missingFromCoverage.length ? `- URL検査と記事が一致しないURL：${input.missingFromCoverage.map((p) => `\`${p}\``).join("、")}\n` : ""}
@@ -293,6 +306,6 @@ ${section("expand")}
 ## 重複トピックの定義
 | トピック | 残す記事 | 寄せる記事 | 根拠 |
 |---|---|---|---|
-${input.groups.map((g) => `| ${g.topic} | \`${g.keeper}\` | ${g.members.map((m) => `\`${m}\``).join("<br>")} | ${g.evidence} |`).join("\n")}
+${input.groups.map((g) => `| ${cell(g.topic)} | \`${g.keeper}\` | ${g.members.map((m) => `\`${m}\``).join("<br>")} | ${cell(g.evidence)} |`).join("\n")}
 ${nonArticleUnindexed.length ? `\n## 記事以外の未登録URL\n${nonArticleUnindexed.map((n) => `- \`${n.path}\`：${n.coverageState}`).join("\n")}\n` : ""}`;
 }

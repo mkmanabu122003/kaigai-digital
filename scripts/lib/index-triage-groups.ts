@@ -2,7 +2,8 @@ import type { TopicGroup } from "./index-triage";
 
 /**
  * 同じ検索意図の記事のまとまり（2026-12-01、タイトルと本文の見出しを読んで判断）。
- * keeper は登録済み・登録履歴あり・本文が厚い順で選んだ。
+ * keeper は、登録済みの記事があればそれを、無ければ国・テーマのハブ記事か本文の厚い記事を選んだ（未登録の keeper もある）。
+ * 検索意図が明確に違うもの（ChatGPT・Zoom、eSIMの設定手順、中国専用eSIM、クレカの枚数・赴任者向けカード）はグループに入れていない。
  * ここを変えたら再実行して一覧を更新する。
  */
 export const TOPIC_GROUPS: TopicGroup[] = [
@@ -32,28 +33,14 @@ export const TOPIC_GROUPS: TopicGroup[] = [
       "/china/map-apps",
       "/china/instagram-twitter-vpn",
       "/china/youtube-chiebukuro",
-      "/china/chatgpt-vpn",
-      "/china/zoom-teams",
     ],
-    evidence: "ハブの「使えないアプリ一覧と対策」が各アプリを扱っている。各記事は2,100〜3,300字で一度も登録されていない",
-  },
-  {
-    topic: "海外eSIMの選び方・設定",
-    keeper: "/compare/best-esim",
-    members: ["/china/esim-comparison", "/guide/esim-setup-chiebukuro"],
-    evidence: "比較LP（登録済み）と同じeSIM比較・設定の話題。8月の統廃合案でも同じ判断",
+    evidence: "ハブの「使えないアプリ一覧と対策」がGoogle・地図・SNS・YouTubeを扱っている。各記事は2,100〜3,300字で一度も登録されていない",
   },
   {
     topic: "海外送金の手数料",
     keeper: "/compare/overseas-remittance",
     members: ["/guide/overseas-remittance-chiebukuro"],
     evidence: "どちらも海外送金の手数料比較。比較LPは登録済み",
-  },
-  {
-    topic: "海外で使うクレジットカード",
-    keeper: "/guide/travel-insurance-credit-card-chiebukuro",
-    members: ["/guide/how-many-cards-chiebukuro", "/guide/expat-credit-card-chiebukuro"],
-    evidence: "クレカの選び方・枚数・付帯保険が重なる。keeper は登録済みで表示が多い",
   },
   {
     topic: "海外のフリーWi-Fiの安全性",

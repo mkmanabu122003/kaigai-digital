@@ -24,8 +24,13 @@ type CoverageRow = { url: string; coverageState: string; lastCrawlTime: string |
 type CoverageFile = { fetchedAt: string; total: number; rows: CoverageRow[] };
 
 function toPath(url: string): string {
-  const p = url.replace(SITE, "").replace(/\/+$/, "");
-  return p || "/";
+  let p = url;
+  try {
+    p = new URL(url, SITE).pathname;
+  } catch {
+    // URLとして読めなければそのまま扱う
+  }
+  return p.replace(/\/+$/, "") || "/";
 }
 
 function listJson(dir: string): string[] {
@@ -80,13 +85,13 @@ function main() {
   }
 
   const dailyFiles = listJson(DAILY_DIR);
+  if (!dailyFiles.length) throw new Error("reports/data に日次スナップショットがありません");
   const latestDaily = dailyFiles[dailyFiles.length - 1];
   const cutoff = new Date(new Date(latestDaily.replace(".json", "")).getTime() - 90 * 86400000)
     .toISOString()
     .slice(0, 10);
-  const recent = dailyFiles.filter((f) => f.replace(".json", "") >= cutoff);
+  const recent = dailyFiles.filter((f) => f.replace(".json", "") > cutoff);
   const maxImp = new Map<string, number>();
-  let currentImp = new Map<string, number>();
   for (const f of recent) {
     const d = JSON.parse(fs.readFileSync(path.join(DAILY_DIR, f), "utf-8"));
     const pages: { page: string; impressions: number }[] = d?.gsc?.pages ?? [];
@@ -96,7 +101,6 @@ function main() {
       snap.set(key, (snap.get(key) ?? 0) + p.impressions);
     }
     for (const [k, v] of snap) maxImp.set(k, Math.max(maxImp.get(k) ?? 0, v));
-    currentImp = snap;
   }
 
   const articles = loadArticles();
@@ -117,7 +121,6 @@ function main() {
       indexedSnapshots: h.indexed,
       totalSnapshots: h.total,
       maxImpressions90d: maxImp.get(p) ?? 0,
-      currentImpressions: currentImp.get(p) ?? 0,
       chars: a.body.replace(/\s/g, "").length,
       inboundBodyLinks: inbound.get(p) ?? 0,
     });

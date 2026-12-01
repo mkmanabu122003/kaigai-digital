@@ -27,7 +27,6 @@ function facts(p: string, over: Partial<UrlFacts> = {}): UrlFacts {
     indexedSnapshots: 0,
     totalSnapshots: 10,
     maxImpressions90d: 0,
-    currentImpressions: 0,
     chars: 3500,
     inboundBodyLinks: 3,
     ...over,
@@ -51,6 +50,15 @@ test("重複グループの統合元は統合、統合先を持つ", () => {
   assert.equal(m.action, "consolidate");
   assert.equal(m.target, "/k");
   assert.equal(actionOf(rows, "/k"), "expand", "統合先はnoindexにしない");
+  assert.match(m.reason, /統合先も未登録/);
+  assert.match(rows.find((r) => r.path === "/k")!.reason, /^重複記事の統合先/);
+});
+
+test("統合先が登録済みなら未登録の注記を付けない", () => {
+  const rows = classify([facts("/k", { coverageState: INDEXED }), facts("/m")], [group]);
+  const m = rows.find((r) => r.path === "/m")!;
+  assert.equal(m.targetState, INDEXED);
+  assert.doesNotMatch(m.reason, /統合先も未登録/);
 });
 
 test("統合元でも30表示以上あれば再登録を優先", () => {
@@ -140,7 +148,7 @@ test("renderTriage: 件数と各区分の見出し、統合先、未実行の明
   assert.match(md, /記事 4本のうち登録 1本、未登録 3本/);
   assert.match(md, /統合 1本／noindex候補 1本／加筆して再登録を狙う 0本／残して強化 1本/);
   assert.match(md, /まだ何も実行していない/);
-  assert.match(md, /\| `\/m` \| 検出-未登録 \| 0\/10 \| 0 \| 3500 \| 3 \| `\/k` \|/);
+  assert.match(md, /\| `\/m` \| 検出-未登録 \| 0\/10 \| 0 \| 3500 \| 3 \| `\/k` \| 検出-未登録 \|/);
   assert.deepEqual(countBy(rows), { keep: 1, recover: 0, consolidate: 1, noindex: 1, expand: 1 });
 });
 
