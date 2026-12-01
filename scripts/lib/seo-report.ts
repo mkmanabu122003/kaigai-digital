@@ -198,10 +198,10 @@ export function buildActions(input: ReportInput, limit = 5): Action[] {
     });
   }
 
-  // 3) 8〜50位で表示がある。上位に上がれば伸びるページ（20位より下は10位を目標にする）
+  // 3) 8〜50位で表示がある。上位に上がれば伸びるページ（目標は5つ上、ただし3〜10位）
   for (const p of input.pages) {
     if (p.position < 8 || p.position > 50 || p.impressions < 30) continue;
-    const target = p.position > 20 ? 10 : Math.max(3, Math.round(p.position) - 5);
+    const target = Math.min(10, Math.max(3, Math.round(p.position) - 5));
     const missed = p.impressions * Math.max(0, expectedCtr(target) - p.ctr);
     if (missed < 1) continue;
     actions.push({
@@ -256,14 +256,20 @@ function changeRate(cur: number, prev: number): string {
 }
 
 function cell(s: string): string {
-  return s.replace(/\|/g, "\\|").replace(/\n/g, " ");
+  return s.replace(/\|/g, "\\|").replace(/[\r\n]+/g, " ");
+}
+
+// 検索クエリは外部の文字列。@や#でGitHubのメンション・Issueリンクにならないようコード表記にする
+function code(s: string): string {
+  return "`" + cell(s).replace(/`/g, "'") + "`";
 }
 
 export type SummaryNumbers = {
+  gscOk: boolean;
   clicks: number;
-  clicksDelta: number;
+  clicksDelta: string; // 符号つき（例 "+3"）
   impressions: number;
-  impressionsDelta: number;
+  impressionsDelta: string;
   ctr: string;
   indexed: string; // 例 "17/68"（データなしは "N/A"）
   topAction: string;
@@ -274,13 +280,15 @@ export function summaryNumbers(input: ReportInput): SummaryNumbers {
   const prev = totals(input.prevPages);
   const latest = input.coverage[input.coverage.length - 1];
   const actions = buildActions(input, 1);
+  const gscOk = !input.gscError;
   return {
+    gscOk,
     clicks: cur.clicks,
-    clicksDelta: cur.clicks - prev.clicks,
+    clicksDelta: gscOk ? signed(cur.clicks - prev.clicks) : "N/A",
     impressions: cur.impressions,
-    impressionsDelta: cur.impressions - prev.impressions,
-    ctr: pct(cur.ctr),
-    indexed: latest ? `${coverageIndexed(latest)}/${latest.total}` : "N/A",
+    impressionsDelta: gscOk ? signed(cur.impressions - prev.impressions) : "N/A",
+    ctr: gscOk ? pct(cur.ctr) : "N/A",
+    indexed: latest && latest.total > 0 ? `${coverageIndexed(latest)}/${latest.total}` : "N/A",
     topAction: actions[0]?.title || "なし",
   };
 }
@@ -303,7 +311,7 @@ export function renderReport(input: ReportInput): string {
   // ── 結論 ──
   md += `## 結論\n\n`;
   md += `- **検索クリック:** ${cur.clicks}（前期間 ${prev.clicks}、${changeRate(cur.clicks, prev.clicks)}）。表示 ${cur.impressions}（${changeRate(cur.impressions, prev.impressions)}）、CTR ${pct(cur.ctr)}。\n`;
-  if (latestCov) {
+  if (latestCov && latestCov.total > 0) {
     const idx = coverageIndexed(latestCov);
     const delta = prevCov ? `、前回比 ${signed(idx - coverageIndexed(prevCov))}` : "";
     md += `- **インデックス登録:** ${idx}/${latestCov.total}（${pct(idx / latestCov.total)}${delta}、${latestCov.date}時点）。\n`;
@@ -378,7 +386,7 @@ export function renderReport(input: ReportInput): string {
   } else {
     md += `| クエリ | ページ | クリック | 表示 | CTR | 順位 |\n|--------|--------|---------|------|-----|------|\n`;
     for (const q of topQueries) {
-      md += `| ${cell(q.query)} | ${cell(normalizePage(q.page))} | ${q.clicks} | ${q.impressions} | ${pct(q.ctr)} | ${q.position.toFixed(1)} |\n`;
+      md += `| ${code(q.query)} | ${cell(normalizePage(q.page))} | ${q.clicks} | ${q.impressions} | ${pct(q.ctr)} | ${q.position.toFixed(1)} |\n`;
     }
     md += `\n`;
   }

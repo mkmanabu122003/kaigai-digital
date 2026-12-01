@@ -52,9 +52,10 @@ jobs:
 
       # 毎日新しいPRを作らず、1本のレポートPR（REPORT_BRANCH）を更新する。
       # ブランチには reports/seo-latest.md だけを積む（強制pushはしない）。
+      # GSCが取れなかった日は、前日の正しいレポートを残すため更新しない
       - name: Update rolling report PR
         id: report_pr
-        if: steps.analysis.conclusion == 'success'
+        if: steps.analysis.conclusion == 'success' && steps.analysis.outputs.gsc_ok == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPORT_FILE: ${{ steps.analysis.outputs.report_path }}
@@ -98,10 +99,12 @@ jobs:
           if [ -n "${PR_NUMBER}" ]; then
             PR_URL=$(gh api -X PATCH "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" \
               -f title="${TITLE}" -F body=@"${BODY}" --jq '.html_url')
-          else
-            PR_URL=$(gh api -X POST "repos/${GITHUB_REPOSITORY}/pulls" \
+          elif ! PR_URL=$(gh api -X POST "repos/${GITHUB_REPOSITORY}/pulls" \
               -f title="${TITLE}" -F body=@"${BODY}" \
-              -f head="${REPORT_BRANCH}" -f base=main --jq '.html_url')
+              -f head="${REPORT_BRANCH}" -f base=main --jq '.html_url'); then
+            # レポートPRが誤ってマージされ、mainとの差分がない場合など
+            echo "::warning::Could not open the report PR (no difference from main?)"
+            PR_URL=""
           fi
           echo "pr_url=${PR_URL}" >> "$GITHUB_OUTPUT"
 
@@ -116,6 +119,7 @@ jobs:
           IMPRESSIONS_DELTA: ${{ steps.analysis.outputs.impressions_delta }}
           CTR: ${{ steps.analysis.outputs.ctr }}
           INDEXED: ${{ steps.analysis.outputs.indexed }}
+          GSC_OK: ${{ steps.analysis.outputs.gsc_ok }}
           TOP_ACTION: ${{ steps.analysis.outputs.top_action }}
         run: |
           if [ -z "${SLACK_WEBHOOK_URL}" ]; then
@@ -124,13 +128,19 @@ jobs:
           fi
           DATE=$(date +%Y-%m-%d)
           LINK="${PR_URL:-${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}}"
+          WARN=""
+          if [ "${GSC_OK}" != "true" ]; then
+            WARN="⚠️ Search Consoleのデータ取得に失敗しました。数字は信用できません（レポートPRは前回のまま）"
+          fi
           MSG=$(printf '%s\n' \
             "🔍 *SEO分析レポート: ${DATE}*" \
+            ${WARN:+"${WARN}"} \
             "• 検索クリック: ${CLICKS}（前28日比 ${CLICKS_DELTA}） | 表示: ${IMPRESSIONS}（${IMPRESSIONS_DELTA}） | CTR: ${CTR}" \
             "• インデックス登録: ${INDEXED}" \
             "• 今週の最優先: ${TOP_ACTION}" \
             "📎 ${LINK}")
-          jq -n --arg text "${MSG}" '{text: $text}' \
+          # Slackの書式で特別な意味を持つ & < > をエスケープ
+          jq -n --arg text "${MSG}" '{text: ($text | gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;"))}' \
             | curl -sS -X POST "${SLACK_WEBHOOK_URL}" -H "Content-Type: application/json" --data @-
 
       - name: Upload report as artifact

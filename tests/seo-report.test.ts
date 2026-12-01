@@ -140,7 +140,7 @@ test("renderReport: 冒頭に結論、主要指標と推移の表がある", () 
   assert.match(md, /インデックス登録:\*\* 17\/68（25\.0%、前回比 \+1、2026-11-30時点）/);
   assert.match(md, /\| 総クリック数 \| 8 \| 3 \| \+5 \|/);
   assert.match(md, /\| 2026-11-30 \| 17 \| 68 \| 25\.0% \|/);
-  assert.match(md, /vpn \\\| 中国/, "表の中の | はエスケープする");
+  assert.match(md, /`vpn \\\| 中国`/, "クエリはコード表記にし、表の中の | はエスケープする");
   assert.match(md, /\| かべネコVPN \| 10 \| 1 \| 10\.0% \|/);
   assert.ok(md.indexOf("2026-11-30 | 17") < md.indexOf("2026-11-23 | 16"), "推移は新しい順");
 });
@@ -162,8 +162,9 @@ test("summaryNumbers: Slack通知用の値", () => {
     })
   );
   assert.equal(s.clicks, 5);
-  assert.equal(s.clicksDelta, -2);
-  assert.equal(s.impressionsDelta, 20);
+  assert.equal(s.gscOk, true);
+  assert.equal(s.clicksDelta, "-2");
+  assert.equal(s.impressionsDelta, "+20");
   assert.equal(s.ctr, "5.0%");
   assert.equal(s.indexed, "17/68");
   assert.match(s.topAction, /インデックス未登録 51件/);
@@ -181,4 +182,39 @@ test("renderReport: 下落は見積もりではなく実際の減少として書
     baseInput({ pages: [page("/drop", 8, 240, 9)], prevPages: [page("/drop", 29, 304, 8)] })
   );
   assert.match(md, /\/drop のクリック減少の原因を確認する\*\*（前期間より −21クリック）/);
+});
+
+test("summaryNumbers: GSC取得失敗はN/Aにして0と区別する", () => {
+  const s = summaryNumbers(baseInput({ gscError: "quota" }));
+  assert.equal(s.gscOk, false);
+  assert.equal(s.clicksDelta, "N/A");
+  assert.equal(s.ctr, "N/A");
+});
+
+test("インデックスの対象URLが0件でもNaNを出さない", () => {
+  const input = baseInput({ coverage: [{ date: "2026-11-30", total: 0, distribution: {} }] });
+  assert.doesNotMatch(renderReport(input), /NaN/);
+  assert.equal(summaryNumbers(input).indexed, "N/A");
+});
+
+test("renderReport: クエリの改行・@・#・バッククォートで表やGitHubの表示が崩れない", () => {
+  const md = renderReport(
+    baseInput({ queries: [{ query: "a\nb @user #12 `x`", page: "/a", clicks: 0, impressions: 5, ctr: 0, position: 3 }] })
+  );
+  assert.match(md, /\| `a b @user #12 'x'` \|/);
+});
+
+test("topMovers: 上位5件までに絞る", () => {
+  const cur = Array.from({ length: 8 }, (_, i) => page(`/p${i}`, i + 1, 10, 5));
+  const { up } = topMovers(pageChanges(cur, []));
+  assert.equal(up.length, 5);
+  assert.equal(up[0].page, "/p7");
+});
+
+test("buildActions: 順位が低いページほど見積もりが大きくなることはない", () => {
+  const est = (pos: number) =>
+    buildActions(baseInput({ pages: [page("/x", 0, 300, pos)] })).find((a) => a.kind === "rank")?.missedClicks ?? 0;
+  for (let pos = 8; pos < 50; pos += 0.5) {
+    assert.ok(est(pos) + 1e-9 >= est(pos + 0.5), `${pos}位 < ${pos + 0.5}位`);
+  }
 });

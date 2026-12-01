@@ -348,9 +348,14 @@ async function main() {
     ga4: { affiliateClicks: ga4Clicks, ctaViews: ga4Views },
     issues,
   };
-  const dataPath = path.join(DATA_DIR, `${today}.json`);
-  fs.writeFileSync(dataPath, JSON.stringify(snapshot, null, 2));
-  console.log(`🗄️  マスタデータ保存: ${dataPath}`);
+  // GSCが取れなかった日は空のデータで時系列を汚さないよう保存しない
+  if (gscError) {
+    console.error("⚠️  GSCデータ取得に失敗したため、マスタデータは保存しません");
+  } else {
+    const dataPath = path.join(DATA_DIR, `${today}.json`);
+    fs.writeFileSync(dataPath, JSON.stringify(snapshot, null, 2));
+    console.log(`🗄️  マスタデータ保存: ${dataPath}`);
+  }
 
   if (DRY_RUN) {
     console.log("\n[DRY RUN] レポートのみ出力。");
@@ -362,6 +367,7 @@ async function main() {
     const s = summaryNumbers(input);
     const lines = [
       `report_path=${reportPath}`,
+      `gsc_ok=${s.gscOk}`,
       `clicks=${s.clicks}`,
       `clicks_delta=${s.clicksDelta}`,
       `impressions=${s.impressions}`,
