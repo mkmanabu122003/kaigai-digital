@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { siteConfig } from "./config";
 
+/** トップページのタイトル（レイアウトの既定タイトルと共通） */
+export const homeTitle = `${siteConfig.name} | ${siteConfig.description}`;
+
 type SeoParams = {
   title: string;
   description: string;
@@ -32,7 +35,7 @@ export function generateSeoMetadata({
       description,
       url,
       siteName: siteConfig.name,
-      images: [{ url: image, width: 1200, height: 630 }],
+      images: [{ url: image, width: 1200, height: 630, alt: siteConfig.name }],
       locale: "ja_JP",
       type: "article",
     },
@@ -40,7 +43,7 @@ export function generateSeoMetadata({
       card: "summary_large_image",
       title: `${title} | ${siteConfig.name}`,
       description,
-      images: [image],
+      images: [{ url: image, alt: siteConfig.name }],
     },
     robots: noindex ? { index: false, follow: false } : undefined,
   };
