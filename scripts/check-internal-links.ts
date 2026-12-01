@@ -46,6 +46,7 @@ async function main() {
   // Build article map
   const articles: Map<string, ArticleInfo> = new Map();
   const allUrls: Set<string> = new Set();
+  const missingImages: string[] = [];
 
   for (const filePath of allFiles) {
     const content = fs.readFileSync(filePath, "utf-8");
@@ -54,8 +55,16 @@ async function main() {
     const category = data.category as string;
     const url = getUrlFromSlug(slug, category);
 
-    // Extract internal links
-    const linkMatches = body.match(/\[[^\]]*\]\(\/([^)]+)\)/g) || [];
+    // Extract internal links（画像 ![alt](/images/...) はリンクではないので除外し、
+    // 下の画像チェックで public/ にファイルがあるかを確かめる）
+    const linkMatches = body.match(/(?<!!)\[[^\]]*\]\(\/([^)]+)\)/g) || [];
+    const imageMatches = body.match(/!\[[^\]]*\]\(\/([^)\s]+)\)/g) || [];
+    for (const m of imageMatches) {
+      const src = m.match(/\]\(\/([^)\s]+)\)/)?.[1];
+      if (src && !fs.existsSync(path.join(process.cwd(), "public", src))) {
+        missingImages.push(`${path.relative(process.cwd(), filePath)}: 画像が存在しない → /${src}`);
+      }
+    }
     const outgoingLinks = linkMatches.map((m) => {
       const match = m.match(/\]\(\/([^)]+)\)/);
       return match ? `/${match[1]}` : "";
@@ -97,6 +106,10 @@ async function main() {
     }
   }
   if (brokenCount === 0) console.log("✅ リンク切れなし");
+  for (const msg of missingImages) {
+    console.log(`❌ ${msg}`);
+    hasIssues = true;
+  }
 
   // 2. Insufficient internal links
   console.log("\n## 内部リンク不足（3本未満）\n");
