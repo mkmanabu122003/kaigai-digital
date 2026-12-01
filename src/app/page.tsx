@@ -7,7 +7,8 @@ import CountryFlag from "@/components/ui/CountryFlag";
 import Icon from "@/components/ui/Icon";
 import StarRating from "@/components/ui/StarRating";
 import { WebSiteJsonLd } from "@/components/seo/JsonLd";
-import { generateSeoMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
+import { generateSeoMetadata, homeTitle } from "@/lib/seo";
 import { siteConfig } from "@/lib/config";
 
 const homeSeo = generateSeoMetadata({
@@ -16,10 +17,8 @@ const homeSeo = generateSeoMetadata({
   path: "/",
 });
 
-const homeTitle = `${siteConfig.name} | ${siteConfig.description}`;
-
 // トップページ：canonical・og:url・og:image を明示（タイトルはレイアウトの既定値と同じ）
-export const metadata = {
+export const metadata: Metadata = {
   ...homeSeo,
   title: { absolute: homeTitle },
   openGraph: { ...homeSeo.openGraph, title: homeTitle, type: "website" },
