@@ -8,6 +8,10 @@ on:
       - 'tests/seo-report.test.ts'
       - '.github/workflows/seo-analysis.yml'
       - '.github/workflows/seo-report-test.yml'
+      - 'scripts/index-triage.ts'
+      - 'scripts/lib/index-triage.ts'
+      - 'scripts/lib/index-triage-groups.ts'
+      - 'tests/index-triage.test.ts'
 
 permissions:
   contents: read
@@ -23,5 +27,6 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npm run test:seo-report
+      - run: npm run test:index-triage
       - name: Type check report scripts
         run: npx tsc --noEmit -p tsconfig.json
