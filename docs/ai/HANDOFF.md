@@ -2,8 +2,8 @@
 
 ## オーナー承認待ち
 - PR #258（不要なVercelビルドの停止）のマージ
-- PR #259 系（OGP画像・トップcanonical）のマージ
-- 本PR（docs/ai 管理ファイル）のマージ
+- PR #262（OGP画像・トップcanonical、Issue #259）のマージ
+- PR #261（docs/ai 管理ファイル）のマージ
 - 自動SEOレポートPRの運用変更（毎日PR → 1本のIssue更新）と、溜まった60件超のレポートPRを閉じるかどうか
 - 検証用に作った一時ブランチ2本の削除（`test/vercel-ignore-verify`、`seo-analysis/ignore-verify-tmp`。このセッションからはブランチ削除が許可されなかった）
 

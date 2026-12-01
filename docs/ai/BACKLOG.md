@@ -15,7 +15,7 @@
 ## SEO
 | ID | 優先 | 課題 | インパクト | 工数 | 緊急度 | リスク | 確度 | Issue/PR |
 |---|---|---|---|---|---|---|---|---|
-| S-1 | P2 | og-default.png が404、トップにcanonical無し | 中 | 低 | 中 | 低 | 高 | #259 |
+| S-1 | P2 | og-default.png が404、トップにcanonical無し | 中 | 低 | 中 | 低 | 高 | #259 / PR #262 |
 | S-2 | P1 | 68URL中17しかインデックスされていない。未登録51URLの棚卸しと対処案 | 高 | 中 | 高 | 中 | 中 | 未 |
 | S-3 | P1 | `/guide/paypay-overseas` CTR 1.1%（9.5位・282表示）のtitle/description改善 | 中 | 低 | 中 | 低 | 中 | 未 |
 | S-4 | P1 | `/guide/travel-insurance-credit-card-chiebukuro` 2.0%（294表示）のtitle改善と加筆 | 中 | 低 | 中 | 低 | 中 | 未 |
