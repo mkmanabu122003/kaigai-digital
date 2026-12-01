@@ -9,9 +9,16 @@ permissions:
   contents: write
   pull-requests: write
 
+# 実行が重なると main への push とレポートPRの更新がぶつかるため、1本ずつ
+concurrency:
+  group: seo-analysis
+  cancel-in-progress: false
+
 jobs:
   seo-analysis:
     runs-on: ubuntu-latest
+    env:
+      REPORT_BRANCH: seo-analysis/report
     steps:
       - uses: actions/checkout@v4
 
@@ -43,72 +50,88 @@ jobs:
             git push origin HEAD:main
           fi
 
-      - name: Create PR if issues found
-        id: create_pr
-        if: steps.analysis.outputs.has_issues == 'true'
+      # 毎日新しいPRを作らず、1本のレポートPR（REPORT_BRANCH）を更新する。
+      # ブランチには reports/seo-latest.md だけを積む（強制pushはしない）。
+      - name: Update rolling report PR
+        id: report_pr
+        if: steps.analysis.conclusion == 'success'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILE: ${{ steps.analysis.outputs.report_path }}
         run: |
+          set -euo pipefail
           DATE=$(date +%Y-%m-%d)
-          RUN_ID="${{ github.run_id }}"
-          BRANCH="seo-analysis/${DATE}-${RUN_ID}"
+          if [ -z "${REPORT_FILE}" ] || [ ! -f "${REPORT_FILE}" ]; then
+            echo "No report file found, skipping"
+            exit 0
+          fi
+          cp "${REPORT_FILE}" "${RUNNER_TEMP}/seo-report.md"
 
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "${REPORT_BRANCH}" >/dev/null; then
+            git fetch -q origin "${REPORT_BRANCH}"
+            git checkout -q -B "${REPORT_BRANCH}" FETCH_HEAD
+          else
+            git checkout -q -B "${REPORT_BRANCH}"
+          fi
 
-          git checkout -b "$BRANCH"
-          git add -f reports/
-          git commit -m "SEO analysis report: ${DATE}"
-          git push origin "$BRANCH"
+          cp "${RUNNER_TEMP}/seo-report.md" reports/seo-latest.md
+          git add -f reports/seo-latest.md
+          if git diff --cached --quiet; then
+            echo "Report unchanged"
+          else
+            git commit -q -m "SEO analysis report: ${DATE}"
+            git push -q origin "HEAD:refs/heads/${REPORT_BRANCH}"
+          fi
 
-          REPORT_FILE="reports/seo-${DATE}.md"
+          # PR本文の上限（65,536文字）に収める
+          BODY="${RUNNER_TEMP}/pr-body.md"
+          if [ "$(wc -m < "${RUNNER_TEMP}/seo-report.md")" -gt 60000 ]; then
+            head -c 58000 "${RUNNER_TEMP}/seo-report.md" > "${BODY}"
+            printf '\n\n（長いため省略。全文は reports/seo-latest.md）\n' >> "${BODY}"
+          else
+            cp "${RUNNER_TEMP}/seo-report.md" "${BODY}"
+          fi
 
-          PR_URL=$(gh pr create \
-            --title "SEO分析レポート: ${DATE}" \
-            --body-file "$REPORT_FILE" \
-            --base main \
-            --head "$BRANCH" 2>&1 | grep "https://")
-
-          echo "pr_url=${PR_URL}" >> $GITHUB_OUTPUT
+          TITLE="SEO分析レポート（最新: ${DATE}）"
+          OWNER="${GITHUB_REPOSITORY%%/*}"
+          PR_NUMBER=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?state=open&head=${OWNER}:${REPORT_BRANCH}" --jq '.[0].number // empty')
+          if [ -n "${PR_NUMBER}" ]; then
+            PR_URL=$(gh api -X PATCH "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" \
+              -f title="${TITLE}" -F body=@"${BODY}" --jq '.html_url')
+          else
+            PR_URL=$(gh api -X POST "repos/${GITHUB_REPOSITORY}/pulls" \
+              -f title="${TITLE}" -F body=@"${BODY}" \
+              -f head="${REPORT_BRANCH}" -f base=main --jq '.html_url')
+          fi
+          echo "pr_url=${PR_URL}" >> "$GITHUB_OUTPUT"
 
       - name: Notify Slack
         if: always() && steps.analysis.conclusion == 'success'
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ steps.report_pr.outputs.pr_url }}
+          CLICKS: ${{ steps.analysis.outputs.clicks }}
+          CLICKS_DELTA: ${{ steps.analysis.outputs.clicks_delta }}
+          IMPRESSIONS: ${{ steps.analysis.outputs.impressions }}
+          IMPRESSIONS_DELTA: ${{ steps.analysis.outputs.impressions_delta }}
+          CTR: ${{ steps.analysis.outputs.ctr }}
+          INDEXED: ${{ steps.analysis.outputs.indexed }}
+          TOP_ACTION: ${{ steps.analysis.outputs.top_action }}
         run: |
-          DATE=$(date +%Y-%m-%d)
-          REPORT_FILE="reports/seo-${DATE}.md"
-
-          if [ ! -f "$REPORT_FILE" ]; then
-            echo "No report file found, skipping Slack notification"
+          if [ -z "${SLACK_WEBHOOK_URL}" ]; then
+            echo "SLACK_WEBHOOK_URL is not set, skipping"
             exit 0
           fi
-
-          PR_URL="${{ steps.create_pr.outputs.pr_url }}"
-          ACTIONS_URL="https://github.com/mkmanabu122003/kaigai-digital/actions/runs/${{ github.run_id }}"
-
-          # Build summary from report
-          TOTAL_CLICKS=$(grep '総クリック数' "$REPORT_FILE" | grep -oE '[0-9]+' || echo "0")
-          TOTAL_IMP=$(grep '総表示回数' "$REPORT_FILE" | grep -oE '[0-9]+' || echo "0")
-          AVG_CTR=$(grep '平均CTR' "$REPORT_FILE" | grep -oE '[0-9.]+%' || echo "N/A")
-          ISSUE_COUNT=$(grep '検出した課題' "$REPORT_FILE" | grep -oE '[0-9]+件' | head -1 || echo "0件")
-
-          # Build Slack message
-          MSG="🔍 *SEO分析レポート: ${DATE}*\n\n"
-          MSG+="*サマリー（過去28日間）*\n"
-          MSG+="• クリック: ${TOTAL_CLICKS} | 表示: ${TOTAL_IMP} | CTR: ${AVG_CTR}\n"
-          MSG+="• 検出した課題: ${ISSUE_COUNT}\n"
-
-          if [ -n "$PR_URL" ]; then
-            MSG+="\n📎 *改善PR:* ${PR_URL}\n"
-          fi
-
-          MSG+="\n📊 *詳細レポート:* ${ACTIONS_URL}"
-
-          curl -s -X POST "$SLACK_WEBHOOK_URL" \
-            -H "Content-Type: application/json" \
-            -d "$(printf '{"text": "%s"}' "$MSG")"
+          DATE=$(date +%Y-%m-%d)
+          LINK="${PR_URL:-${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}}"
+          MSG=$(printf '%s\n' \
+            "🔍 *SEO分析レポート: ${DATE}*" \
+            "• 検索クリック: ${CLICKS}（前28日比 ${CLICKS_DELTA}） | 表示: ${IMPRESSIONS}（${IMPRESSIONS_DELTA}） | CTR: ${CTR}" \
+            "• インデックス登録: ${INDEXED}" \
+            "• 今週の最優先: ${TOP_ACTION}" \
+            "📎 ${LINK}")
+          jq -n --arg text "${MSG}" '{text: $text}' \
+            | curl -sS -X POST "${SLACK_WEBHOOK_URL}" -H "Content-Type: application/json" --data @-
 
       - name: Upload report as artifact
         if: always()
