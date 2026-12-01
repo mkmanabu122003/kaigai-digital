@@ -1,0 +1,15 @@
+name: Vercel Ignore Step Test
+on:
+  pull_request:
+    paths:
+      - 'scripts/vercel-ignore-build.sh'
+      - 'tests/vercel-ignore-build.test.sh'
+      - 'vercel.json'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test ignore-build decisions
+        run: bash tests/vercel-ignore-build.test.sh
