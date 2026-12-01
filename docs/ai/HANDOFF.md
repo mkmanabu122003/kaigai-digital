@@ -16,6 +16,12 @@
 3. R-1：CTAクリック計測の点検
 4. D-4 / D-5：lintエラー解消、tsxのdevDependencies化
 
+## S-2 実行PRのチェックリスト（SEOレビューの指摘）
+- 統合は、統合先が登録済みの3本（`/china/vpn-chiebukuro`・`/china/vpn-free-trial` → `/china/vpn-comparison`、`/guide/overseas-remittance-chiebukuro` → `/compare/overseas-remittance`）から始める
+- 統合元のMDXを外してサイトマップから消す。本文・関連記事枠・ハブページ・フロントマターの `related:` など、旧URLへのリンクをすべて張り替える。統合先のcanonicalが自分自身を指すことを確認する
+- `/china/free-wifi`（中国固有）と `/china/vpn-free-trial`（無料お試しの検索意図）は、統合するなら該当の節を丸ごと移す
+- noindex候補のうち `/korea/netflix-chiebukuro`・`/thailand/netflix-vpn` は `/compare/streaming-vpn` へ、`/china/nordvpn-trouble` は `/guide/nordvpn-setup` への統合も検討する（noindexより内部リンクの評価が残る）
+
 ## 判断の前提（S-2）
 - 登録数は8月以降16〜20で横ばい。8月に統合先にした記事も一度も登録されていない
 - 本文からの被リンクが10以上ある記事（`/china/net-guide` 28、`/guide/kabeneko-setup` 23など）も未登録で、「被リンク3本以上で登録される」という8月の仮説だけでは説明できない
