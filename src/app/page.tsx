@@ -7,6 +7,24 @@ import CountryFlag from "@/components/ui/CountryFlag";
 import Icon from "@/components/ui/Icon";
 import StarRating from "@/components/ui/StarRating";
 import { WebSiteJsonLd } from "@/components/seo/JsonLd";
+import { generateSeoMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/config";
+
+const homeSeo = generateSeoMetadata({
+  title: siteConfig.name,
+  description: siteConfig.description,
+  path: "/",
+});
+
+const homeTitle = `${siteConfig.name} | ${siteConfig.description}`;
+
+// トップページ：canonical・og:url・og:image を明示（タイトルはレイアウトの既定値と同じ）
+export const metadata = {
+  ...homeSeo,
+  title: { absolute: homeTitle },
+  openGraph: { ...homeSeo.openGraph, title: homeTitle, type: "website" },
+  twitter: { ...homeSeo.twitter, title: homeTitle },
+};
 
 export default function HomePage() {
   const articles = getAllArticles();
