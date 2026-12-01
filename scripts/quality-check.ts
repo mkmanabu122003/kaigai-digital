@@ -128,7 +128,8 @@ function checkArticle(filePath: string): Issue[] {
   }
 
   // Internal links
-  const linkMatches = content.match(/\[[^\]]+\]\(\/[^)]+\)/g) || [];
+  // 画像 ![alt](/images/...) は内部リンクに数えない
+  const linkMatches = content.match(/(?<!!)\[[^\]]+\]\(\/[^)]+\)/g) || [];
   const compareLinks = linkMatches.filter((l) => l.includes("/compare/"));
 
   if (linkMatches.length < 3) {
