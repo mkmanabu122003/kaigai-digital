@@ -63,10 +63,10 @@ Kaigai Digital の運営で今動いている仕組みの一覧。オーナー�
 
 ### ブログ村ping（GitHub Actions）
 - いつ：Vercel の本番デプロイ（Production）が成功したとき（GitHub の deployment_status）。手動実行もできる
-- 入力：今回と前回の本番デプロイのコミットの差分（`src/content/countries|compare|guide`）
+- 入力：今回の本番デプロイと、その前に成功した本番デプロイのコミットの差分（`src/content/countries|compare|guide`）。失敗・取り消しになったデプロイは比べる相手にしない
 - 出力：記事が変わっていれば `scripts/ping-blogmura.ts` でサイトトップのpingを1回送る（ブログ村は1回のpingでサイトを読みに来る）。記事が変わっていなければ送らない
 - 権限：`contents: read`、`deployments: read`
-- 止まる条件：pingが失敗・拒否されたとき（ジョブが失敗になる。自動では再送しない）。日次作業スレッドがActionsの結果を見て、失敗していれば日次レポートに書く
+- 止まる条件：pingが失敗・拒否されたとき（ジョブが失敗になる。自動では再送しない。Actions の「Blogmura ping」を手動実行すると送り直せる）。日次作業スレッドがActionsの結果を見て、失敗していれば日次レポートに書く
 - 根拠：オーナー 2026-12-02「pingも自動で送られるようにしたい」（Issue #274）
 - 作業用のクラウド環境からは ping.blogmura.com に接続できない（2026-12-02 確認）ため、スレッドからではなくActionsから送る
 - 要確認：Vercel が GitHub に送る本番デプロイの環境名が「Production」であること（2026-12-02 時点の履歴では「Production」）。変わるとpingが送られなくなる

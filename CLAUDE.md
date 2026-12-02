@@ -70,7 +70,8 @@ npx tsx scripts/quality-check.ts --path "src/content/drafts/china/*.mdx"
 # ドラフトを公開ディレクトリに移動（ブログ村pingはマージ後の本番デプロイで自動送信。ここからは送らない）
 npx tsx scripts/promote-draft.ts "src/content/drafts/china/line-vpn.mdx"
 
-# ブログ村ping手動送信（通常は不要。自動送信が失敗したときだけ。作業用のクラウド環境からは接続できない）
+# ブログ村ping手動送信（通常は不要。自動送信が失敗したときは GitHub Actions の「Blogmura ping」を手動実行する。
+# 作業用のクラウド環境からは ping.blogmura.com に接続できないので、下のコマンドはオーナーのPCなどから）
 npx tsx scripts/ping-blogmura.ts
 npx tsx scripts/ping-blogmura.ts --url /china/net-guide
 npx tsx scripts/ping-blogmura.ts --dry-run

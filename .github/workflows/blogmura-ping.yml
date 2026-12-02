@@ -11,10 +11,6 @@ permissions:
   contents: read
   deployments: read
 
-concurrency:
-  group: blogmura-ping
-  cancel-in-progress: false
-
 jobs:
   ping:
     if: >-
@@ -37,9 +33,17 @@ jobs:
           DEPLOY_ID: ${{ github.event.deployment.id }}
           DEPLOY_SHA: ${{ github.event.deployment.sha }}
         run: |
-          # 今回より前の本番デプロイのコミットを探す（無ければ直前のコミット）
-          PREV_SHA=$(gh api "repos/$REPO/deployments?environment=Production&per_page=20" \
-            --jq "[.[] | select(.id < $DEPLOY_ID)][0].sha // empty")
+          # 今回より前で、成功したことのある本番デプロイのコミットを探す（無ければ直前のコミット）
+          # 失敗・取り消しのデプロイと比べると、その分の記事の変更が抜けて ping が漏れるため
+          PREV_SHA=""
+          for id in $(gh api "repos/$REPO/deployments?environment=Production&per_page=30" \
+              --jq ".[] | select(.id < $DEPLOY_ID) | .id"); do
+            if [ "$(gh api "repos/$REPO/deployments/$id/statuses?per_page=100" \
+                --jq 'any(.[]; .state == "success")')" = "true" ]; then
+              PREV_SHA=$(gh api "repos/$REPO/deployments/$id" --jq .sha)
+              break
+            fi
+          done
           if [ -z "$PREV_SHA" ] || ! git cat-file -e "$PREV_SHA^{commit}" 2>/dev/null; then
             PREV_SHA=$(git rev-parse "$DEPLOY_SHA^1")
           fi

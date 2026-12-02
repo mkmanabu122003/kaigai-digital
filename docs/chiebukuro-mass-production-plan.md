@@ -196,7 +196,7 @@ npx tsx scripts/quality-check.ts --path "src/content/drafts/**/*.mdx"
 
 # Step 8: 一括公開
 for f in src/content/drafts/**/*-chiebukuro.mdx; do
-  npx tsx scripts/promote-draft.ts "$f" --no-ping
+  npx tsx scripts/promote-draft.ts "$f"
 done
 
 # Step 9: インデックス申請
@@ -204,7 +204,7 @@ GOOGLE_SERVICE_ACCOUNT_KEY=~/.config/kaigai-digital/service-account.json \
   npx tsx scripts/request-indexing.ts --since $(date +%Y-%m-%d)
 
 # Step 10: ブログ村ping送信
-npx tsx scripts/ping-blogmura.ts
+# 2026-12-02〜：マージ後の本番デプロイで GitHub Actions（blogmura-ping.yml）が自動で送るので不要（docs/ai/bots.md）
 ```
 
 ### 既存記事への内部リンク追加（公開後に実施）
