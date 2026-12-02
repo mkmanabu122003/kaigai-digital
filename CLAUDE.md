@@ -17,7 +17,7 @@ kaigai-digital.com は「海外渡航者のネット・デジタル環境を国�
 4. 国別記事なら `prompts/country-context/{country}.md` を読む
 5. MDXファイルを `src/content/drafts/{category}/{slug}.mdx` に作成
 6. `npx tsx scripts/quality-check.ts --path "src/content/drafts/**/*.mdx"` で品質チェック
-7. エラーがなければ `npx tsx scripts/promote-draft.ts "src/content/drafts/{path}" --no-ping` で公開ディレクトリに移動
+7. エラーがなければ `npx tsx scripts/promote-draft.ts "src/content/drafts/{path}"` で公開ディレクトリに移動
 
 公開（mainへのマージ）するかは、経営判断エージェントが `docs/ai/decision-policy.md` に従って判断する。手順は `docs/ai/CONTENT-FLOW.md`。
 
@@ -54,10 +54,10 @@ kaigai-digital.com は「海外渡航者のネット・デジタル環境を国�
 4. git commit → PR → レビューと経営判断エージェントの判断（`docs/ai/CONTENT-FLOW.md`・`docs/ai/decision-policy.md`）
 
 ### 記事公開後のワークフロー
-1. `npx tsx scripts/promote-draft.ts "src/content/drafts/{path}" --no-ping` で公開ディレクトリに移動し、PR → 経営判断エージェントの判断 → マージ（`docs/ai/decision-policy.md`）
+1. `npx tsx scripts/promote-draft.ts "src/content/drafts/{path}"` で公開ディレクトリに移動し、PR → 経営判断エージェントの判断 → マージ（`docs/ai/decision-policy.md`）
 2. 本番URLで表示を確認する
 3. オーナーのMacのChrome（Claude in Chrome）から Search Console で登録リクエストを送る。Chromeにつながらないときは送らず、送れなかったURLを日次レポートに書く
-4. ブログ村ping：送るかどうかオーナー確認待ち。決まるまで送らない（`--no-ping` を付け、`ping-blogmura.ts` は使わない）
+4. ブログ村ping：マージ後の本番デプロイが成功し、記事が変わっていれば GitHub Actions（`.github/workflows/blogmura-ping.yml`）が自動で送る。手作業は不要（`docs/ai/bots.md`）
 
 ## よく使うコマンド
 ```bash
@@ -67,11 +67,11 @@ npx tsx scripts/quality-check.ts
 # 品質チェック（特定記事）
 npx tsx scripts/quality-check.ts --path "src/content/drafts/china/*.mdx"
 
-# ブログ村pingは送るかどうかオーナー確認待ち。当面は下の --no-ping だけを使う
-# ドラフトを公開（ping送信なし）
-npx tsx scripts/promote-draft.ts "src/content/drafts/china/line-vpn.mdx" --no-ping
+# ドラフトを公開ディレクトリに移動（ブログ村pingはマージ後の本番デプロイで自動送信。ここからは送らない）
+npx tsx scripts/promote-draft.ts "src/content/drafts/china/line-vpn.mdx"
 
-# ブログ村ping手動送信（オーナー確認待ちのため当面使わない）
+# ブログ村ping手動送信（通常は不要。自動送信が失敗したときは GitHub Actions の「Blogmura ping」を手動実行する。
+# 作業用のクラウド環境からは ping.blogmura.com に接続できないので、下のコマンドはオーナーのPCなどから）
 npx tsx scripts/ping-blogmura.ts
 npx tsx scripts/ping-blogmura.ts --url /china/net-guide
 npx tsx scripts/ping-blogmura.ts --dry-run

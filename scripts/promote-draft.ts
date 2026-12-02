@@ -2,10 +2,10 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { glob } from "glob";
-import { sendPing } from "./ping-blogmura";
 
 const DRY_RUN = process.argv.includes("--dry-run");
-const NO_PING = process.argv.includes("--no-ping");
+// ブログ村pingはここでは送らない。本番デプロイ後に GitHub Actions（.github/workflows/blogmura-ping.yml）が自動で送る。
+// --no-ping は以前の手順との互換のために受け付けるだけ（何もしない）。
 
 const promotedSlugs: { slug: string; category: string; country?: string }[] = [];
 
@@ -94,10 +94,10 @@ async function main() {
   const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 
   if (args.length === 0) {
-    console.log("Usage: npx tsx scripts/promote-draft.ts <glob_pattern> [--dry-run] [--no-ping]");
-    console.log("Note: ブログ村pingは送るかどうかオーナー確認待ち。当面は必ず --no-ping を付ける（docs/ai/decision-policy.md）");
-    console.log('Example: npx tsx scripts/promote-draft.ts "src/content/drafts/china/line-vpn.mdx" --no-ping');
-    console.log('Example: npx tsx scripts/promote-draft.ts "src/content/drafts/**/*.mdx" --no-ping');
+    console.log("Usage: npx tsx scripts/promote-draft.ts <glob_pattern> [--dry-run]");
+    console.log("Note: ブログ村pingは本番デプロイ後に GitHub Actions が自動で送る（docs/ai/bots.md）。このスクリプトからは送らない");
+    console.log('Example: npx tsx scripts/promote-draft.ts "src/content/drafts/china/line-vpn.mdx"');
+    console.log('Example: npx tsx scripts/promote-draft.ts "src/content/drafts/**/*.mdx"');
     process.exit(1);
   }
 
@@ -117,14 +117,8 @@ async function main() {
     }
   }
 
-  // Send Blog Mura ping after all promotions
-  if (promotedSlugs.length > 0 && !NO_PING && !DRY_RUN) {
-    console.log("\n─── Blog Mura Ping ───");
-    // Send one ping for the site (Blog Mura processes one ping per call)
-    const result = await sendPing();
-    console.log(`Ping: ${result.success ? "✅" : "❌"} ${result.message}`);
-  } else if (DRY_RUN && promotedSlugs.length > 0) {
-    await sendPing(undefined, { dryRun: true });
+  if (promotedSlugs.length > 0) {
+    console.log(`\n${promotedSlugs.length}件を公開ディレクトリに移動しました。ブログ村pingはマージ後の本番デプロイで自動送信されます。`);
   }
 }
 

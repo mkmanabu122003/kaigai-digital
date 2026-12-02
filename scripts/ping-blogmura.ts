@@ -6,7 +6,7 @@
  *   npx tsx scripts/ping-blogmura.ts --url /china/net-guide   # 特定記事のpingを送信
  *   npx tsx scripts/ping-blogmura.ts --dry-run                # 送信せずに内容確認
  *
- * promote-draft.ts からも呼び出される。
+ * GitHub Actions（.github/workflows/blogmura-ping.yml）が本番デプロイ後に呼び出す。
  */
 
 import { siteConfig } from "../src/lib/config";
