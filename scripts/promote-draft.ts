@@ -94,9 +94,10 @@ async function main() {
   const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 
   if (args.length === 0) {
-    console.log("Usage: npx tsx scripts/promote-draft.ts <glob_pattern> [--dry-run]");
-    console.log('Example: npx tsx scripts/promote-draft.ts "src/content/drafts/china/line-vpn.mdx"');
-    console.log('Example: npx tsx scripts/promote-draft.ts "src/content/drafts/**/*.mdx"');
+    console.log("Usage: npx tsx scripts/promote-draft.ts <glob_pattern> [--dry-run] [--no-ping]");
+    console.log("Note: ブログ村pingは送るかどうかオーナー確認待ち。当面は必ず --no-ping を付ける（docs/ai/decision-policy.md）");
+    console.log('Example: npx tsx scripts/promote-draft.ts "src/content/drafts/china/line-vpn.mdx" --no-ping');
+    console.log('Example: npx tsx scripts/promote-draft.ts "src/content/drafts/**/*.mdx" --no-ping');
     process.exit(1);
   }
 

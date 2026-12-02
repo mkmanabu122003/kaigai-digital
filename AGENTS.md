@@ -9,7 +9,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 AIエージェント（Claude等）がこのリポジトリで自律的に作業するときのルール。記事の書き方は `CLAUDE.md` に従う。
 
 ## 毎回の開始・終了
-- 開始時：`docs/ai/HANDOFF.md` → `docs/ai/BACKLOG.md` → Open Issue/PR の順に読み、重複作業を避ける
+- 開始時：`docs/ai/decision-policy.md`（判断基準）→ `docs/ai/HANDOFF.md` → `docs/ai/BACKLOG.md` → Open Issue/PR の順に読み、重複作業を避ける
 - 終了時：`docs/ai/WORKLOG.md` に1行追記し、`docs/ai/HANDOFF.md` を更新する
 - 正式な作業管理は GitHub Issue / PR。`docs/ai/` はその要約と判断記録で、Issueと矛盾させない
 
@@ -20,8 +20,12 @@ AIエージェント（Claude等）がこのリポジトリで自律的に作業
 - 実行していないテストを「通過」と書かない。数値は実測か推定かを明記する
 - レビューは実装者と別のエージェントが行い、Critical/High/Medium/Low で分類する。別エージェントが使えないときはセルフレビューであることを明記する
 
-## オーナー承認が必要（承認待ちとして記録し、他の作業へ進む）
-mainへのマージ、本番デプロイ、新規記事の公開、本番環境変数・DNS・ドメインの変更、有料サービス登録、広告出稿、外部への送信、データ削除、権限・ブランチ保護の変更、大規模なアーキテクチャ変更
+## マージ・公開の判断（2026-12-02〜）
+mainへのマージと本番公開は、作業した本人とは別の経営判断エージェントが `docs/ai/decision-policy.md` の条件で判断し、`docs/ai/decision-log.md` に記録する。
+
+## オーナー確認が必要（承認待ちとして記録し、他の作業へ進む）
+`docs/ai/decision-policy.md` の「オーナーに確認するもの」に従う：有料契約、ASP提携申請、外部への連絡、記事の削除・noindex・URL変更、ドメイン・DNS・環境変数、サイト全体のデザイン、botの設定ファイルや記事生成の指示ファイルの変更、レビューの判定が割れたもの、基準にない判断。
+広告出稿、データの削除、権限・ブランチ保護の変更、大規模なアーキテクチャ変更は、判断基準に書かれていない「基準にない判断」として、オーナーに確認する。
 
 ## 禁止
 シークレットの公開・コミット、テスト結果やKPIの捏造、実績・口コミ・体験談の捏造、低品質記事の大量公開、レビュー・CIの回避

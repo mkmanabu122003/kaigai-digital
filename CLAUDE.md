@@ -17,9 +17,12 @@ kaigai-digital.com は「海外渡航者のネット・デジタル環境を国�
 4. 国別記事なら `prompts/country-context/{country}.md` を読む
 5. MDXファイルを `src/content/drafts/{category}/{slug}.mdx` に作成
 6. `npx tsx scripts/quality-check.ts --path "src/content/drafts/**/*.mdx"` で品質チェック
-7. エラーがなければ `npx tsx scripts/promote-draft.ts "src/content/drafts/{path}"` で公開ディレクトリに移動
+7. エラーがなければ `npx tsx scripts/promote-draft.ts "src/content/drafts/{path}" --no-ping` で公開ディレクトリに移動
+
+公開（mainへのマージ）するかは、経営判断エージェントが `docs/ai/decision-policy.md` に従って判断する。手順は `docs/ai/CONTENT-FLOW.md`。
 
 ### 記事の品質基準
+- 体験談・実測・口コミを作らない。料金・規制などの数字は公式情報で確かめ、出典と確認日を書く
 - フロントマター: title, description(120字以内), category, tags, publishedAt, updatedAt, author, faq(2つ以上) が必須
 - CTA: `<CTA service="xxx" placement="top|middle|bottom" />` を最低3箇所
 - 内部リンク: 最低3本。うち1本は比較LP（/compare/*）へ
@@ -48,13 +51,13 @@ kaigai-digital.com は「海外渡航者のネット・デジタル環境を国�
 1. 対象ファイルを直接編集
 2. `updatedAt` を今日の日付に更新
 3. quality-check.ts で確認
-4. git commit
+4. git commit → PR → レビューと経営判断エージェントの判断（`docs/ai/CONTENT-FLOW.md`・`docs/ai/decision-policy.md`）
 
 ### 記事公開後のワークフロー
-1. `npx tsx scripts/promote-draft.ts "src/content/drafts/{path}"` で公開
-2. `npx tsx scripts/ping-blogmura.ts` でブログ村ping送信
-3. `npx tsx scripts/request-indexing.ts --since $(date +%Y-%m-%d)` でインデックスリクエスト
-4. git commit & push
+1. `npx tsx scripts/promote-draft.ts "src/content/drafts/{path}" --no-ping` で公開ディレクトリに移動し、PR → 経営判断エージェントの判断 → マージ（`docs/ai/decision-policy.md`）
+2. 本番URLで表示を確認する
+3. オーナーのMacのChrome（Claude in Chrome）から Search Console で登録リクエストを送る。Chromeにつながらないときは送らず、送れなかったURLを日次レポートに書く
+4. ブログ村ping：送るかどうかオーナー確認待ち。決まるまで送らない（`--no-ping` を付け、`ping-blogmura.ts` は使わない）
 
 ## よく使うコマンド
 ```bash
@@ -64,18 +67,16 @@ npx tsx scripts/quality-check.ts
 # 品質チェック（特定記事）
 npx tsx scripts/quality-check.ts --path "src/content/drafts/china/*.mdx"
 
-# ドラフトを公開（公開後にブログ村pingを自動送信）
-npx tsx scripts/promote-draft.ts "src/content/drafts/china/line-vpn.mdx"
-
+# ブログ村pingは送るかどうかオーナー確認待ち。当面は下の --no-ping だけを使う
 # ドラフトを公開（ping送信なし）
 npx tsx scripts/promote-draft.ts "src/content/drafts/china/line-vpn.mdx" --no-ping
 
-# ブログ村ping手動送信
+# ブログ村ping手動送信（オーナー確認待ちのため当面使わない）
 npx tsx scripts/ping-blogmura.ts
 npx tsx scripts/ping-blogmura.ts --url /china/net-guide
 npx tsx scripts/ping-blogmura.ts --dry-run
 
-# Google Indexing API（.env.localにキー設定済み）
+# Google Indexing API（.env.localにキー設定済み。日次作業では Search Console をChromeから使う。docs/ai/bots.md）
 npx tsx scripts/request-indexing.ts --since 2026-03-31
 npx tsx scripts/request-indexing.ts --urls https://kaigai-digital.com/china/line-vpn
 npx tsx scripts/request-indexing.ts --since 2026-03-31 --dry-run
