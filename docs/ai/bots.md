@@ -19,7 +19,7 @@ Kaigai Digital の運営で今動いている仕組みの一覧。オーナー�
 | 記事の品質チェック（CI） | 記事を変えるPRごと | 品質チェックと内部リンクチェック | `.github/workflows/article-quality-check.yml` |
 | SEOレポートのテスト（CI） | レポート関連のPRごと | テストと型チェック | `.github/workflows/seo-report-test.yml` |
 | Vercelのビルド判定テスト（CI） | 判定スクリプトのPRごと | ビルドを飛ばす判定のテスト | `.github/workflows/vercel-ignore-test.yml` |
-| Vercelのビルド判定 | mainへのpushごと | データだけのコミットは本番ビルドを飛ばす | `vercel.json`・`scripts/vercel-ignore-build.sh` |
+| Vercelのビルド判定 | すべてのブランチへのpushごと | データだけのコミットは本番ビルドを飛ばす | `vercel.json`・`scripts/vercel-ignore-build.sh` |
 | SEOレビュー役 | PRごと（日次作業の中） | SEO観点のレビュー | `docs/ai/CONTENT-FLOW.md` |
 | ファクトチェック役 | 記事を変えるPRごと | 事実の主張を出典と照合 | `docs/ai/CONTENT-FLOW.md` |
 | 価値と読みやすさのレビュー役 | 記事を変えるPRごと | 競合との比較と読みやすさの判定 | `docs/ai/CONTENT-FLOW.md` |
@@ -64,11 +64,11 @@ Kaigai Digital の運営で今動いている仕組みの一覧。オーナー�
 - 記事の品質チェック：`src/content/countries|compare|guide` を変えるPRで、`quality-check.ts` と `check-internal-links.ts` を実行
 - SEOレポートのテスト：レポート・振り分けのスクリプトを変えるPRで、テストと型チェック
 - Vercelのビルド判定テスト：判定スクリプトや `vercel.json` を変えるPRで実行
-- 権限：読み取りだけ
+- 権限：SEOレポートのテストは読み取りだけ（`contents: read`）。記事の品質チェックとビルド判定テストは権限を指定しておらず、リポジトリ既定のトークン権限で動く（既定の設定はリポジトリから見えないため要確認）
 - 止まる条件：テストの失敗。失敗したPRは経営判断エージェントがマージしない
 
 ### Vercelのビルド判定
-- `reports/` だけのコミットでは本番ビルドを飛ばす。判定できないときは必ずビルドする
+- どのブランチへのpushでも判定が動く。`reports/` だけのコミットではビルドを飛ばす。判定できないときは必ずビルドする
 - 要確認：Vercelのダッシュボード・ログはこの作業環境から見られない
 
 ### レビュー役（サブエージェント）
@@ -87,4 +87,4 @@ Kaigai Digital の運営で今動いている仕組みの一覧。オーナー�
 - 本番URLでの表示確認：日次作業スレッドが行う
 - Search Console の登録リクエスト：オーナーのMacのChrome（Claude in Chrome）から、日次作業スレッドが送る。Macが起きていない・つながらないときは送れなかったURLとして日次レポートに書き、次の日次作業で再度試す
 - `scripts/request-indexing.ts`（Indexing API）：要確認。2026-12-02時点で、この作業環境ではキーが使えず、Chromeから送っている
-- ブログ村ping（`scripts/ping-blogmura.ts`、`promote-draft.ts` の既定動作）：要確認。判断基準でどう扱うか（「外部への連絡」に当たるか）が決まっていない。決まるまでは送らない
+- ブログ村ping（`scripts/ping-blogmura.ts`、`promote-draft.ts` の既定動作）：要確認。判断基準でどう扱うか（「外部への連絡」に当たるか）が決まっていない。決まるまでは送らない（`promote-draft.ts` は `--no-ping` で使う）。`CLAUDE.md` の「記事公開後のワークフロー」はpingと Indexing API を書いたままで、直すにはオーナー確認が要る
