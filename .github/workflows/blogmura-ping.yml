@@ -1,0 +1,60 @@
+# ブログ村ping（公開・更新のたびに自動送信）
+# 本番デプロイ（Vercel の Production）が成功し、前回の本番デプロイから記事が変わっていたら ping を送る。
+# 根拠：オーナー 2026-12-02「pingも自動で送られるようにしたい」（Issue #274）。動きの説明は docs/ai/bots.md
+name: Blogmura ping
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: read
+
+concurrency:
+  group: blogmura-ping
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+          fetch-depth: 0
+
+      - name: Check whether articles changed
+        id: changed
+        if: github.event_name == 'deployment_status'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DEPLOY_ID: ${{ github.event.deployment.id }}
+          DEPLOY_SHA: ${{ github.event.deployment.sha }}
+        run: |
+          # 今回より前の本番デプロイのコミットを探す（無ければ直前のコミット）
+          PREV_SHA=$(gh api "repos/$REPO/deployments?environment=Production&per_page=20" \
+            --jq "[.[] | select(.id < $DEPLOY_ID)][0].sha // empty")
+          if [ -z "$PREV_SHA" ] || ! git cat-file -e "$PREV_SHA^{commit}" 2>/dev/null; then
+            PREV_SHA=$(git rev-parse "$DEPLOY_SHA^1")
+          fi
+          echo "Compare: $PREV_SHA..$DEPLOY_SHA"
+          CHANGED=$(git diff --name-only "$PREV_SHA" "$DEPLOY_SHA" -- \
+            'src/content/countries/' 'src/content/compare/' 'src/content/guide/' || true)
+          if [ -n "$CHANGED" ]; then
+            echo "Changed articles:"
+            echo "$CHANGED"
+            echo "articles=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No article changes; skipping ping"
+            echo "articles=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Send Blogmura ping
+        if: github.event_name == 'workflow_dispatch' || steps.changed.outputs.articles == 'true'
+        run: npx --yes tsx@4 scripts/ping-blogmura.ts

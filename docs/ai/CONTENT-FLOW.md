@@ -9,7 +9,7 @@
 4. 編集する（`CLAUDE.md` の品質基準と `prompts/` のルールに従う）
 5. PR を作り、CI（quality-check）と Vercel のプレビューのビルドを通す
 6. 3つの独立レビューを別々のサブエージェントで行い、指摘を直す（下のチェックリスト）
-7. 経営判断エージェント（作業した本人とは別のサブエージェント）が `docs/ai/decision-policy.md` に照らしてマージ・公開するかを決め、`docs/ai/decision-log.md` に記録する。条件を満たせばマージし、本番での表示を確認して、オーナーのMacのChromeから Search Console の登録リクエストを送る。オーナー確認に当たるものは、プレビューURLとレビュー結果を添えてオーナーに確認する
+7. 経営判断エージェント（作業した本人とは別のサブエージェント）が `docs/ai/decision-policy.md` に照らしてマージ・公開するかを決め、`docs/ai/decision-log.md` に記録する。条件を満たせばマージし、本番での表示を確認して、オーナーのMacのChromeから Search Console の登録リクエストを送る。ブログ村pingは本番デプロイ後に GitHub Actions が自動で送るので、送れたかを確かめる。オーナー確認に当たるものは、プレビューURLとレビュー結果を添えてオーナーに確認する
 8. `docs/ai/WORKLOG.md` と `HANDOFF.md` を更新する
 
 ## 3つの独立レビュー

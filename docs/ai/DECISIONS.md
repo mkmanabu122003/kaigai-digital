@@ -25,3 +25,9 @@
 - 基準は `docs/ai/decision-policy.md`、仕組みの一覧は `docs/ai/bots.md`、判断の記録は `docs/ai/decision-log.md`
 - Search Console の登録リクエストもエージェントが送る（オーナーのMacのChromeから。Macが起きているときだけ）
 - 価値チェック合格を公開の条件にし、素材は自動で集める（オーナー「素材は全て自動で取得してください」）
+
+## 2026-12-02 ブログ村pingは公開のたびに自動で送る
+- オーナーの言葉：「pingも自動で送られるようにしたい」
+- 方式：Vercel の本番デプロイ成功をきっかけに GitHub Actions（`.github/workflows/blogmura-ping.yml`）が送る。前回の本番デプロイから記事が変わったときだけ送る
+- 理由：本番に反映される前に送るとブログ村が新しい記事を読めない。作業用のクラウド環境からは ping.blogmura.com に接続できない
+- `promote-draft.ts` からは送らない（マージ前のブランチで動くため）

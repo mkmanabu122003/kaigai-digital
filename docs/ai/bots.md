@@ -1,6 +1,6 @@
 # 各botの動き
 
-最終更新：2026-12-02（Issue #272）
+最終更新：2026-12-02（Issue #272、ブログ村pingは Issue #274）
 
 Kaigai Digital の運営で今動いている仕組みの一覧。オーナーはここで「何が・いつ・何を見て・何をして・どこで止まるか」を確認する。
 判断の基準は `docs/ai/decision-policy.md`、判断の記録は `docs/ai/decision-log.md`。
@@ -19,6 +19,7 @@ Kaigai Digital の運営で今動いている仕組みの一覧。オーナー�
 | 記事の品質チェック（CI） | 記事を変えるPRごと | 品質チェックと内部リンクチェック | `.github/workflows/article-quality-check.yml` |
 | SEOレポートのテスト（CI） | レポート関連のPRごと | テストと型チェック | `.github/workflows/seo-report-test.yml` |
 | Vercelのビルド判定テスト（CI） | 判定スクリプトのPRごと | ビルドを飛ばす判定のテスト | `.github/workflows/vercel-ignore-test.yml` |
+| ブログ村ping | 本番デプロイが成功するたび | 記事が変わっていればブログ村にpingを送る | `.github/workflows/blogmura-ping.yml` |
 | Vercelのビルド判定 | すべてのブランチへのpushごと | データだけのコミットは本番ビルドを飛ばす | `vercel.json`・`scripts/vercel-ignore-build.sh` |
 | SEOレビュー役 | PRごと（日次作業の中） | SEO観点のレビュー | `docs/ai/CONTENT-FLOW.md` |
 | ファクトチェック役 | 記事を変えるPRごと | 事実の主張を出典と照合 | `docs/ai/CONTENT-FLOW.md` |
@@ -60,6 +61,16 @@ Kaigai Digital の運営で今動いている仕組みの一覧。オーナー�
 - 権限：`contents: write`
 - 止まる条件：取得が失敗したとき（変更が無ければコミットしない）
 
+### ブログ村ping（GitHub Actions）
+- いつ：Vercel の本番デプロイ（Production）が成功したとき（GitHub の deployment_status）。手動実行もできる
+- 入力：今回と前回の本番デプロイのコミットの差分（`src/content/countries|compare|guide`）
+- 出力：記事が変わっていれば `scripts/ping-blogmura.ts` でサイトトップのpingを1回送る（ブログ村は1回のpingでサイトを読みに来る）。記事が変わっていなければ送らない
+- 権限：`contents: read`、`deployments: read`
+- 止まる条件：pingが失敗・拒否されたとき（ジョブが失敗になる。自動では再送しない）。日次作業スレッドがActionsの結果を見て、失敗していれば日次レポートに書く
+- 根拠：オーナー 2026-12-02「pingも自動で送られるようにしたい」（Issue #274）
+- 作業用のクラウド環境からは ping.blogmura.com に接続できない（2026-12-02 確認）ため、スレッドからではなくActionsから送る
+- 要確認：Vercel が GitHub に送る本番デプロイの環境名が「Production」であること（2026-12-02 時点の履歴では「Production」）。変わるとpingが送られなくなる
+
 ### CI（GitHub Actions）
 - 記事の品質チェック：`src/content/countries|compare|guide` を変えるPRで、`quality-check.ts` と `check-internal-links.ts` を実行
 - SEOレポートのテスト：レポート・振り分けのスクリプトを変えるPRで、テストと型チェック
@@ -87,4 +98,4 @@ Kaigai Digital の運営で今動いている仕組みの一覧。オーナー�
 - 本番URLでの表示確認：日次作業スレッドが行う
 - Search Console の登録リクエスト：オーナーのMacのChrome（Claude in Chrome）から、日次作業スレッドが送る。Macが起きていない・つながらないときは送れなかったURLとして日次レポートに書き、次の日次作業で再度試す
 - `scripts/request-indexing.ts`（Indexing API）：要確認。2026-12-02時点で、この作業環境ではキーが使えず、Chromeから送っている
-- ブログ村ping（`scripts/ping-blogmura.ts`、`promote-draft.ts` の既定動作）：要確認。判断基準でどう扱うか（「外部への連絡」に当たるか）が決まっていない。オーナー確認待ち。決まるまでは送らない（`promote-draft.ts` は `--no-ping` で使う。`CLAUDE.md` の手順からも外してある）
+- ブログ村ping：上の「ブログ村ping（GitHub Actions）」が自動で送る。`promote-draft.ts` はマージ前のブランチで動くため、pingは送らない（`--no-ping` は付けても付けなくても同じ）。日次作業スレッドは送れたかを確かめる
