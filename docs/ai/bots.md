@@ -87,4 +87,4 @@ Kaigai Digital の運営で今動いている仕組みの一覧。オーナー�
 - 本番URLでの表示確認：日次作業スレッドが行う
 - Search Console の登録リクエスト：オーナーのMacのChrome（Claude in Chrome）から、日次作業スレッドが送る。Macが起きていない・つながらないときは送れなかったURLとして日次レポートに書き、次の日次作業で再度試す
 - `scripts/request-indexing.ts`（Indexing API）：要確認。2026-12-02時点で、この作業環境ではキーが使えず、Chromeから送っている
-- ブログ村ping（`scripts/ping-blogmura.ts`、`promote-draft.ts` の既定動作）：要確認。判断基準でどう扱うか（「外部への連絡」に当たるか）が決まっていない。決まるまでは送らない（`promote-draft.ts` は `--no-ping` で使う）。`CLAUDE.md` の「記事公開後のワークフロー」はpingと Indexing API を書いたままで、直すにはオーナー確認が要る
+- ブログ村ping（`scripts/ping-blogmura.ts`、`promote-draft.ts` の既定動作）：要確認。判断基準でどう扱うか（「外部への連絡」に当たるか）が決まっていない。オーナー確認待ち。決まるまでは送らない（`promote-draft.ts` は `--no-ping` で使う。`CLAUDE.md` の手順からも外してある）

@@ -4,7 +4,7 @@
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
 
 1. 最初に `docs/ai/decision-policy.md`（判断基準）と `docs/ai/bots.md`（各botの動き）を読む。続いてこのファイル、`BACKLOG.md`・`KPI.md`・`WORKLOG.md`・`decision-log.md`、最新の自動SEOレポートPR（`seo-analysis/report`）を読む
-2. 1サイクル進める：Issue → ブランチ → PR。記事を変えるときは `docs/ai/CONTENT-FLOW.md` の手順で、素材は自動で集める（実機画面・速度測定・体験談は作らない。登録・課金・アカウント作成はしない）。`prompts/` の「実体験的表現を入れる」指示より、体験談を作らない方針を優先する。下書きの公開に `promote-draft.ts` を使うときは `--no-ping` を付ける（`CLAUDE.md` の公開後ワークフローより、この節を優先する）
+2. 1サイクル進める：Issue → ブランチ → PR。記事を変えるときは `docs/ai/CONTENT-FLOW.md` の手順で、素材は自動で集める（実機画面・速度測定・体験談は作らない。登録・課金・アカウント作成はしない）。下書きの公開に `promote-draft.ts` を使うときは `--no-ping` を付ける（ブログ村pingはオーナー確認待ち）
 3. レビュー：SEOレビュー、ファクトチェック、価値と読みやすさ を別々のサブエージェントで行い、指摘を直す（SEOだけの修正はSEOレビューのみ）
 4. 経営判断：作業した本人とは別のサブエージェント（経営判断エージェント）に、`decision-policy.md`・PR・CI結果・レビュー結果・出典一覧を渡して判断させる
 5. 判断が「マージ・公開する」なら通常のマージ。本番URLで表示を確認し、公開・更新したURLを オーナーのMacのChrome（Claude in Chrome）から Search Console で登録リクエストする。Chromeにつながらない（Macが起きていない・道具が無い）ときは送らず、送れなかったURLをレポートに書く
@@ -14,10 +14,8 @@
 
 ## オーナー承認待ち
 - 判断基準と設定ファイル（Issue #272）のPR：botの設定ファイルの変更なのでオーナー確認
-- `prompts/system-prompt.md` 9行目と `prompts/system-prompt-v2.md` 20行目（`batch-generate.ts` が優先して読む）の「実体験的表現を入れる」が、体験談を作らない方針と矛盾している。直すかオーナー判断待ち
-- `CLAUDE.md` の「記事公開後のワークフロー」（ブログ村ping、Indexing API）と `AGENTS.md` の「オーナー承認が必要」の一覧が、新しい判断基準と食い違っている。どちらも設定ファイルなので、直すかオーナー判断待ち（それまでは `docs/ai/decision-policy.md` を優先する）
+- ブログ村pingを送るかどうか（`CLAUDE.md` の公開後ワークフローからは外してある）
 - 振り分けのうち統合（301＝URL変更）とnoindexの実行（`docs/ai/INDEX-TRIAGE.md`）。「再登録を狙う」記事の加筆はエージェントが判断して進める
-- ブログ村ping（`promote-draft.ts` の既定動作）を「外部への連絡」として扱うか。決まるまでは送らない
 - 検証用に作った一時ブランチ2本の削除（`test/vercel-ignore-verify`、`seo-analysis/ignore-verify-tmp`）。この作業環境からはブランチ削除が許可されないため、GitHubの画面から削除する
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
