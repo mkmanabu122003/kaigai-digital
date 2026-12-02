@@ -51,7 +51,7 @@ kaigai-digital.com は「海外渡航者のネット・デジタル環境を国�
 1. 対象ファイルを直接編集
 2. `updatedAt` を今日の日付に更新
 3. quality-check.ts で確認
-4. git commit
+4. git commit → PR → レビューと経営判断エージェントの判断（`docs/ai/CONTENT-FLOW.md`・`docs/ai/decision-policy.md`）
 
 ### 記事公開後のワークフロー
 1. `npx tsx scripts/promote-draft.ts "src/content/drafts/{path}" --no-ping` で公開ディレクトリに移動し、PR → 経営判断エージェントの判断 → マージ（`docs/ai/decision-policy.md`）
