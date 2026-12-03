@@ -24,6 +24,7 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-03）
+- オーナー了承（「全て進めて」）の計測改善3件：①日次SEOレポートに記事別・位置別のCTA表示とクリック（PR #283）②アフィリエイトリンクに記事・位置の識別子（A8: `id1`=記事スラッグの英数字、`id2`=位置。A8管理画面の「パラメータ計測レポート」に成果単位で出る／Surfshark: `aff_sub`=記事、`aff_sub2`=位置。`src/lib/affiliates.ts` の `getTrackedUrl`）③GA4で `affiliate_click` をキーイベントに登録（12/3 22:55、登録日以降の集計に反映）。かべネコ（`t=`）とWise招待リンクは公式の仕様が確かめられないため変えていない。12/3 にクラウドブラウザでA8（NordVPN）とSurfsharkのリンクに識別子を付けて開き、広告主のページへ正しく移ることを確認（Surfsharkは着地URLに aff_sub が残った）
 - PR #282（Issue #281）：台湾eSIM記事への内部リンク3本をマージ。本番で3ページともリンクを確認（paypay-overseas・rakuten-mobile-overseas は最終更新 2026-12-03、airalo-vs-trifa は 2026-04-11 のまま）。効果測定の基準は `KPI.md`
 - PR #278（Issue #277）：`/taiwan/netflix-chiebukuro` を公式ヘルプどおりに全面書き直し、`/taiwan/vpn-chiebukuro` のABEMAの記述を最新ヘルプに合わせた。経営判断エージェントの判断でマージ（`decision-log.md`）
 - 12/3 09:18 の本番デプロイ後、ブログ村pingが自動で送られ受け付けられた（サイト全体へのping）。12/2に未送信だったかべネコ2記事の分の手動実行は不要

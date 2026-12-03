@@ -127,3 +127,39 @@ export function getServicesByCategory(
 export function getServiceById(id: string): AffiliateService | undefined {
   return affiliateLinks[id];
 }
+
+// 記事別・位置別に成果を分けるため、ASPが公式に用意しているパラメータをリンクに足す。
+// - A8.net: id1〜id5（半角英数字のみ・各50byteまで）。結果はA8管理画面の「パラメータ計測レポート」
+//   https://support.a8.net/a8/as/faq/manual/a8-parameter-guide.php
+// - TUNE（Surfshark の aff_c リンク）: aff_sub〜aff_sub5（URLエンコード・500文字まで）
+//   https://support.tune.com/hc/en-us/articles/1500008230302
+// 仕様を確かめられないASP（かべネコ、Wise招待リンク）はそのまま返す。
+const A8_MAX = 50;
+function a8Value(v: string): string {
+  return v.replace(/[^A-Za-z0-9]/g, "").slice(0, A8_MAX);
+}
+
+export function getTrackedUrl(service: AffiliateService, articleSlug: string, placement: string): string {
+  let url: URL;
+  try {
+    url = new URL(service.url);
+  } catch {
+    return service.url;
+  }
+  if (url.hostname === "px.a8.net" && url.searchParams.has("a8mat")) {
+    const article = a8Value(articleSlug);
+    const pos = a8Value(placement);
+    // a8mat の "+" を崩さないよう、元のURLに文字列で足す
+    let out = service.url;
+    if (article) out += `&id1=${article}`;
+    if (pos) out += `&id2=${pos}`;
+    return out;
+  }
+  if (url.pathname === "/aff_c" && url.searchParams.has("offer_id") && url.searchParams.has("aff_id")) {
+    let out = service.url;
+    if (articleSlug) out += `&aff_sub=${encodeURIComponent(articleSlug.slice(0, 200))}`;
+    if (placement) out += `&aff_sub2=${encodeURIComponent(placement.slice(0, 50))}`;
+    return out;
+  }
+  return service.url;
+}
