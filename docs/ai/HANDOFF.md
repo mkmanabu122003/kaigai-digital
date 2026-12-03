@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-02 時点）
+# 引き継ぎ（2026-12-03 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -14,13 +14,18 @@
 
 ## オーナー承認待ち
 
-- ブログ村pingの自動送信（Issue #274）のPRのマージ（botの設定ファイルの変更のため）。マージ後、PR #269 などまだpingしていない公開分のために Actions の「Blogmura ping」を1回手動実行する（このPRのマージでは記事が変わらないので自動では送られない）
+- PR #269 のかべネコ2記事のブログ村pingは未送信（PR #275 は12/2にマージ済み。この作業環境から Actions を手動実行する権限がない）。オーナーが Actions の「Blogmura ping」を1回手動実行すると送れる
 - 振り分けのうち統合（301＝URL変更）とnoindexの実行（`docs/ai/INDEX-TRIAGE.md`）。「再登録を狙う」記事の加筆はエージェントが判断して進める
 - 検証用に作った一時ブランチ2本の削除（`test/vercel-ignore-verify`、`seo-analysis/ignore-verify-tmp`）。この作業環境からはブランチ削除が許可されないため、GitHubの画面から削除する
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
+## 完了（2026-12-03）
+- PR #278（Issue #277）：`/taiwan/netflix-chiebukuro` を公式ヘルプどおりに全面書き直し、`/taiwan/vpn-chiebukuro` のABEMAの記述を最新ヘルプに合わせた。経営判断エージェントの判断でマージ（`decision-log.md`）
+- ABEMAのヘルプは、新しいページが「一部の地域を除き、各国でABEMAをご利用いただけます（VPNは推奨環境外）」、古いページが「海外IP・VPNでは視聴不可」と分かれている（12/3確認）。記事では両方を書き、台湾で見られるかは現地で確かめるよう案内している
+
 ## 完了（2026-12-02）
 - PR #273（判断基準・bot一覧・判断ログ、CLAUDE.md・AGENTS.md・記事生成の指示の修正）をオーナーOKでマージ。以後は `docs/ai/decision-policy.md` で判断する
+- PR #275（ブログ村pingの自動送信）をオーナーOKでマージ
 - PR #271（台湾VPN記事の書き直し）はオーナーOKでマージ・本番反映済み。Search Console の登録リクエストはオーナーのMacのChromeから送信済み
 - PR #267（未登録51URLの振り分け一覧）はマージ済み
 - PR #269（かべネコ2記事）は12/1夜にオーナーの「公開だけして」でマージ・本番反映済み（ブログ村ping・インデックス依頼は未実施）
@@ -30,12 +35,12 @@
 - 未登録51URLの振り分け：統合16／noindex候補10／再登録4／強化21（#266、PR #267）
 
 ## エージェントが判断する持ち越し（2026-12-02〜）
-- `/taiwan/netflix-chiebukuro` の全面書き直し：本文・FAQの「VPNで日本サーバーに接続すればTVer・ABEMAが見られる」は、ABEMA公式（海外IP・VPN経由は視聴不可）とTVer公式（VPN視聴はサポート対象外）に反する。「完全合法」の表現も根拠なし。同じ主張は他国のNetflix・動画記事にもある可能性。全面書き直しは「エージェントが決めて理由をログに残すもの」
+- 動画記事の主張の見直し（Issue #279）：`/taiwan/net-guide`（FAQ・状況表・「VPNが必要な場面」・まとめ）、`/korea/netflix-chiebukuro`、`/thailand/netflix-vpn`、`/compare/streaming-vpn`、`/compare/best-vpn`、`/guide/japan-radio-abroad` に「VPNで日本の動画・radikoが使える」趣旨が残る。台湾のハブ `/taiwan/net-guide` が子記事2本と食い違っているので最優先。比較LP `/compare/streaming-vpn` は目的そのものが変わるため、作り直すかを判断ログに残す
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
 1. S-2 の実行：再登録4本の残り3本（`/china/short-trip`・`/china/vpn-legal-chiebukuro`・`/china/expat-net-chiebukuro`）→ 統合（トピック単位）→ S-8 を直してから noindex
-2. 動画系記事の主張の見直し（`/taiwan/netflix-chiebukuro` の全面書き直しから。エージェントが判断）
+2. Issue #279：`/taiwan/net-guide` の動画・VPNの記述を公式どおりに直す（台湾の3記事をそろえる）→ 韓国・タイ・比較LP
 3. S-3 / S-4：低CTR記事のtitle/description改善PR（登録数が22以上になったら主軸にする）
 4. R-1：CTAクリック計測の点検
 5. D-4 / D-5：lintエラー解消、tsxのdevDependencies化
@@ -55,7 +60,7 @@
 ## 制約・メモ
 - 記事の作成・加筆は `docs/ai/CONTENT-FLOW.md` の手順と3つのレビュー（SEO・ファクトチェック・価値と読みやすさ）で進める
 - かべネコの公式料金表（wallcats.net/price_table/）は12/1にクラウドのブラウザで確認できた（1ヶ月880円・3ヶ月2,340円・6ヶ月3,480円・12ヶ月5,760円、税込）。`/guide/kabeneko-setup` と `/china/kabeneko-vs-nordvpn` の料金表もこの価格と一致。出典と確認日はまだ書かれていない
-- この作業環境から help.tver.jp・help.abema.tv は、サブエージェントによって読めたり読めなかったりする
+- この作業環境から help.tver.jp・help.abema.tv・help.hulu.jp は WebFetch で読めないことがある。クラウドのブラウザなら読める（12/3）。Amazonのヘルプはクラウドのブラウザでも開けない
 - Vercelのダッシュボード・ログにはアクセスできない（過去の失敗3件の原因は未確認）。Preview URLはVercel認証で保護されている
 - 本番サイトはこの作業環境のプロキシから直接取得できない
 - この作業環境では npm の依存をインストールしていない（プロジェクトの依存のインストールはオーナー確認が要る）。テストは Node 22 の型除去で実行し、型チェックはCIに任せている
