@@ -14,6 +14,8 @@ export type GscPageRow = {
 export type GscQueryRow = GscPageRow & { query: string };
 
 export type Ga4Row = { dimension: string; count: number };
+// 記事（article_slug）×位置（placement）ごとのCTA表示とクリック
+export type Ga4BreakdownRow = { article: string; placement: string; views: number; clicks: number };
 
 export type CoverageSnapshot = {
   date: string; // YYYY-MM-DD（ファイル名）
@@ -56,6 +58,7 @@ export type ReportInput = {
   queries: GscQueryRow[];
   ga4Clicks: Ga4Row[];
   ga4Views: Ga4Row[];
+  ga4ByArticle?: Ga4BreakdownRow[];
   coverage: CoverageSnapshot[]; // 古い順
   content: ContentStats;
   ga4Error?: string;
@@ -424,7 +427,11 @@ export function renderReport(input: ReportInput): string {
     for (const r of rows) {
       md += `| ${cell(r.s)} | ${r.views} | ${r.clicks} | ${r.views > 0 ? pct(r.clicks / r.views) : "-"} |\n`;
     }
+    const totalViews = rows.reduce((a, r) => a + r.views, 0);
+    const totalClicks = rows.reduce((a, r) => a + r.clicks, 0);
+    md += `| **合計** | ${totalViews} | ${totalClicks} | ${totalViews > 0 ? pct(totalClicks / totalViews) : "-"} |\n`;
     md += `\n`;
+    md += renderArticleBreakdown(input.ga4ByArticle || []);
   }
 
   // ── 記事の運用 ──
@@ -474,4 +481,30 @@ export function periods(
     current: { startDate: ymd(start), endDate: ymd(end) },
     previous: { startDate: ymd(prevStart), endDate: ymd(prevEnd) },
   };
+}
+
+// 記事別・位置別の表。クリックの多い順、同数なら表示の多い順に上位 ARTICLE_ROWS 行。
+// 位置ごとの合計も添える（どの位置のボタンが押されているかを見るため）。
+const ARTICLE_ROWS = 15;
+export function renderArticleBreakdown(rows: Ga4BreakdownRow[]): string {
+  if (rows.length === 0) return "";
+  let md = `### 記事別・位置別\n\n`;
+  const sorted = [...rows].sort((a, b) => b.clicks - a.clicks || b.views - a.views);
+  md += `| 記事 | 位置 | CTA表示 | クリック | クリック率 |\n|------|------|--------|---------|-----------|\n`;
+  for (const r of sorted.slice(0, ARTICLE_ROWS)) {
+    md += `| ${cell(r.article)} | ${cell(r.placement)} | ${r.views} | ${r.clicks} | ${r.views > 0 ? pct(r.clicks / r.views) : "-"} |\n`;
+  }
+  if (sorted.length > ARTICLE_ROWS) md += `\nほか${sorted.length - ARTICLE_ROWS}行は日次JSONの \`ga4.byArticle\` にある。\n`;
+  const byPlacement = new Map<string, { views: number; clicks: number }>();
+  for (const r of rows) {
+    const t = byPlacement.get(r.placement) || { views: 0, clicks: 0 };
+    t.views += r.views;
+    t.clicks += r.clicks;
+    byPlacement.set(r.placement, t);
+  }
+  const placements = [...byPlacement.entries()].sort((a, b) => b[1].views - a[1].views);
+  md += `\n位置ごとの合計: ${placements
+    .map(([p, t]) => `${p} ${t.clicks}/${t.views}（${t.views > 0 ? pct(t.clicks / t.views) : "-"}）`)
+    .join("、")}\n\n`;
+  return md;
 }

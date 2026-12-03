@@ -145,6 +145,25 @@ test("renderReport: 冒頭に結論、主要指標と推移の表がある", () 
   assert.ok(md.indexOf("2026-11-30 | 17") < md.indexOf("2026-11-23 | 16"), "推移は新しい順");
 });
 
+test("renderReport: 記事別・位置別の表と合計行", () => {
+  const md = renderReport(
+    baseInput({
+      ga4Views: [{ dimension: "トリファ", count: 20 }, { dimension: "NordVPN", count: 10 }],
+      ga4Clicks: [{ dimension: "トリファ", count: 2 }],
+      ga4ByArticle: [
+        { article: "taiwan/esim-chiebukuro", placement: "top", views: 12, clicks: 2 },
+        { article: "taiwan/esim-chiebukuro", placement: "bottom", views: 8, clicks: 0 },
+        { article: "china/net-guide", placement: "top", views: 10, clicks: 0 },
+      ],
+    })
+  );
+  assert.match(md, /\| \*\*合計\*\* \| 30 \| 2 \| 6\.7% \|/);
+  assert.match(md, /### 記事別・位置別/);
+  assert.match(md, /\| taiwan\/esim-chiebukuro \| top \| 12 \| 2 \| 16\.7% \|/);
+  assert.ok(md.indexOf("| top | 12") < md.indexOf("| china/net-guide"), "クリックの多い順");
+  assert.match(md, /位置ごとの合計: top 2\/22（9\.1%）、bottom 0\/8（0\.0%）/);
+});
+
 test("renderReport: データ取得失敗とデータなしでも落ちない", () => {
   const md = renderReport(baseInput({ gscError: "quota", ga4Error: "denied" }));
   assert.match(md, /Search Consoleのデータ取得に失敗/);

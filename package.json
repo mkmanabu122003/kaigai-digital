@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test:vercel-ignore": "bash tests/vercel-ignore-build.test.sh",
     "test:seo-report": "npx --yes tsx@4 --test tests/seo-report.test.ts",
-    "test:index-triage": "npx --yes tsx@4 --test tests/index-triage.test.ts"
+    "test:index-triage": "npx --yes tsx@4 --test tests/index-triage.test.ts",
+    "test:affiliates": "npx --yes tsx@4 --test tests/affiliates.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.80.0",

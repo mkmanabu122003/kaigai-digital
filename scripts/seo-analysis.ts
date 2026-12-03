@@ -7,6 +7,7 @@ import { BetaAnalyticsDataClient } from "@google-analytics/data";
 import {
   type ContentStats,
   type CoverageSnapshot,
+  type Ga4BreakdownRow,
   type Ga4Row,
   type GscPageRow,
   type GscQueryRow,
@@ -127,6 +128,46 @@ async function fetchGa4Events(
     dimension: row.dimensionValues?.[0]?.value || "(not set)",
     count: parseInt(row.metricValues?.[0]?.value || "0", 10),
   }));
+}
+
+// 記事（article_slug）×位置（placement）ごとの affiliate_click と cta_view
+async function fetchGa4ByArticle(auth: Auth, period: Period): Promise<Ga4BreakdownRow[]> {
+  const credentials = auth.jsonContent || (await auth.getCredentials());
+  const client = new BetaAnalyticsDataClient({
+    credentials: credentials as { client_email: string; private_key: string },
+  });
+
+  const [response] = await client.runReport({
+    property: `properties/${GA4_PROPERTY_ID}`,
+    dateRanges: [period],
+    dimensions: [
+      { name: "customEvent:article_slug" },
+      { name: "customEvent:placement" },
+      { name: "eventName" },
+    ],
+    metrics: [{ name: "eventCount" }],
+    dimensionFilter: {
+      filter: {
+        fieldName: "eventName",
+        inListFilter: { values: ["affiliate_click", "cta_view"] },
+      },
+    },
+    limit: 1000,
+  });
+
+  const map = new Map<string, Ga4BreakdownRow>();
+  for (const row of response.rows || []) {
+    const article = row.dimensionValues?.[0]?.value || "(not set)";
+    const placement = row.dimensionValues?.[1]?.value || "(not set)";
+    const event = row.dimensionValues?.[2]?.value;
+    const count = parseInt(row.metricValues?.[0]?.value || "0", 10);
+    const key = `${article}\u0000${placement}`;
+    const r = map.get(key) || { article, placement, views: 0, clicks: 0 };
+    if (event === "affiliate_click") r.clicks += count;
+    else r.views += count;
+    map.set(key, r);
+  }
+  return [...map.values()];
 }
 
 // ─── Issues（スナップショット保存用。従来と同じ形式） ───
@@ -253,6 +294,10 @@ function loadCoverage(): CoverageSnapshot[] {
     });
 }
 
+function sumCount(rows: Ga4Row[]): number {
+  return rows.reduce((a, r) => a + r.count, 0);
+}
+
 function errorMessage(e: unknown): string {
   return e instanceof Error ? e.message : String(e);
 }
@@ -286,11 +331,15 @@ async function main() {
   console.log("📊 GA4 アフィリエイトデータ取得中...");
   let ga4Clicks: Ga4Row[] = [];
   let ga4Views: Ga4Row[] = [];
+  let ga4ByArticle: Ga4BreakdownRow[] = [];
   let ga4Error: string | undefined;
   try {
     ga4Clicks = await fetchGa4Events(auth, current, "affiliate_click", "customEvent:service_name");
     ga4Views = await fetchGa4Events(auth, current, "cta_view", "customEvent:service_name");
-    console.log(`  ✅ クリック${ga4Clicks.length}件, 表示${ga4Views.length}件`);
+    ga4ByArticle = await fetchGa4ByArticle(auth, current);
+    console.log(
+      `  ✅ クリック${sumCount(ga4Clicks)}回, 表示${sumCount(ga4Views)}回（${ga4Clicks.length}サービス、記事×位置 ${ga4ByArticle.length}行）`
+    );
   } catch (e) {
     ga4Error = errorMessage(e);
     console.error(`  ❌ GA4データ取得失敗: ${ga4Error}`);
@@ -306,6 +355,7 @@ async function main() {
     queries,
     ga4Clicks,
     ga4Views,
+    ga4ByArticle,
     coverage: loadCoverage(),
     content,
     gscError,
@@ -340,12 +390,13 @@ async function main() {
     counts: {
       gscPages: pages.length,
       gscQueries: queries.length,
-      ga4AffiliateClicks: ga4Clicks.length,
-      ga4CtaViews: ga4Views.length,
+      // 2026-12-04 から回数の合計（それまではサービスの数を入れていた）
+      ga4AffiliateClicks: sumCount(ga4Clicks),
+      ga4CtaViews: sumCount(ga4Views),
       issues: issues.length,
     },
     gsc: { pages, queries, prevPages },
-    ga4: { affiliateClicks: ga4Clicks, ctaViews: ga4Views },
+    ga4: { affiliateClicks: ga4Clicks, ctaViews: ga4Views, byArticle: ga4ByArticle },
     issues,
   };
   // GSCが取れなかった日は空のデータで時系列を汚さないよう保存しない

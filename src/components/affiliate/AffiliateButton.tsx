@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { getServiceById } from "@/lib/affiliates";
+import { getServiceById, getTrackedUrl } from "@/lib/affiliates";
 import { trackAffiliateClick, trackCtaView } from "@/lib/ga";
 
 type Props = {
@@ -50,7 +50,7 @@ export default function AffiliateButton({
   return (
     <div ref={ref} className="my-6 flex justify-center">
       <a
-        href={service.url}
+        href={getTrackedUrl(service, articleSlug, placement)}
         target="_blank"
         rel="noopener noreferrer nofollow"
         onClick={handleClick}
