@@ -18,3 +18,4 @@
 | 2026-12-02 | オーナーの指示（「pingも自動で送られるようにしたい」）で、ブログ村pingを本番デプロイ成功後に GitHub Actions から自動で送る形にした。記事が変わったデプロイだけ送る。`promote-draft.ts` からは送らないよう変更し、「オーナー確認待ち」の記載を直した | #274 |
 | 2026-12-03 | `/taiwan/netflix-chiebukuro` を全面書き直し（「VPNでTVer・ABEMAが見られる」を削除）。TVer・ABEMA・Netflix・NHK ONE・U-NEXT・Huluの公式ヘルプを12/3に確認して早見表に。公式ヘルプのスクリーンショット2枚、出発前のダウンロード、台湾で正規に見られる日本の番組、Netflixのデータ量を追加。ABEMAの最新ヘルプ（「一部の地域を除き利用可」）に合わせて `/taiwan/vpn-chiebukuro` も修正。3レビュー：SEO問題なし／FC修正済み／価値・読みやすさ合格。経営判断エージェントの判断でマージ | #277, PR #278 |
 | 2026-12-03 | ほかの動画記事（net-guide・韓国・タイ・streaming-vpn・best-vpn・radiko）に残る同じ誤りをIssue化 | #279 |
+| 2026-12-03 | 本番で2記事の表示を確認。ブログ村pingの自動送信は成功。Search Console の登録リクエストはMacのChromeにつながらず未送信 | — |

@@ -14,13 +14,17 @@
 
 ## オーナー承認待ち
 
-- PR #269 のかべネコ2記事のブログ村pingは未送信（PR #275 は12/2にマージ済み。この作業環境から Actions を手動実行する権限がない）。オーナーが Actions の「Blogmura ping」を1回手動実行すると送れる
 - 振り分けのうち統合（301＝URL変更）とnoindexの実行（`docs/ai/INDEX-TRIAGE.md`）。「再登録を狙う」記事の加筆はエージェントが判断して進める
 - 検証用に作った一時ブランチ2本の削除（`test/vercel-ignore-verify`、`seo-analysis/ignore-verify-tmp`）。この作業環境からはブランチ削除が許可されないため、GitHubの画面から削除する
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
+## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/taiwan/netflix-chiebukuro`、`https://kaigai-digital.com/taiwan/vpn-chiebukuro`（12/3の更新分。MacのChromeにつながらず送れなかった）
+- かべネコ2記事（PR #269、12/1公開）も登録リクエストは未実施
+
 ## 完了（2026-12-03）
 - PR #278（Issue #277）：`/taiwan/netflix-chiebukuro` を公式ヘルプどおりに全面書き直し、`/taiwan/vpn-chiebukuro` のABEMAの記述を最新ヘルプに合わせた。経営判断エージェントの判断でマージ（`decision-log.md`）
+- 12/3 09:18 の本番デプロイ後、ブログ村pingが自動で送られ受け付けられた（サイト全体へのping）。12/2に未送信だったかべネコ2記事の分の手動実行は不要
 - ABEMAのヘルプは、新しいページが「一部の地域を除き、各国でABEMAをご利用いただけます（VPNは推奨環境外）」、古いページが「海外IP・VPNでは視聴不可」と分かれている（12/3確認）。記事では両方を書き、台湾で見られるかは現地で確かめるよう案内している
 
 ## 完了（2026-12-02）
