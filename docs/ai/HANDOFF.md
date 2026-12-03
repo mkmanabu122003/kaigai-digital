@@ -21,8 +21,10 @@
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
 - `https://kaigai-digital.com/taiwan/netflix-chiebukuro`、`https://kaigai-digital.com/taiwan/vpn-chiebukuro`（12/3の更新分。MacのChromeにつながらず送れなかった）
 - かべネコ2記事（PR #269、12/1公開）も登録リクエストは未実施
+- `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-03）
+- PR #282（Issue #281）：台湾eSIM記事への内部リンク3本をマージ。本番で3ページともリンクを確認（paypay-overseas・rakuten-mobile-overseas は最終更新 2026-12-03、airalo-vs-trifa は 2026-04-11 のまま）。効果測定の基準は `KPI.md`
 - PR #278（Issue #277）：`/taiwan/netflix-chiebukuro` を公式ヘルプどおりに全面書き直し、`/taiwan/vpn-chiebukuro` のABEMAの記述を最新ヘルプに合わせた。経営判断エージェントの判断でマージ（`decision-log.md`）
 - 12/3 09:18 の本番デプロイ後、ブログ村pingが自動で送られ受け付けられた（サイト全体へのping）。12/2に未送信だったかべネコ2記事の分の手動実行は不要
 - ABEMAのヘルプは、新しいページが「一部の地域を除き、各国でABEMAをご利用いただけます（VPNは推奨環境外）」、古いページが「海外IP・VPNでは視聴不可」と分かれている（12/3確認）。記事では両方を書き、台湾で見られるかは現地で確かめるよう案内している
