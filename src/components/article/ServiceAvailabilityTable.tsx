@@ -97,12 +97,12 @@ export default function ServiceAvailabilityTable({
 
       {hasLimited && (
         <p className="mt-3 text-sm text-gray-600">
-          △のサービスはVPNを使えば日本と同じように利用できます。
+          △は条件つきで使えるサービスです。条件は「利用可否」の欄と本文で確認してください。
           <Link
             href={vpnCompareLink}
             className="ml-1 font-medium text-[#1e3a5f] hover:underline"
           >
-            → おすすめVPN比較はこちら
+            → VPNの比較はこちら
           </Link>
         </p>
       )}
