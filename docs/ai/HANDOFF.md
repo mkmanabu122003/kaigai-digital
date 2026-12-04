@@ -19,6 +19,7 @@
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- 12/4 15:10 オーナー「Macを開かずに進めたい」を受け、クラウドブラウザで `/taiwan/net-guide` の登録リクエストを再度試したが、確認画面は表示されないまま同じ「送信中に問題が発生しました」で失敗（クラウドブラウザでは送れないと判断し、ほかのURLは試していない）。代わりに既存のサイトマップ `https://kaigai-digital.com/sitemap.xml` を再送信した（最終読み込みが11/25で古かったため。ステータスは「成功しました」・81ページ）。サイトマップの `lastmod` は記事の `updatedAt` なので、下のURLはGoogleの通常のクロールで拾われるのを待つ。URL検査で `/taiwan/net-guide` は「検出 - インデックス未登録」（前回のクロールなし）
 - `https://kaigai-digital.com/taiwan/net-guide`（PR #285、12/4の大幅改訂。無人の日次作業ではクラウドブラウザのGoogleサインインもMacのChromeも使えないため未送信。オーナーがいる作業で送る）
 - `https://kaigai-digital.com/taiwan/netflix-chiebukuro`、`https://kaigai-digital.com/taiwan/vpn-chiebukuro`（12/3の更新分。MacのChromeにつながらず送れなかった）
 - かべネコ2記事（PR #269、12/1公開）も登録リクエストは未実施：`https://kaigai-digital.com/guide/kabeneko-review`、`https://kaigai-digital.com/china/kabeneko-trouble`
