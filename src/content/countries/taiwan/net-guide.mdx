@@ -1,7 +1,7 @@
 ---
 title: 台湾のネット環境完全ガイド【2026年】おすすめeSIMと現地SIM比較
 description: >-
-  台湾はネット規制がなくLINEもそのまま使えます。おすすめeSIM・現地SIMの比較、VPNが必要な場面、Wi-Fi事情を旅行者・出張者・駐在員別に解説します。
+  台湾はネット規制がなくLINEもそのまま使えます。eSIMと現地SIMの選び方、VPNが要る場面と日本の動画の公式の扱い、Wi-Fi・PayPay事情を旅行者・出張者・駐在員別に解説。
 category: country
 country: taiwan
 tags:
@@ -13,13 +13,13 @@ tags:
   - Wi-Fi
   - 台北
 publishedAt: '2026-03-22'
-updatedAt: '2026-12-02'
+updatedAt: '2026-12-04'
 author: Kaigai Digital 編集部
 relatedSlugs:
   - compare/best-esim
   - compare/best-vpn
-  - compare/streaming-vpn
-  - guide/expat-checklist
+  - taiwan/vpn-chiebukuro
+  - taiwan/netflix-chiebukuro
 affiliateServices:
   - trifa
   - nordvpn
@@ -28,13 +28,14 @@ faq:
     answer: >-
       はい。台湾ではLINEが広く普及しており、そのまま利用できます。現地の台湾人もLINEを日常的に使っているため、日本人にとっては非常に使いやすい環境です。
   - question: 台湾でVPNは必要ですか？
-    answer: 日本の動画配信（TVer・ABEMA・Netflix日本版）を見たい場合はVPNが必要です。それ以外の用途では基本的にVPNなしで問題ありません。
+    answer: >-
+      必須ではありません。LINE・Google・YouTubeなどはVPNなしで使えます。役立つのは主にフリーWi-Fiでカード番号やパスワードを入力するときです。日本の動画は、TVerがVPN経由の視聴をサポート対象外とし、ABEMAもプロキシやVPNでは見られないと案内しており、VPNで見られるとは限りません（各社の公式ヘルプ、2026年12月4日確認）。
   - question: 台湾のeSIMと空港SIMはどちらがおすすめですか？
     answer: >-
-      手軽さ重視ならeSIM（トリファ）、コスパ重視なら桃園空港で購入できる現地SIMがおすすめです。空港SIMは3日間プランで約300台湾ドル（約1,400円）からと安価です。
+      3GB程度で足りるならeSIM（トリファは7日3GB 1,960円）、データ無制限で比べるなら現地キャリアの旅行者向けSIMが割安です（無制限7日でトリファ5,990円、遠傳電信450台湾ドル）。ahamo（海外は月40GB・15日まで）や楽天モバイル（月10GBまで）を使っているなら、追加料金なしのローミングも候補です。遠傳電信の桃園空港限定プランは3日間300台湾ドルでデータ無制限です。現地SIMの購入にはパスポートと2つ目の身分証が要ります（各社の公式ページ、2026年12月4日確認）。
   - question: 台湾旅行は何GBのデータ容量があれば足りますか？
     answer: >-
-      3〜5日の旅行なら3GB程度で十分です。地図検索やSNS投稿が中心なら1日500MB前後が目安。動画視聴が多い場合は5GB以上のプランを選ぶと安心です。
+      使い方で大きく変わります。地図や調べもの、SNSが中心なら、トリファの3日1GB（790円）や5日3GB（1,860円）といった少なめのプランから選べます。動画を見るならNetflix公式ヘルプの目安で画質「中」1時間最大0.7GBかかるので、無制限のプランが安心です（2026年12月4日確認）。
 seo:
   canonical: ''
   noindex: false
@@ -46,150 +47,165 @@ seo:
 
 台湾はネット規制がない上に、LINEが現地でも広く普及している。日本の友人とも台湾の現地スタッフともLINEでやり取りできるので、日本人にとっては最もストレスの少ない海外の一つだ。
 
-この記事では台湾渡航者向けのネット環境ハブとして、**使えるアプリ一覧・都市別の通信状況・eSIMとSIMの選び方・現地独自アプリ・駐在員向けの準備**までまとめている。詳細は各セクションのリンク先で深掘りできる。
+この記事では台湾渡航者向けのネット環境ハブとして、**使えるアプリ一覧・都市別の通信状況・eSIMとSIMの選び方・日本の携帯会社のローミング・入れておくと便利なアプリ・駐在員向けの準備**までまとめている。詳細は各セクションのリンク先で深掘りできる。
 
 <CTA service="trifa" placement="top" />
 
 ## 台湾のネット利用状況一覧
 
-<!-- SAT:{"countryName":"台湾","entries":[{"category":"メッセージ","services":"LINE、WhatsApp、Telegram","status":"available","statusLabel":"利用可能"},{"category":"検索","services":"Google、Yahoo!","status":"available","statusLabel":"利用可能"},{"category":"SNS","services":"Instagram、X、Facebook","status":"available","statusLabel":"利用可能"},{"category":"動画（海外版）","services":"YouTube、Netflix","status":"available","statusLabel":"利用可能"},{"category":"動画（日本版）","services":"TVer、ABEMA、Netflix日本版","status":"limited","statusLabel":"VPN必要"},{"category":"地図","services":"Googleマップ","status":"available","statusLabel":"利用可能"},{"category":"メール","services":"Gmail","status":"available","statusLabel":"利用可能"},{"category":"ビジネス","services":"Zoom、Teams、Slack","status":"available","statusLabel":"利用可能"},{"category":"決済","services":"PayPay","status":"blocked","statusLabel":"日本国内限定"}]} -->
+<!-- SAT:{"countryName":"台湾","entries":[{"category":"メッセージ","services":"LINE、WhatsApp、Telegram","status":"available","statusLabel":"利用可能"},{"category":"検索","services":"Google、Yahoo!","status":"available","statusLabel":"利用可能"},{"category":"SNS","services":"Instagram、X、Facebook","status":"available","statusLabel":"利用可能"},{"category":"動画（海外版）","services":"YouTube、Netflix","status":"available","statusLabel":"利用可能"},{"category":"動画（日本の配信）","services":"TVer、Hulu（日本）","status":"blocked","statusLabel":"海外では視聴不可（公式）"},{"category":"動画（条件つき）","services":"ABEMA、Netflix","status":"limited","statusLabel":"地域・作品による（VPN経由は不可・制限あり）"},{"category":"地図","services":"Googleマップ","status":"available","statusLabel":"利用可能"},{"category":"メール","services":"Gmail","status":"available","statusLabel":"利用可能"},{"category":"ビジネス","services":"Zoom、Teams、Slack","status":"available","statusLabel":"利用可能"},{"category":"決済","services":"PayPay","status":"limited","statusLabel":"TWQR加盟店のみ"}]} -->
 
 台湾はLINEの普及率が非常に高い。ビジネスでもプライベートでもLINEが主要な連絡手段として使われており、日本人が現地で困ることはほぼない。
 
 ## 都市別のネット事情（台北・高雄・花蓮）
 
-### 台北（首都圏）
+台北・台中・高雄の中心部の観光なら、通信で困る場面は少ない。気をつけたいのは花蓮・台東の山岳地帯や澎湖などの離島で、電波が弱くなる地点がある。太魯閣峡谷や阿里山へ行く日はオフラインマップを用意しておこう。電波が気になる場所は、各キャリアの公式サイトのエリアマップで確かめられる。
 
-台北市内（信義区・中山区・大安区・西門町）は5Gのカバレッジが広く、MRTの車内でも途切れにくい。商業地のオフィスビル・ショッピングモールでは大手キャリアの無料Wi-Fiもある。士林夜市・龍山寺などの観光地も問題ない。
+## 入れておくと便利なアプリ（決済・交通・配車）
 
-### 台中・高雄（南部主要都市）
+- **悠遊カード（EasyCard）** — MRT・バスで使える交通系ICカード。コンビニで買える
+- **LINE Pay Money・街口支付** — 台湾のQR決済。旅行者は使わなくても困らない
+- **Uber Eats・foodpanda** — フードデリバリー。長期滞在で便利
+- **Uber・LINE TAXI** — 配車アプリ。言葉が不安なときに役立つ
 
-台中・高雄の都市部も通信インフラは整っている。高雄のMRTはまだ路線が少ないが、中心部の観光地（愛河・蓮池潭）までは4G/5Gで問題なし。
+## VPNが役立つ場面と、日本の動画の扱い
 
-### 花蓮・台東・離島
-
-花蓮や台東の山岳地帯、澎湖などの離島ではエリアが狭く電波が弱くなる地点がある。太魯閣峡谷や阿里山など山間部の観光地を訪れる際は、オフラインマップを併用するのが安心だ。中華電信が地方カバレッジ最強なので、離島・山岳地帯に行くなら中華電信のSIMを選ぶと安定する。
-
-## 台湾独自アプリ（LINE・悠遊カード・Uber Eats）
-
-台湾はLINEが主流なので日本人には使いやすい。加えて以下のアプリを入れておくとさらに便利だ。
-
-### LINE Pay Money・街口支付
-
-台湾の主要QR決済アプリ。コンビニや屋台でもQR決済に対応している店舗が増えている。旅行者は使わなくても困らないが、長期滞在なら街口支付の口座開設を検討するのもあり。
-
-### EasyCard Wallet（悠遊カード）
-
-台北MRT・バス・台鐵・コンビニで使える交通系ICカード。スマホアプリ版もあるが、コンビニで実物カードを買うのが簡単。ICカード内の残高管理にアプリが便利。
-
-### Uber Eats・foodpanda
-
-フードデリバリーの2大アプリ。どちらも台北・台中・高雄で使え、英語・中国語繁体字で注文できる。長期滞在者には必須。
-
-### Uber・LINE TAXI
-
-タクシー配車アプリ。流しのタクシーでも問題ないが、言語が不安な場合は配車アプリが安心。LINE TAXIはLINEから直接呼べるので観光客に人気。
-
-## VPNが必要な場面
-
-### 日本の動画配信サービスを視聴する
-
-TVer、ABEMA、Netflix（日本限定コンテンツ）、NHK+は地域制限がかかっている。台湾から視聴するにはVPNで日本サーバーに接続する必要がある。台北のホテルで夜にTVerを見ようとして地域制限に気づく、というパターンは多い。
-
-各動画サービスのVPN対応状況は[海外から日本の動画配信を見るVPN比較](/compare/streaming-vpn)を参照してほしい。台湾からのNetflix視聴に関するリアルな声は[台湾Netflixの知恵袋まとめ](/taiwan/netflix-chiebukuro)でも紹介している。
+台湾ではVPNは必須ではない。日本の主要アプリはVPNなしで使える。VPNが役立つのは主にフリーWi-Fiの場面だ。合法性や銀行アプリの扱いは[台湾旅行にVPNは必要か](/taiwan/vpn-chiebukuro)にまとめている。
 
 ### フリーWi-Fiのセキュリティ対策
 
-台湾には政府運営の無料Wi-Fi「iTaiwan」がある。空港・駅・観光スポットなど多くの場所で使えて便利だが、暗号化されていない公共Wi-Fiではセキュリティリスクがある。VPNで通信を暗号化すれば安全だ。
+台湾には政府運営の無料Wi-Fi「iTaiwan」があり、空港・駅・観光スポットなどで使える。iTaiwanの公式FAQは、屋外では正規のiTaiwanのサービスか確かめてから接続するよう呼びかけている（[iTaiwan 公式FAQ](https://itaiwan.gov.tw/ITaiwanArticle/Contents?articleId=80)、2026年12月2日確認）。カフェやホテルのWi-Fiも含め、カード番号やパスワードを入力するときはVPNで通信を暗号化しておくと安心だ。
 
 VPNの詳しい比較は[おすすめVPN比較ランキング](/compare/best-vpn)を確認しよう。
 
 <CTA service="nordvpn" placement="middle" />
 
+### 日本の動画は、VPNで見られるとは限らない
+
+「VPNで日本につなげばTVerやABEMAが見られる」という情報は多いが、各社の公式ヘルプはそう案内していない。
+
+- **TVer** — 視聴は日本国内限定。VPN経由の視聴はサポート対象外（[TVer ヘルプ](https://help.tver.jp/hc/ja/articles/5106803908633)、2026年12月4日確認）
+- **ABEMA** — 「一部の地域を除き、各国でABEMAをご利用いただけます」とする一方、プロキシやVPNを使って見ることはできないとしている（[ABEMA ヘルプ「海外から利用することはできますか？」](https://help.abema.tv/hc/ja/articles/360013447232)、[「お住まいの地域からご利用になれません」と表示されます](https://help.abema.tv/hc/ja/articles/360013659731)、2026年12月4日確認）
+- **Netflix** — 台湾でも使えるが、見られる作品は日本と変わる。VPN利用中は全世界で配信権のある作品しか出ないことがある（[Netflix ヘルプ](https://help.netflix.com/en/node/24853)、[VPN経由での視聴](https://help.netflix.com/en/node/114701)）
+
+出発前に作品をダウンロードしておく手もある。ただしU-NEXTはダウンロードしてから最長48時間しか海外で再生できず（[U-NEXT ヘルプ](https://help.unext.jp/guide/detail/watch-the-content-overseas)）、Netflixは日本で保存した作品が海外で再生できないことがあると案内している（[Netflix ヘルプ](https://help.netflix.com/en/node/24853)）。保存だけに頼らず、台湾で正規に配信されている日本の番組も候補に入れよう。NHK・Huluの扱いや、台湾で正規に見られる日本の番組は[台湾からABEMA・TVerは見られる？](/taiwan/netflix-chiebukuro)で解説している。
+
 ## 台湾でのeSIM・SIMの選び方
 
-台湾でのモバイルデータ通信はeSIMか空港での現地SIM購入が定番だ。どちらも品質が良く、選択肢が豊富にある。
+台湾でスマホを使う方法は、①日本のスマホのローミング、②日本で買うeSIM、③現地キャリアの旅行者向けSIMの3つ。料金は各社の公式ページで2026年12月4日に確認した。
 
-### グローバルeSIM（トリファ）
+### 日本のスマホをそのまま使う（ローミング）
 
-- アプリから即時購入・設定が完了する
-- 台湾プランは1GB / 7日〜選べる
-- 事前に設定しておけば桃園空港到着後すぐに使える
+契約中の携帯会社によっては、追加料金なしか少ない料金で台湾でもデータ通信ができる。
 
-### ローカルキャリアeSIM
+| 携帯会社 | 台湾での条件 |
+|---|---|
+| ahamo | 追加料金なし。海外は月40GBまで、使い始めから15日間（2026年12月1日から） |
+| 楽天モバイル（最強プラン） | 海外は月10GBまで無料（2026年12月1日から。うち8GBはキャンペーン扱い）。最初の2GBは国内のデータ利用量にも数える |
+| povo2.0 | 台湾用トッピング 1GB・3日間680円、3GB・7日間1,980円 |
+| ドコモ（世界そのままギガ） | 24時間980円。契約プランのデータ量を使う。事前申込が要る |
+| au（au海外放題） | 予約すれば24時間800円でデータ使い放題（2027年2月1日から一律980円に改定予定） |
+| ソフトバンク（海外あんしん定額） | 1日980円でデータ無制限 |
 
-台湾の主要3キャリアはeSIMに対応している。
+ahamo・楽天モバイルの人は、まずローミングで足りるかを考えるとよい。楽天モバイルの海外での使い方は[楽天モバイルの海外ローミング解説](/compare/rakuten-mobile-overseas)にまとめている。ドコモ・au・ソフトバンクの1日ごとの定額は、どの日数でも現地SIMより高い。下の表のトリファの無制限と比べると、3日ならどこも同じくらい。5〜7日ではauは少し安く、ドコモ・ソフトバンクは少し高い（ドコモは契約プランのデータ量を使う）。
 
-| キャリア | 特徴 | おすすめの人 |
-|---------|------|------------|
-| 中華電信 | 台湾最大手。カバー範囲が最も広い | 地方・山間部にも行く人 |
-| 台湾大哥大 | 都市部の通信品質が高い | 台北中心の人 |
-| 遠傳電信 | 料金が比較的安い | コスパ重視の人 |
+出典：[ahamo 海外データ通信](https://ahamo.com/services/roaming-data/)、[ドコモ報道発表（ahamoの海外データ増量）](https://www.docomo.ne.jp/info/news_release/2026/09/25_00.html)、[楽天モバイル 海外ローミング](https://network.mobile.rakuten.co.jp/service/global/overseas/)、[povo2.0 海外ローミング](https://povo.jp/international_roaming/)、[ドコモ 世界そのままギガ](https://www.docomo.ne.jp/service/world/roaming/ppko/)、[au海外放題](https://www.au.com/mobile/service/global/au-world-service/kaigai-hodai/)、[ソフトバンク 海外あんしん定額](https://www.softbank.jp/mobile/service/global/overseas/anshin-flat-rate/)（いずれも2026年12月4日確認）。料金の税の扱いは各社の表記に従う。
 
-### 桃園空港での現地SIM購入
+### 日数別の料金比較（円換算）
 
-桃園空港の到着ロビーには中華電信・台湾大哥大・遠傳電信のカウンターが並んでいる。物理SIMの購入が可能で、料金は以下の通り。
+日本で買うeSIM（トリファ）と、現地キャリアの旅行者向けSIMを日数ごとに並べた。台湾ドルは1台湾ドル＝約4.9円で換算している（[臺灣銀行の公表レート](https://rate.bot.com.tw/xrt/quote/ltm/JPY?Lang=zh-TW)、2026年12月3日）。
 
-- **3日間** — 約300台湾ドル（約1,400円）
-- **5日間** — 約400台湾ドル（約1,900円）
-- **7日間** — 約500台湾ドル（約2,400円）
+| 日数 | トリファ（少量プラン） | トリファ（無制限） | 遠傳電信（無制限） | 中華電信（4G無制限） |
+|---|---|---|---|---|
+| 3日 | 1GB 790円 | 2,970円 | 300台湾ドル（約1,470円） | 300台湾ドル（約1,470円） |
+| 5日 | 3GB 1,860円 | 4,280円 | 300台湾ドル（約1,470円） | 300台湾ドル（約1,470円） |
+| 7日 | 3GB 1,960円 | 5,990円 | 450台湾ドル（約2,210円） | 500台湾ドル（約2,450円） |
+| 15日 | 3GB 2,360円 | 11,990円 | 700台湾ドル（約3,430円） | 700台湾ドル（約3,430円） |
 
-空港SIMは安くて品質も良い。パスポートを見せるだけで購入できるので手続きも簡単だ。ただし深夜便で到着するとカウンターが閉まっている場合がある。その場合はeSIMが確実だ。
+※トリファは割引表示つきのプランを除いた通常の料金（3日は3GBが割引表示中のため1GBを載せた）。現地キャリアの料金には通話分の残高が付くプランがある。
+
+**この表から言えること**
+
+- データ無制限どうしで比べると、現地キャリアのSIMは3日で約半額、15日なら3分の1以下だ
+- 地図やSNSが中心で3GBで足りるなら、トリファの3GBプランも7日で1,960円と現地SIMに近い。日本で設定して着いてすぐ使え、身分証や現金も要らない
+- 現地SIMの安さを取るなら、パスポートと2つ目の身分証、台湾ドルの現金（中華電信）を用意して空港のカウンターに並ぶ手間がかかる
+
+eSIM各社の詳しい比較と設定手順は[台湾eSIMのおすすめと料金比較](/taiwan/esim-chiebukuro)で解説している。
+
+### 日本で買うeSIM（トリファ）
+
+- アプリから購入・設定が完了する
+- 台湾プランは1日間1GB 690円から。日数は1〜60日で、データ無制限のプランもある（[トリファ 台湾のプラン](https://www.trifa.co/ja/web/countries/TWN)、2026年12月4日確認）
+- 日本で設定しておけば、桃園空港に着いてすぐに使える。電話番号・SMSは付かない
+
+<CTA service="trifa" placement="middle" text="トリファで台湾のeSIMを見る" />
+
+### 現地キャリアの旅行者向けSIM・eSIM
+
+台湾の大手3社は、旅行者向けのプリペイドSIMを出している。公式ページで確かめられた内容は次のとおり（2026年12月4日確認）。
+
+| キャリア | 旅行者向けプランの例 | eSIM | 公式ページ |
+|---|---|---|---|
+| 遠傳電信 | 3日間300、5日間300、7日間450、15日間700台湾ドル（データ無制限、桃園空港限定） | 選べる | [料金](https://service.fetnet.net/prepaid/product/tourist-card.html)・[eSIM](https://www.fetnet.net/content/cbu/tw/postpaid/prepaid/tourist-card-tw.html) |
+| 中華電信 | 3日間・5日間300、7日間500、15日間700台湾ドル（4G、データ無制限） | 案内あり | [中華電信](https://www.cht.com.tw/home/consumer/mobservice/prepaid/prepaidpromo/prepaidvisitorplan) |
+| 台湾大哥大 | 3・5・7日間のデータ無制限（料金は公式ページで確認） | 選べる | [台湾大哥大](https://www.taiwanmobile.com/events/prepaid/tourist_card/index_jp.html) |
+
+中華電信の料金ページは更新日が2022年11月と古いので、購入前に店頭で確かめよう。
+
+### 桃園空港で買うときの注意
+
+- **身分証は2つ** — 中華電信・遠傳電信は、パスポートに加えて2つ目の身分証を求めている。中華電信はビザや入国許可証などを挙げ、どれもない場合は自国の写真付きの公的な証明書でよいとしている
+- **支払い** — 中華電信は台湾ドルの現金のみと案内している。両替を済ませてからカウンターへ
+- **営業時間** — カウンターは空港・ターミナルごとに営業時間が違う。深夜に着く便なら、日本でeSIMを用意しておくと確実だ
 
 eSIMの比較は[海外おすすめeSIM比較ランキング](/compare/best-esim)も参考にしてほしい。
 
 ## 台湾のWi-Fi事情
 
-台湾はフリーWi-Fi環境が整っている。
-
 - **iTaiwan** — 台湾政府が運営する無料Wi-Fi。公式サイトによると、2020年7月から外国人旅行者も登録なしで使える（[iTaiwan 公式FAQ](https://itaiwan.gov.tw/ITaiwanArticle/Contents?articleId=80)、2026年12月2日確認）
-- **カフェ** — スターバックス、ルイサコーヒーなどで無料Wi-Fi完備
-- **MRT（地下鉄）** — 台北MRTの駅構内でWi-Fiが使える
-- **コンビニ** — セブンイレブン、ファミリーマートで無料Wi-Fi提供
+- **カフェ・ホテル** — 無料Wi-Fiを用意している店や宿も多いが、有無や速さは店ごとに違う
 
-iTaiwanは便利だが速度は期待できない。動画視聴やWeb会議にはeSIMのモバイルデータが必要だ。
+フリーWi-Fiはつながる場所が限られるので、移動中も使えるeSIM・SIM・ローミングを主にして、Wi-Fiは補助と考えると安心だ。
 
 ## 番号維持・海外送金の準備
 
 台湾駐在や長期滞在の場合は、日本の電話番号維持と送金手段も確保しておこう。
 
 - **日本の電話番号維持** — 格安SIMに乗り換えて月額を抑えるのが定番。[海外で日本の電話番号を維持する方法](/compare/best-sim-number)を参照
-- **海外送金** — 台湾から日本への送金はWiseが手数料最安。[海外送金サービス比較](/compare/overseas-remittance)を参照
-- **キャッシュレス決済** — 台湾の夜市やコンビニでは[PayPayが使える店舗もある](/guide/paypay-overseas)が、対応は限定的
+- **海外送金** — 台湾と日本の間の送金は、手数料と為替レートを合わせた総額で比べて選ぶ。Wiseなど各サービスの比較は[海外送金サービス比較](/compare/overseas-remittance)を参照
+- **キャッシュレス決済** — PayPayは「海外支払いモード」で、台湾のTWQR加盟店の店頭で使える。日本国内で本人確認を済ませておく必要があり、海外事務手数料3.85％（税込）がかかる。台湾のMRTやバスではTWQRのマークがあっても使えない（[PayPay「海外で利用する」](https://paypay.ne.jp/guide/overseas/)、[PayPayヘルプ「海外支払いモードについて」](https://paypay.ne.jp/help/c0478/)、2026年12月4日確認）。ほかの国の対応は[PayPayが使える国](/guide/paypay-overseas)を参照
 
 ## 旅行者・出張者・駐在員別のポイント
 
 ### 旅行者（1〜2週間）
 
-eSIMか空港SIMのどちらか一つで十分だ。手軽さ重視ならトリファ、安さ重視なら空港SIMを選ぼう。VPNは日本の動画を見たい場合のみ必要。Googleマップが普通に使えるので観光で困ることはない。
+データ通信の手段はひとつで十分だ。少量ならトリファ、無制限で安く済ませるなら旅行者向けSIM、ahamo・楽天モバイルならローミング（上の比較表）。VPNは必須ではない。
 
 ### 出張者（数日〜1ヶ月）
 
-eSIMでモバイルデータを確保しよう。Zoom・Teams・Slackは規制なしで使える。台湾のビジネスパートナーとはLINEでやり取りすることが多いので、日本と同じ感覚で仕事ができる。渡航前の準備は[海外赴任デジタル準備チェックリスト](/guide/expat-checklist)で確認しよう。
+Zoom・Teams・Slackは規制なしで使える。渡航前の準備は[海外赴任デジタル準備チェックリスト](/guide/expat-checklist)で確認しよう。
 
 ### 駐在員（3ヶ月以上）
 
-中華電信・台湾大哥大の長期プランに加入するのがコスパ最良だ。台湾は居留証があればキャリア契約できる。日本の動画視聴用VPN、番号維持、送金手段もあわせて準備しておこう。
-
-知恵袋で多いSIM・eSIMの疑問と回答は[台湾eSIMの知恵袋まとめ](/taiwan/esim-chiebukuro)で詳しく解説している。VPNの必要性は[台湾旅行にVPNは必要か](/taiwan/vpn-chiebukuro)にまとめている。
+居留証を取ったら現地キャリアの月額プランを検討し、番号維持と送金手段も準備しよう。SIM・eSIMのよくある疑問は[台湾eSIMの知恵袋まとめ](/taiwan/esim-chiebukuro)で解説している。
 
 ## 渡航前チェックリスト（早見表）
 
 | 項目 | 推奨 | 関連記事 |
 |------|------|---------|
-| eSIM購入 | 短期はトリファ、長期は中華電信 | [台湾eSIM知恵袋](/taiwan/esim-chiebukuro) |
-| VPN契約 | 日本の動画視聴用 | [海外VPN比較](/compare/best-vpn) |
-| 悠遊カード | コンビニで購入、交通に必須 | — |
+| eSIM・SIM | 数日ならトリファ、1〜2週間で大容量なら旅行者向けSIM、居留証があれば月額プラン | [台湾eSIM知恵袋](/taiwan/esim-chiebukuro) |
+| VPN | フリーWi-Fiで個人情報を入力するなら | [海外VPN比較](/compare/best-vpn) |
+| 悠遊カード | コンビニで買える。MRT・バスで使える | — |
 | Googleマップ | 台湾はそのまま使える | — |
 | 日本の番号維持 | povo・番号保管 | [番号維持の方法](/compare/best-sim-number) |
-| Netflix日本版視聴 | VPN + 海外視聴対応サービス | [台湾Netflix知恵袋](/taiwan/netflix-chiebukuro) |
+| 日本の動画 | 保存作品はU-NEXTが最長48時間、Netflixは再生できないことも（TVerは保存できない） | [台湾から日本の動画は見られる？](/taiwan/netflix-chiebukuro) |
 | クレカ2枚以上 | Visa+JCBの組み合わせも有効 | [旅行保険の知恵袋](/guide/travel-insurance-credit-card-chiebukuro) |
 
 ## まとめ
 
 - 台湾ではLINE・Google・YouTubeなど主要サービスがすべて使える
 - LINEが台湾でも普及しているため日本人には使いやすい環境
-- VPNが必要なのは日本の動画配信視聴とフリーWi-Fiのセキュリティ対策
-- eSIMは手軽さのトリファ、安さの空港SIMの二択
+- VPNは必須ではなく、主にフリーWi-Fiの安全対策。日本の動画はVPNで見られるとは限らない（TVerは海外不可）
+- データ通信は、ahamo・楽天モバイルならまずローミング。ほかは手軽さなら日本で買うeSIM（トリファ）、無制限で安く済ませるなら現地キャリアの旅行者向けSIM（パスポートと2つ目の身分証が要る）。居留証があれば月額プラン
 
 <CTA service="trifa" placement="bottom" />
