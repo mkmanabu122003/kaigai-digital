@@ -1,0 +1,2360 @@
+{
+  "fetchedAt": "2026-12-04T10:51:32.894Z",
+  "period": {
+    "days": 28,
+    "startDate": "2026-11-04",
+    "endDate": "2026-12-01"
+  },
+  "previousPeriod": {
+    "startDate": "2026-10-07",
+    "endDate": "2026-11-03"
+  },
+  "counts": {
+    "gscPages": 21,
+    "gscQueries": 141,
+    "ga4AffiliateClicks": 4,
+    "ga4CtaViews": 159,
+    "issues": 78
+  },
+  "gsc": {
+    "pages": [
+      {
+        "page": "/china/kabeneko-trouble",
+        "clicks": 9,
+        "impressions": 234,
+        "ctr": 0.038461538461538464,
+        "position": 8.782051282051281
+      },
+      {
+        "page": "/taiwan/esim-chiebukuro",
+        "clicks": 7,
+        "impressions": 71,
+        "ctr": 0.09859154929577464,
+        "position": 6.436619718309859
+      },
+      {
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 4,
+        "impressions": 281,
+        "ctr": 0.014234875444839857,
+        "position": 15.88967971530249
+      },
+      {
+        "page": "/china/kabeneko-vs-nordvpn",
+        "clicks": 3,
+        "impressions": 22,
+        "ctr": 0.13636363636363635,
+        "position": 9.590909090909092
+      },
+      {
+        "page": "/guide/paypay-overseas",
+        "clicks": 3,
+        "impressions": 284,
+        "ctr": 0.01056338028169014,
+        "position": 11.362676056338028
+      },
+      {
+        "page": "/compare/best-vpn",
+        "clicks": 2,
+        "impressions": 42,
+        "ctr": 0.047619047619047616,
+        "position": 17.785714285714285
+      },
+      {
+        "page": "/taiwan/netflix-chiebukuro",
+        "clicks": 2,
+        "impressions": 26,
+        "ctr": 0.07692307692307693,
+        "position": 4.423076923076923
+      },
+      {
+        "page": "/articles",
+        "clicks": 1,
+        "impressions": 4,
+        "ctr": 0.25,
+        "position": 6.75
+      },
+      {
+        "page": "/china/vpn-comparison",
+        "clicks": 1,
+        "impressions": 53,
+        "ctr": 0.018867924528301886,
+        "position": 29.660377358490567
+      },
+      {
+        "page": "/guide/kabeneko-review",
+        "clicks": 1,
+        "impressions": 88,
+        "ctr": 0.011363636363636364,
+        "position": 10.738636363636363
+      },
+      {
+        "page": "/",
+        "clicks": 0,
+        "impressions": 58,
+        "ctr": 0,
+        "position": 19.810344827586206
+      },
+      {
+        "page": "/affiliate-disclosure",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 5.666666666666667
+      },
+      {
+        "page": "/authors/k",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "page": "/china/credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 30,
+        "ctr": 0,
+        "position": 53.46666666666667
+      },
+      {
+        "page": "/china/vpn-chiebukuro",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 3
+      },
+      {
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 241,
+        "ctr": 0,
+        "position": 40.43568464730291
+      },
+      {
+        "page": "/compare/overseas-remittance",
+        "clicks": 0,
+        "impressions": 67,
+        "ctr": 0,
+        "position": 13.850746268656716
+      },
+      {
+        "page": "/compare/rakuten-mobile-overseas",
+        "clicks": 0,
+        "impressions": 31,
+        "ctr": 0,
+        "position": 18.451612903225808
+      },
+      {
+        "page": "/taiwan/vpn-chiebukuro",
+        "clicks": 0,
+        "impressions": 48,
+        "ctr": 0,
+        "position": 6.541666666666667
+      },
+      {
+        "page": "/thailand/sim-chiebukuro",
+        "clicks": 0,
+        "impressions": 22,
+        "ctr": 0,
+        "position": 27.818181818181817
+      },
+      {
+        "page": "/uae/esim-chiebukuro",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 9
+      }
+    ],
+    "queries": [
+      {
+        "query": "台湾 esim おすすめ 知恵袋",
+        "page": "/taiwan/esim-chiebukuro",
+        "clicks": 3,
+        "impressions": 20,
+        "ctr": 0.15,
+        "position": 3.35
+      },
+      {
+        "query": "海外旅行保険 入るべきか 知恵袋",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 3,
+        "impressions": 202,
+        "ctr": 0.01485148514851485,
+        "position": 9.247524752475247
+      },
+      {
+        "query": "かべネコvpn 評判",
+        "page": "/guide/kabeneko-review",
+        "clicks": 1,
+        "impressions": 5,
+        "ctr": 0.2,
+        "position": 7.6
+      },
+      {
+        "query": "中国 vpn おすすめ",
+        "page": "/china/vpn-comparison",
+        "clicks": 1,
+        "impressions": 3,
+        "ctr": 0.3333333333333333,
+        "position": 29
+      },
+      {
+        "query": "国内旅行保険 入るべきか 知恵袋",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 1,
+        "impressions": 3,
+        "ctr": 0.3333333333333333,
+        "position": 21
+      },
+      {
+        "query": "china vpn",
+        "page": "/china/vpn-comparison",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 29
+      },
+      {
+        "query": "esim おすすめ",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 67.86666666666666
+      },
+      {
+        "query": "esim おすすめ 海外",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 57
+      },
+      {
+        "query": "esim お勧め",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 59
+      },
+      {
+        "query": "esim どこがいい",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 46.666666666666664
+      },
+      {
+        "query": "esim ランキング",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 43.0625
+      },
+      {
+        "query": "esim レビュー",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 29
+      },
+      {
+        "query": "esim 人気",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 64.5
+      },
+      {
+        "query": "esim 料金比較",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 11,
+        "ctr": 0,
+        "position": 28.545454545454547
+      },
+      {
+        "query": "esim 比較",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 40,
+        "ctr": 0,
+        "position": 32.475
+      },
+      {
+        "query": "esim 海外 おすすめ",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 41.5
+      },
+      {
+        "query": "esim 海外 比較",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 23
+      },
+      {
+        "query": "esimおすすめ",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 45
+      },
+      {
+        "query": "esim比較",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 23
+      },
+      {
+        "query": "esim比較 海外",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 26.6
+      },
+      {
+        "query": "gyao 海外 vpn",
+        "page": "/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 24
+      },
+      {
+        "query": "kabeneko",
+        "page": "/china/kabeneko-trouble",
+        "clicks": 0,
+        "impressions": 14,
+        "ctr": 0,
+        "position": 7.214285714285714
+      },
+      {
+        "query": "kabeneko vpn",
+        "page": "/china/kabeneko-trouble",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 8.5
+      },
+      {
+        "query": "kabeneko vpn",
+        "page": "/guide/kabeneko-review",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "query": "kaigaide",
+        "page": "/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "query": "nordvpn 中国",
+        "page": "/china/kabeneko-vs-nordvpn",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "query": "nordvpn 中国",
+        "page": "/china/vpn-comparison",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 20
+      },
+      {
+        "query": "pay pay 海外",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 78
+      },
+      {
+        "query": "paypal 手数料 計算 海外",
+        "page": "/compare/overseas-remittance",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 12
+      },
+      {
+        "query": "paypay どこ の国で使える",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "query": "paypay どこの国",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 40
+      },
+      {
+        "query": "paypay 中国で使える",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "query": "paypay 使える国",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 47,
+        "ctr": 0,
+        "position": 9.659574468085106
+      },
+      {
+        "query": "paypay 海外",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 48
+      },
+      {
+        "query": "paypay 海外で使える 国",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "query": "paypayが使える国",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 9.75
+      },
+      {
+        "query": "paypayどこの国",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 43
+      },
+      {
+        "query": "paypay使える国",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 25,
+        "ctr": 0,
+        "position": 9.32
+      },
+      {
+        "query": "paypay使える？",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "query": "paypay海外",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 64
+      },
+      {
+        "query": "surfshark 中国",
+        "page": "/china/vpn-comparison",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 27.8
+      },
+      {
+        "query": "vpn china",
+        "page": "/china/vpn-comparison",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 24
+      },
+      {
+        "query": "vpn 中国 おすすめ",
+        "page": "/china/vpn-comparison",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 23.75
+      },
+      {
+        "query": "vpn 日本から海外 おすすめ",
+        "page": "/compare/best-vpn",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 54
+      },
+      {
+        "query": "vpn 海外サーバー",
+        "page": "/compare/best-vpn",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 14
+      },
+      {
+        "query": "vpnネコ 繋がらない",
+        "page": "/china/kabeneko-trouble",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "query": "vpnフリーク",
+        "page": "/china/vpn-comparison",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 19.4
+      },
+      {
+        "query": "wise airwallex 比較",
+        "page": "/compare/overseas-remittance",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 19
+      },
+      {
+        "query": "wise paypal どっちがいい",
+        "page": "/compare/overseas-remittance",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 16
+      },
+      {
+        "query": "wise paypal 比較",
+        "page": "/compare/overseas-remittance",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 10.4
+      },
+      {
+        "query": "か べ ネコvpn 設定方法",
+        "page": "/china/kabeneko-trouble",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "query": "かべねこ",
+        "page": "/china/kabeneko-trouble",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 6.875
+      },
+      {
+        "query": "かべねこ",
+        "page": "/china/kabeneko-vs-nordvpn",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "query": "かべねこ",
+        "page": "/guide/kabeneko-review",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 15.333333333333334
+      },
+      {
+        "query": "かべねこvpn",
+        "page": "/china/kabeneko-trouble",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 22
+      },
+      {
+        "query": "かべねこvpn 中国",
+        "page": "/china/kabeneko-trouble",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 23.75
+      },
+      {
+        "query": "かべねこvpn 中国",
+        "page": "/china/vpn-comparison",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 17
+      },
+      {
+        "query": "かべねこvpn 中国",
+        "page": "/guide/kabeneko-review",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 24
+      },
+      {
+        "query": "かべねこvpn 評判",
+        "page": "/china/kabeneko-trouble",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 21
+      },
+      {
+        "query": "かべねこvpn 評判",
+        "page": "/china/kabeneko-vs-nordvpn",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 25.5
+      },
+      {
+        "query": "かべねこvpn 評判",
+        "page": "/guide/kabeneko-review",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 8.75
+      },
+      {
+        "query": "かべネコ",
+        "page": "/china/kabeneko-trouble",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 12
+      },
+      {
+        "query": "かべネコ vpn",
+        "page": "/china/kabeneko-trouble",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 7.5
+      },
+      {
+        "query": "かべネコ vpn",
+        "page": "/guide/kabeneko-review",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "query": "かべネコvpn",
+        "page": "/china/kabeneko-trouble",
+        "clicks": 0,
+        "impressions": 19,
+        "ctr": 0,
+        "position": 14.578947368421053
+      },
+      {
+        "query": "かべネコvpn",
+        "page": "/guide/kabeneko-review",
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 16.75
+      },
+      {
+        "query": "かべネコvpn 中国",
+        "page": "/china/kabeneko-trouble",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "query": "かべネコvpn 中国",
+        "page": "/guide/kabeneko-review",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 19
+      },
+      {
+        "query": "かべネコvpn 評判",
+        "page": "/china/kabeneko-trouble",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 24
+      },
+      {
+        "query": "エポスカード 医療保険 評判",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 15
+      },
+      {
+        "query": "カスタマーサポートが最も優れているvpnはどれですか？",
+        "page": "/articles",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "query": "カベネコvpn",
+        "page": "/china/vpn-comparison",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 15
+      },
+      {
+        "query": "ギャオ 海外 vpn",
+        "page": "/",
+        "clicks": 0,
+        "impressions": 10,
+        "ctr": 0,
+        "position": 24.1
+      },
+      {
+        "query": "ギャオ 海外 vpn",
+        "page": "/compare/best-vpn",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 27
+      },
+      {
+        "query": "ギャオ 海外 見れない",
+        "page": "/",
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 17.2
+      },
+      {
+        "query": "クレジットカード 中国",
+        "page": "/china/credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 21,
+        "ctr": 0,
+        "position": 72.23809523809524
+      },
+      {
+        "query": "タイ esim 現地",
+        "page": "/thailand/sim-chiebukuro",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 16.666666666666664
+      },
+      {
+        "query": "タイ sim esim 現地",
+        "page": "/thailand/sim-chiebukuro",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 14
+      },
+      {
+        "query": "タイ sim おすすめ",
+        "page": "/thailand/sim-chiebukuro",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 59
+      },
+      {
+        "query": "ネット 海外",
+        "page": "/",
+        "clicks": 0,
+        "impressions": 14,
+        "ctr": 0,
+        "position": 31
+      },
+      {
+        "query": "ペイペイ 使える国",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 9.333333333333334
+      },
+      {
+        "query": "ペイペイ 海外",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 70
+      },
+      {
+        "query": "ペイペイ 海外で使える",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 58
+      },
+      {
+        "query": "ペイペイが使える国",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "query": "ペイペイ使える国",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "query": "マレーシア 楽天モバイル",
+        "page": "/compare/rakuten-mobile-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 20
+      },
+      {
+        "query": "中国 paypay 使える",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 34
+      },
+      {
+        "query": "中国 vpn",
+        "page": "/china/vpn-comparison",
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 62.888888888888886
+      },
+      {
+        "query": "中国 vpn 必要",
+        "page": "/china/vpn-comparison",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 37
+      },
+      {
+        "query": "中国 vpn 無料",
+        "page": "/china/vpn-comparison",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 30
+      },
+      {
+        "query": "中国 vpnネコ",
+        "page": "/china/kabeneko-trouble",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 23.5
+      },
+      {
+        "query": "中国 で 使える vpn",
+        "page": "/china/vpn-comparison",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 59.5
+      },
+      {
+        "query": "中国でペイペイ使える",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 29
+      },
+      {
+        "query": "中国向けサーバー",
+        "page": "/china/vpn-comparison",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 18.666666666666668
+      },
+      {
+        "query": "台湾 ペイペイ",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "query": "外貨送金 手数料 比較",
+        "page": "/compare/overseas-remittance",
+        "clicks": 0,
+        "impressions": 11,
+        "ctr": 0,
+        "position": 21.272727272727273
+      },
+      {
+        "query": "日本に最適なesim",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "query": "月餅vpn 評判",
+        "page": "/guide/kabeneko-review",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 22.5
+      },
+      {
+        "query": "楽天モバイル 中国",
+        "page": "/compare/rakuten-mobile-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 40
+      },
+      {
+        "query": "楽天モバイル 海外赴任",
+        "page": "/compare/rakuten-mobile-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 27
+      },
+      {
+        "query": "海外 esim おすすめ",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 35,
+        "ctr": 0,
+        "position": 62.885714285714286
+      },
+      {
+        "query": "海外 esim ランキング",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 20
+      },
+      {
+        "query": "海外 esim 安い おすすめ",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 48
+      },
+      {
+        "query": "海外 esim 比較",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 32
+      },
+      {
+        "query": "海外 esim 比較 サイト",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 29
+      },
+      {
+        "query": "海外 vpn",
+        "page": "/compare/best-vpn",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "query": "海外 vpn おすすめ",
+        "page": "/compare/best-vpn",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 30
+      },
+      {
+        "query": "海外 wifi 中国 vpn",
+        "page": "/china/vpn-comparison",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 30.333333333333332
+      },
+      {
+        "query": "海外 ギガ",
+        "page": "/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 67
+      },
+      {
+        "query": "海外 ギガ 消費",
+        "page": "/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "query": "海外 ペイペイ",
+        "page": "/guide/paypay-overseas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "query": "海外 旅行 sim おすすめ",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 91
+      },
+      {
+        "query": "海外 旅行 ギガ 数",
+        "page": "/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "query": "海外 旅行 保険 いらない",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 76.2
+      },
+      {
+        "query": "海外esim おすすめ",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 23,
+        "ctr": 0,
+        "position": 54.08695652173913
+      },
+      {
+        "query": "海外esim 価格ドットコム",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 49
+      },
+      {
+        "query": "海外esim 日本語サポート",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 20.5
+      },
+      {
+        "query": "海外esim 比較",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 28
+      },
+      {
+        "query": "海外esimおすすめ",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 63
+      },
+      {
+        "query": "海外esimランキング",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 23
+      },
+      {
+        "query": "海外esim比較",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 36
+      },
+      {
+        "query": "海外旅行 esim おすすめ",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 59.25
+      },
+      {
+        "query": "海外旅行 esim 比較",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 29.333333333333332
+      },
+      {
+        "query": "海外旅行 vpn おすすめ",
+        "page": "/compare/best-vpn",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 55.333333333333336
+      },
+      {
+        "query": "海外旅行 ギガ",
+        "page": "/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "query": "海外旅行 クレカ 保険",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 12
+      },
+      {
+        "query": "海外旅行 保険 入るべき",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 27
+      },
+      {
+        "query": "海外旅行 保険 必要",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 68
+      },
+      {
+        "query": "海外旅行esimおすすめ",
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 39
+      },
+      {
+        "query": "海外旅行保険 いらない",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 76.71428571428571
+      },
+      {
+        "query": "海外旅行保険 入らない",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 26.5
+      },
+      {
+        "query": "海外旅行保険 入らない理由",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "query": "海外旅行保険 入るべき",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 24.5
+      },
+      {
+        "query": "海外旅行保険 入るべき 知恵袋",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "query": "海外旅行保険 必要",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 67
+      },
+      {
+        "query": "海外旅行保険 必要か 失敗談から学ぶ",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 84.8
+      },
+      {
+        "query": "海外旅行保険 必要な補償",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "query": "海外旅行保険 知恵袋",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 8.5
+      },
+      {
+        "query": "海外旅行保険はいる？ヨーロッパ旅行 知恵袋",
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "query": "海外送金 paypal",
+        "page": "/compare/overseas-remittance",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "query": "海外送金 おすすめ",
+        "page": "/compare/overseas-remittance",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 24.8
+      }
+    ],
+    "prevPages": [
+      {
+        "page": "/china/kabeneko-trouble",
+        "clicks": 30,
+        "impressions": 341,
+        "ctr": 0.08797653958944282,
+        "position": 7.334310850439882
+      },
+      {
+        "page": "/taiwan/esim-chiebukuro",
+        "clicks": 9,
+        "impressions": 93,
+        "ctr": 0.0967741935483871,
+        "position": 5.666666666666667
+      },
+      {
+        "page": "/guide/travel-insurance-credit-card-chiebukuro",
+        "clicks": 3,
+        "impressions": 213,
+        "ctr": 0.014084507042253521,
+        "position": 14.845070422535212
+      },
+      {
+        "page": "/china/kabeneko-vs-nordvpn",
+        "clicks": 2,
+        "impressions": 26,
+        "ctr": 0.07692307692307693,
+        "position": 12.23076923076923
+      },
+      {
+        "page": "/guide/kabeneko-review",
+        "clicks": 2,
+        "impressions": 115,
+        "ctr": 0.017391304347826087,
+        "position": 10.095652173913043
+      },
+      {
+        "page": "/guide/paypay-overseas",
+        "clicks": 2,
+        "impressions": 195,
+        "ctr": 0.010256410256410256,
+        "position": 9.743589743589743
+      },
+      {
+        "page": "/taiwan/vpn-chiebukuro",
+        "clicks": 2,
+        "impressions": 80,
+        "ctr": 0.025,
+        "position": 7.4125
+      },
+      {
+        "page": "/china/short-trip",
+        "clicks": 1,
+        "impressions": 5,
+        "ctr": 0.2,
+        "position": 6.2
+      },
+      {
+        "page": "/compare/best-vpn",
+        "clicks": 1,
+        "impressions": 121,
+        "ctr": 0.008264462809917356,
+        "position": 8.793388429752067
+      },
+      {
+        "page": "/compare/overseas-remittance",
+        "clicks": 1,
+        "impressions": 137,
+        "ctr": 0.0072992700729927005,
+        "position": 10.737226277372264
+      },
+      {
+        "page": "/compare/rakuten-mobile-overseas",
+        "clicks": 1,
+        "impressions": 62,
+        "ctr": 0.016129032258064516,
+        "position": 12.048387096774194
+      },
+      {
+        "page": "/",
+        "clicks": 0,
+        "impressions": 43,
+        "ctr": 0,
+        "position": 17.74418604651163
+      },
+      {
+        "page": "/affiliate-disclosure",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 5.333333333333333
+      },
+      {
+        "page": "/articles",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 9.333333333333334
+      },
+      {
+        "page": "/authors/k",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "page": "/china/credit-card-chiebukuro",
+        "clicks": 0,
+        "impressions": 43,
+        "ctr": 0,
+        "position": 29.651162790697676
+      },
+      {
+        "page": "/china/vpn-chiebukuro",
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 6.833333333333333
+      },
+      {
+        "page": "/china/vpn-comparison",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 9.333333333333334
+      },
+      {
+        "page": "/china/vpn-legal-chiebukuro",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "page": "/compare/best-esim",
+        "clicks": 0,
+        "impressions": 333,
+        "ctr": 0,
+        "position": 28.28228228228228
+      },
+      {
+        "page": "/taiwan/netflix-chiebukuro",
+        "clicks": 0,
+        "impressions": 13,
+        "ctr": 0,
+        "position": 8.923076923076923
+      },
+      {
+        "page": "/uae/esim-chiebukuro",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 11.5
+      }
+    ]
+  },
+  "ga4": {
+    "affiliateClicks": [
+      {
+        "dimension": "NordVPN",
+        "count": 2
+      },
+      {
+        "dimension": "かべネコVPN",
+        "count": 1
+      },
+      {
+        "dimension": "トリファ",
+        "count": 1
+      }
+    ],
+    "ctaViews": [
+      {
+        "dimension": "NordVPN",
+        "count": 58
+      },
+      {
+        "dimension": "トリファ",
+        "count": 42
+      },
+      {
+        "dimension": "かべネコVPN",
+        "count": 33
+      },
+      {
+        "dimension": "エポスカード",
+        "count": 14
+      },
+      {
+        "dimension": "Surfshark",
+        "count": 9
+      },
+      {
+        "dimension": "Wise",
+        "count": 3
+      }
+    ],
+    "byArticle": [
+      {
+        "article": "compare/best-vpn",
+        "placement": "middle",
+        "views": 21,
+        "clicks": 1
+      },
+      {
+        "article": "taiwan/esim-chiebukuro",
+        "placement": "middle",
+        "views": 13,
+        "clicks": 0
+      },
+      {
+        "article": "china/kabeneko-trouble",
+        "placement": "top",
+        "views": 12,
+        "clicks": 0
+      },
+      {
+        "article": "china/kabeneko-vs-nordvpn",
+        "placement": "middle",
+        "views": 10,
+        "clicks": 0
+      },
+      {
+        "article": "taiwan/esim-chiebukuro",
+        "placement": "top",
+        "views": 8,
+        "clicks": 1
+      },
+      {
+        "article": "china/kabeneko-trouble",
+        "placement": "middle",
+        "views": 7,
+        "clicks": 0
+      },
+      {
+        "article": "compare/best-esim",
+        "placement": "middle",
+        "views": 6,
+        "clicks": 0
+      },
+      {
+        "article": "guide/paypay-overseas",
+        "placement": "middle",
+        "views": 6,
+        "clicks": 0
+      },
+      {
+        "article": "guide/paypay-overseas",
+        "placement": "top",
+        "views": 6,
+        "clicks": 0
+      },
+      {
+        "article": "china/banking-access",
+        "placement": "middle",
+        "views": 5,
+        "clicks": 0
+      },
+      {
+        "article": "china/kabeneko-vs-nordvpn",
+        "placement": "top",
+        "views": 5,
+        "clicks": 0
+      },
+      {
+        "article": "china/vpn-comparison",
+        "placement": "middle",
+        "views": 5,
+        "clicks": 2
+      },
+      {
+        "article": "china/kabeneko-vs-nordvpn",
+        "placement": "bottom",
+        "views": 3,
+        "clicks": 0
+      },
+      {
+        "article": "china/net-guide",
+        "placement": "middle",
+        "views": 3,
+        "clicks": 0
+      },
+      {
+        "article": "compare/best-vpn",
+        "placement": "top",
+        "views": 3,
+        "clicks": 0
+      },
+      {
+        "article": "taiwan/netflix-chiebukuro",
+        "placement": "top",
+        "views": 3,
+        "clicks": 0
+      },
+      {
+        "article": "china/kabeneko-trouble",
+        "placement": "bottom",
+        "views": 2,
+        "clicks": 0
+      },
+      {
+        "article": "china/vpn-comparison",
+        "placement": "top",
+        "views": 2,
+        "clicks": 0
+      },
+      {
+        "article": "compare/best-esim",
+        "placement": "top",
+        "views": 2,
+        "clicks": 0
+      },
+      {
+        "article": "korea/net-guide",
+        "placement": "middle",
+        "views": 2,
+        "clicks": 0
+      },
+      {
+        "article": "korea/net-guide",
+        "placement": "top",
+        "views": 2,
+        "clicks": 0
+      },
+      {
+        "article": "taiwan/esim-chiebukuro",
+        "placement": "bottom",
+        "views": 2,
+        "clicks": 0
+      },
+      {
+        "article": "taiwan/netflix-chiebukuro",
+        "placement": "middle",
+        "views": 2,
+        "clicks": 0
+      },
+      {
+        "article": "china",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "china/banking-access",
+        "placement": "bottom",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "china/banking-access",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "china/net-guide",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "china/nordvpn-trouble",
+        "placement": "middle",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "china/nordvpn-trouble",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "china/vpn-comparison",
+        "placement": "bottom",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "compare/best-esim",
+        "placement": "bottom",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "compare/best-vpn",
+        "placement": "bottom",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "compare/rakuten-mobile-overseas",
+        "placement": "middle",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "compare/streaming-vpn",
+        "placement": "middle",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "guide/expat-checklist",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "guide/expat-credit-card-chiebukuro",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "guide/japan-radio-abroad",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "guide/kabeneko-review",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "guide/overseas-remittance-chiebukuro",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "guide/paypay-overseas",
+        "placement": "bottom",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "guide/smartphone-settings-before-travel",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "guide/travel-insurance-credit-card-chiebukuro",
+        "placement": "middle",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "guide/travel-insurance-credit-card-chiebukuro",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "korea/netflix-chiebukuro",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "korea/sim-chiebukuro",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "thailand/netflix-vpn",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "thailand/sim-chiebukuro",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "uae/esim-chiebukuro",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "uae/line-call-chiebukuro",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "uae/whatsapp-line",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "vietnam/esim-comparison",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      },
+      {
+        "article": "vietnam/sim-chiebukuro",
+        "placement": "top",
+        "views": 1,
+        "clicks": 0
+      }
+    ]
+  },
+  "issues": [
+    {
+      "type": "rank_opportunity",
+      "page": "/china/kabeneko-trouble",
+      "detail": "平均順位 8.8位 (234imp)",
+      "severity": "high",
+      "suggestion": "コンテンツ強化で上位表示の可能性"
+    },
+    {
+      "type": "rank_opportunity",
+      "page": "/taiwan/esim-chiebukuro",
+      "detail": "平均順位 6.4位 (71imp)",
+      "severity": "high",
+      "suggestion": "コンテンツ強化で上位表示の可能性"
+    },
+    {
+      "type": "ctr_low",
+      "page": "/guide/travel-insurance-credit-card-chiebukuro",
+      "detail": "CTR 1.4% (4clicks / 281imp)",
+      "severity": "high",
+      "suggestion": "title/descriptionの最適化でCTR改善余地あり"
+    },
+    {
+      "type": "rank_opportunity",
+      "page": "/guide/travel-insurance-credit-card-chiebukuro",
+      "detail": "平均順位 15.9位 (281imp)",
+      "severity": "medium",
+      "suggestion": "コンテンツ強化で上位表示の可能性"
+    },
+    {
+      "type": "ctr_low",
+      "page": "/guide/paypay-overseas",
+      "detail": "CTR 1.1% (3clicks / 284imp)",
+      "severity": "high",
+      "suggestion": "title/descriptionの最適化でCTR改善余地あり"
+    },
+    {
+      "type": "rank_opportunity",
+      "page": "/guide/paypay-overseas",
+      "detail": "平均順位 11.4位 (284imp)",
+      "severity": "medium",
+      "suggestion": "コンテンツ強化で上位表示の可能性"
+    },
+    {
+      "type": "rank_opportunity",
+      "page": "/compare/best-vpn",
+      "detail": "平均順位 17.8位 (42imp)",
+      "severity": "medium",
+      "suggestion": "コンテンツ強化で上位表示の可能性"
+    },
+    {
+      "type": "ctr_low",
+      "page": "/china/vpn-comparison",
+      "detail": "CTR 1.9% (1clicks / 53imp)",
+      "severity": "medium",
+      "suggestion": "title/descriptionの最適化でCTR改善余地あり"
+    },
+    {
+      "type": "ctr_low",
+      "page": "/guide/kabeneko-review",
+      "detail": "CTR 1.1% (1clicks / 88imp)",
+      "severity": "medium",
+      "suggestion": "title/descriptionの最適化でCTR改善余地あり"
+    },
+    {
+      "type": "rank_opportunity",
+      "page": "/guide/kabeneko-review",
+      "detail": "平均順位 10.7位 (88imp)",
+      "severity": "medium",
+      "suggestion": "コンテンツ強化で上位表示の可能性"
+    },
+    {
+      "type": "ctr_low",
+      "page": "/",
+      "detail": "CTR 0.0% (0clicks / 58imp)",
+      "severity": "medium",
+      "suggestion": "title/descriptionの最適化でCTR改善余地あり"
+    },
+    {
+      "type": "rank_opportunity",
+      "page": "/",
+      "detail": "平均順位 19.8位 (58imp)",
+      "severity": "medium",
+      "suggestion": "コンテンツ強化で上位表示の可能性"
+    },
+    {
+      "type": "no_clicks",
+      "page": "/",
+      "detail": "58回表示、クリック0",
+      "severity": "medium",
+      "suggestion": "titleの訴求力を改善"
+    },
+    {
+      "type": "no_clicks",
+      "page": "/china/credit-card-chiebukuro",
+      "detail": "30回表示、クリック0",
+      "severity": "medium",
+      "suggestion": "titleの訴求力を改善"
+    },
+    {
+      "type": "ctr_low",
+      "page": "/compare/best-esim",
+      "detail": "CTR 0.0% (0clicks / 241imp)",
+      "severity": "high",
+      "suggestion": "title/descriptionの最適化でCTR改善余地あり"
+    },
+    {
+      "type": "no_clicks",
+      "page": "/compare/best-esim",
+      "detail": "241回表示、クリック0",
+      "severity": "medium",
+      "suggestion": "titleの訴求力を改善"
+    },
+    {
+      "type": "ctr_low",
+      "page": "/compare/overseas-remittance",
+      "detail": "CTR 0.0% (0clicks / 67imp)",
+      "severity": "medium",
+      "suggestion": "title/descriptionの最適化でCTR改善余地あり"
+    },
+    {
+      "type": "rank_opportunity",
+      "page": "/compare/overseas-remittance",
+      "detail": "平均順位 13.9位 (67imp)",
+      "severity": "medium",
+      "suggestion": "コンテンツ強化で上位表示の可能性"
+    },
+    {
+      "type": "no_clicks",
+      "page": "/compare/overseas-remittance",
+      "detail": "67回表示、クリック0",
+      "severity": "medium",
+      "suggestion": "titleの訴求力を改善"
+    },
+    {
+      "type": "rank_opportunity",
+      "page": "/compare/rakuten-mobile-overseas",
+      "detail": "平均順位 18.5位 (31imp)",
+      "severity": "medium",
+      "suggestion": "コンテンツ強化で上位表示の可能性"
+    },
+    {
+      "type": "no_clicks",
+      "page": "/compare/rakuten-mobile-overseas",
+      "detail": "31回表示、クリック0",
+      "severity": "medium",
+      "suggestion": "titleの訴求力を改善"
+    },
+    {
+      "type": "rank_opportunity",
+      "page": "/taiwan/vpn-chiebukuro",
+      "detail": "平均順位 6.5位 (48imp)",
+      "severity": "high",
+      "suggestion": "コンテンツ強化で上位表示の可能性"
+    },
+    {
+      "type": "no_clicks",
+      "page": "/taiwan/vpn-chiebukuro",
+      "detail": "48回表示、クリック0",
+      "severity": "medium",
+      "suggestion": "titleの訴求力を改善"
+    },
+    {
+      "type": "no_clicks",
+      "page": "/thailand/sim-chiebukuro",
+      "detail": "22回表示、クリック0",
+      "severity": "medium",
+      "suggestion": "titleの訴求力を改善"
+    },
+    {
+      "type": "stale",
+      "page": "/china/banking-access",
+      "detail": "120日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/business-trip-chiebukuro",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/chatgpt-vpn",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/credit-card-chiebukuro",
+      "detail": "115日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/esim-comparison",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/expat-digital-prep",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/expat-net-chiebukuro",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/free-wifi",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/google-chiebukuro",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/instagram-twitter-vpn",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/kabeneko-vs-nordvpn",
+      "detail": "115日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/line-vpn",
+      "detail": "120日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/map-apps",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/net-guide",
+      "detail": "228日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/nordvpn-trouble",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/short-trip",
+      "detail": "115日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/vpn-chiebukuro",
+      "detail": "115日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/vpn-comparison",
+      "detail": "115日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/vpn-free-trial",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/vpn-legal-chiebukuro",
+      "detail": "115日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/youtube-chiebukuro",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/china/zoom-teams",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/korea/netflix-chiebukuro",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/korea/sim-chiebukuro",
+      "detail": "120日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/korea/vpn-chiebukuro",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/thailand/netflix-vpn",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/thailand/sim-chiebukuro",
+      "detail": "115日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/thailand/vpn-chiebukuro",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/uae/esim-chiebukuro",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/uae/line-call-chiebukuro",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/uae/whatsapp-line",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/vietnam/esim-comparison",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/vietnam/sim-chiebukuro",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/vietnam/vpn-chiebukuro",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/compare/airalo-vs-trifa",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/compare/best-esim",
+      "detail": "115日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/compare/best-sim-number",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/compare/best-vpn",
+      "detail": "115日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/compare/overseas-remittance",
+      "detail": "120日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/compare/streaming-vpn",
+      "detail": "120日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/guide/epos-overseas-cashing",
+      "detail": "120日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/guide/esim-setup-chiebukuro",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/guide/expat-checklist",
+      "detail": "235日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/guide/expat-credit-card-chiebukuro",
+      "detail": "120日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/guide/hotel-wifi-safety",
+      "detail": "120日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/guide/how-many-cards-chiebukuro",
+      "detail": "120日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/guide/japan-radio-abroad",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/guide/kabeneko-setup",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/guide/nordvpn-setup",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/guide/overseas-remittance-chiebukuro",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/guide/smartphone-settings-before-travel",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/guide/surfshark-setup",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/guide/travel-insurance-credit-card-chiebukuro",
+      "detail": "115日前に更新",
+      "severity": "medium",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    },
+    {
+      "type": "stale",
+      "page": "/guide/wifi-rental-chiebukuro",
+      "detail": "237日前に更新",
+      "severity": "high",
+      "suggestion": "updatedAt更新 + コンテンツ鮮度チェック"
+    }
+  ]
+}
