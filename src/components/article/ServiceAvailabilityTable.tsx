@@ -102,7 +102,7 @@ export default function ServiceAvailabilityTable({
             href={vpnCompareLink}
             className="ml-1 font-medium text-[#1e3a5f] hover:underline"
           >
-            → VPNが役立つ場面と比較はこちら
+            → VPNの比較はこちら
           </Link>
         </p>
       )}
