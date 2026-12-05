@@ -1,20 +1,20 @@
-# SEO分析レポート — 2026-12-04
+# SEO分析レポート — 2026-12-05
 
-対象: 2026-11-04〜2026-12-01（28日間）。比較: 2026-10-07〜2026-11-03。
+対象: 2026-11-05〜2026-12-02（28日間）。比較: 2026-10-08〜2026-11-04。
 
 ## 結論
 
-- **検索クリック:** 33（前期間 54、-39%）。表示 1610（-13%）、CTR 2.0%。
+- **検索クリック:** 29（前期間 60、-52%）。表示 1579（-17%）、CTR 1.8%。
 - **インデックス登録:** 17/68（25.0%、前回比 +1、2026-11-30時点）。
 - **今週の最優先:** インデックス未登録 51件を整理する。
 
 ## 今週やること
 
 1. **インデックス未登録 51件を整理する**：登録済みは 17/68。内訳: 検出 - インデックス未登録 36、URL が Google に認識されていません 10、クロール済み - インデックス未登録 5。統合・加筆・内部リンク追加・noindex の候補を決める。
-2. **/china/kabeneko-trouble のクリック減少の原因を確認する**（前期間より −21クリック）：クリック 30→9、表示 341→234
-3. **/guide/paypay-overseas の本文を強化して順位を上げる**（見積もり 月+8クリック）：平均11.4位・284回表示。6位まで上がれば月+8クリックが目安
-4. **/compare/best-esim の本文を強化して順位を上げる**（見積もり 月+4クリック）：平均40.4位・241回表示。10位まで上がれば月+4クリックが目安
-5. **/guide/kabeneko-review の本文を強化して順位を上げる**（見積もり 月+3クリック）：平均10.7位・88回表示。6位まで上がれば月+3クリックが目安
+2. **/china/kabeneko-trouble のクリック減少の原因を確認する**（前期間より −22クリック）：クリック 31→9、表示 355→228
+3. **/guide/travel-insurance-credit-card-chiebukuro のクリック減少の原因を確認する**（前期間より −7クリック）：クリック 7→0、表示 222→269
+4. **/guide/paypay-overseas の本文を強化して順位を上げる**（見積もり 月+6クリック）：平均12.4位・265回表示。7位まで上がれば月+6クリックが目安
+5. **/compare/best-esim の本文を強化して順位を上げる**（見積もり 月+4クリック）：平均41.2位・241回表示。10位まで上がれば月+4クリックが目安
 
 クリックの見積もりは掲載順位ごとの一般的なCTRをもとにした目安で、順番づけのためのものです。
 
@@ -22,10 +22,10 @@
 
 | 指標 | 今期 | 前期 | 増減 |
 |------|------|------|------|
-| 総クリック数 | 33 | 54 | -21 |
-| 総表示回数 | 1610 | 1853 | -243 |
-| 平均CTR | 2.0% | 2.9% | -0.9pt |
-| 平均掲載順位 | 17.9 | 13.7 | +4.2 |
+| 総クリック数 | 29 | 60 | -31 |
+| 総表示回数 | 1579 | 1913 | -334 |
+| 平均CTR | 1.8% | 3.1% | -1.3pt |
+| 平均掲載順位 | 18.6 | 13.6 | +5.0 |
 
 ## インデックス登録の推移（週次）
 
@@ -45,44 +45,44 @@
 | | ページ | クリック | 表示 |
 |---|--------|---------|------|
 | ↑ | /taiwan/netflix-chiebukuro | 0→2 | 13→26 |
-| ↑ | /guide/paypay-overseas | 2→3 | 195→284 |
-| ↑ | /guide/travel-insurance-credit-card-chiebukuro | 3→4 | 213→281 |
-| ↑ | /china/vpn-comparison | 0→1 | 6→53 |
+| ↑ | /china/vpn-comparison | 0→1 | 6→62 |
 | ↑ | /articles | 0→1 | 6→4 |
-| ↓ | /china/kabeneko-trouble | 30→9 | 341→234 |
-| ↓ | /taiwan/vpn-chiebukuro | 2→0 | 80→48 |
-| ↓ | /taiwan/esim-chiebukuro | 9→7 | 93→71 |
-| ↓ | /compare/overseas-remittance | 1→0 | 137→67 |
+| ↑ | /china/kabeneko-vs-nordvpn | 2→3 | 26→23 |
+| ↑ | /compare/best-vpn | 1→2 | 117→42 |
+| ↓ | /china/kabeneko-trouble | 31→9 | 355→228 |
+| ↓ | /guide/travel-insurance-credit-card-chiebukuro | 7→0 | 222→269 |
+| ↓ | /taiwan/vpn-chiebukuro | 2→0 | 80→47 |
+| ↓ | /taiwan/esim-chiebukuro | 9→7 | 97→67 |
 | ↓ | /compare/rakuten-mobile-overseas | 1→0 | 62→31 |
 
 ## 検索クエリ TOP10（表示回数順）
 
 | クエリ | ページ | クリック | 表示 | CTR | 順位 |
 |--------|--------|---------|------|-----|------|
-| `海外旅行保険 入るべきか 知恵袋` | /guide/travel-insurance-credit-card-chiebukuro | 3 | 202 | 1.5% | 9.2 |
-| `paypay 使える国` | /guide/paypay-overseas | 0 | 47 | 0.0% | 9.7 |
-| `esim 比較` | /compare/best-esim | 0 | 40 | 0.0% | 32.5 |
-| `海外 esim おすすめ` | /compare/best-esim | 0 | 35 | 0.0% | 62.9 |
-| `paypay使える国` | /guide/paypay-overseas | 0 | 25 | 0.0% | 9.3 |
-| `海外esim おすすめ` | /compare/best-esim | 0 | 23 | 0.0% | 54.1 |
+| `海外旅行保険 入るべきか 知恵袋` | /guide/travel-insurance-credit-card-chiebukuro | 0 | 194 | 0.0% | 9.3 |
+| `paypay 使える国` | /guide/paypay-overseas | 0 | 45 | 0.0% | 9.7 |
+| `esim 比較` | /compare/best-esim | 0 | 37 | 0.0% | 32.7 |
+| `海外 esim おすすめ` | /compare/best-esim | 0 | 36 | 0.0% | 62.7 |
+| `paypay使える国` | /guide/paypay-overseas | 0 | 24 | 0.0% | 9.3 |
+| `海外esim おすすめ` | /compare/best-esim | 0 | 24 | 0.0% | 55.5 |
 | `クレジットカード 中国` | /china/credit-card-chiebukuro | 0 | 21 | 0.0% | 72.2 |
 | `台湾 esim おすすめ 知恵袋` | /taiwan/esim-chiebukuro | 3 | 20 | 15.0% | 3.4 |
-| `かべネコvpn` | /china/kabeneko-trouble | 0 | 19 | 0.0% | 14.6 |
-| `esim ランキング` | /compare/best-esim | 0 | 16 | 0.0% | 43.1 |
+| `かべネコvpn` | /china/kabeneko-trouble | 0 | 17 | 0.0% | 13.8 |
+| `esim おすすめ` | /compare/best-esim | 0 | 16 | 0.0% | 67.8 |
 
 ## ページ TOP10（クリック順）
 
 | ページ | クリック | 表示 | CTR | 順位 |
 |--------|---------|------|-----|------|
-| /china/kabeneko-trouble | 9 | 234 | 3.8% | 8.8 |
-| /taiwan/esim-chiebukuro | 7 | 71 | 9.9% | 6.4 |
-| /guide/travel-insurance-credit-card-chiebukuro | 4 | 281 | 1.4% | 15.9 |
-| /guide/paypay-overseas | 3 | 284 | 1.1% | 11.4 |
-| /china/kabeneko-vs-nordvpn | 3 | 22 | 13.6% | 9.6 |
-| /compare/best-vpn | 2 | 42 | 4.8% | 17.8 |
+| /china/kabeneko-trouble | 9 | 228 | 3.9% | 8.8 |
+| /taiwan/esim-chiebukuro | 7 | 67 | 10.4% | 6.7 |
+| /china/kabeneko-vs-nordvpn | 3 | 23 | 13.0% | 9.4 |
+| /guide/paypay-overseas | 2 | 265 | 0.8% | 12.4 |
+| /compare/best-vpn | 2 | 42 | 4.8% | 18.2 |
 | /taiwan/netflix-chiebukuro | 2 | 26 | 7.7% | 4.4 |
-| /guide/kabeneko-review | 1 | 88 | 1.1% | 10.7 |
-| /china/vpn-comparison | 1 | 53 | 1.9% | 29.7 |
+| /guide/kabeneko-review | 1 | 89 | 1.1% | 11.2 |
+| /compare/overseas-remittance | 1 | 64 | 1.6% | 13.8 |
+| /china/vpn-comparison | 1 | 62 | 1.6% | 29.3 |
 | /articles | 1 | 4 | 25.0% | 6.8 |
 
 ## アフィリエイト導線（GA4）
@@ -124,8 +124,8 @@
 ## 記事の運用
 
 - 公開記事 66本、過去28日の新規 0本・更新 12本、下書き 0本。
-- 90日以上更新していない記事: 54本（古い順: /china/business-trip-chiebukuro 237日、/china/chatgpt-vpn 237日、/china/esim-comparison 237日、/china/expat-digital-prep 237日、/china/expat-net-chiebukuro 237日）。
+- 90日以上更新していない記事: 54本（古い順: /china/business-trip-chiebukuro 238日、/china/chatgpt-vpn 238日、/china/esim-comparison 238日、/china/expat-digital-prep 238日、/china/expat-net-chiebukuro 238日）。
 - 本文から内部リンクがない記事: 0本。
 
 ---
-Search Consoleは直近2〜3日のデータが確定しないため、集計は2026-12-01までです。このPRはレポートの置き場で、マージは不要です。毎日上書きされます。
+Search Consoleは直近2〜3日のデータが確定しないため、集計は2026-12-02までです。このPRはレポートの置き場で、マージは不要です。毎日上書きされます。
