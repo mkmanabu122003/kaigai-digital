@@ -1,5 +1,4 @@
 import { type AffiliateService } from "@/lib/affiliates";
-import StarRating from "@/components/ui/StarRating";
 import Badge from "@/components/ui/Badge";
 import AffiliateButton from "./AffiliateButton";
 
@@ -19,10 +18,6 @@ export default function ServiceCard({ service, articleSlug }: Props) {
             </div>
           )}
           <h3 className="text-xl font-bold text-neutral-900">{service.name}</h3>
-        </div>
-        <div className="flex items-center gap-1">
-          <StarRating rating={service.rating} />
-          <span className="text-sm font-medium">{service.rating}</span>
         </div>
       </div>
 
