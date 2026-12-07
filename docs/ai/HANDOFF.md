@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-07 昼 時点）
+# 引き継ぎ（2026-12-07 夕 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -27,10 +27,14 @@
 - 12/4 09:20ごろ、オーナーの依頼（「登録リクエストも対応してほしい」）で作業スレッドのクラウドブラウザから2回試したが、12/3と同じ「送信中に問題が発生しました」で送れなかった（URL検査は使える）。MacのChromeは12/4の作業中ずっと未接続
 - `https://kaigai-digital.com/compare/best-vpn`（PR #294、12/7の更新。無人の作業のため送っていない）
 - `https://kaigai-digital.com/china/kabeneko-vs-nordvpn`（PR #297、12/7昼の更新。無人の作業のため送っていない）
+- `https://kaigai-digital.com/china/vpn-comparison`（PR #300、12/7夕の書き直し。無人の作業のため送っていない）
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-07）
+- 夕：PR #300（Issue #299、S-20の前半・S-18の2本目）：`/china/vpn-comparison` を3社の公式情報（12/1〜7確認）で書き直し。NordVPN（中国ではスマホ・Macのアプリがブロック、手動IKEv2/IPsec。Windowsは手動接続もブロック）、Surfshark（アプリで繋がらなければ手動のWireGuardを強く推奨。公式ヘルプを撮影して `public/images/articles/surfshark/`）、かべネコ（中国国内向けにOpenConnect・VLESS+vision）を比較表と節で整理。料金・サーバー数を更新し、星評価・「1位」・productReview・KabenekoHero を削除。タイトルに「おすすめ」を入れた（クリックのあった検索語「中国 vpn おすすめ」）。経営判断エージェントの判断でマージ（18:10）。本番（18:11デプロイ）で表示を確認、ブログ村pingも成功。7日判定は12/14
+- 本番の比較表とサービスカードには `affiliates.ts` の星評価と「総合力No.1」がまだ出る（S-19、オーナー判断待ち）
+- Surfsharkの公式ヘルプ（中国からの接続）は端末別ガイドを shark-china.com という別ドメインに置いている。記事では support.surfshark.com のiOSガイドにだけリンクした
 - 昼：PR #297（Issue #296、S-18の1本目）：`/china/kabeneko-vs-nordvpn` を公式情報（12/1〜7確認）で更新。NordVPN公式ヘルプの「中国ではiOS・macOS・Androidアプリが完全にブロック（手動IKEv2/IPsec）、Windowsは手動接続もブロック」を日本語版ヘルプのスクショ（`public/images/articles/nordvpn/`）と端末別の表で示した。新料金・返金条件（初回購入から30日以内、App StoreはApple）・試す費用の表を追加し、出典のない星評価・傾向表・速度比較・自作の productReview を削除。経営判断エージェントの判断でマージ（13:11）。7日判定は12/14（基準値は `KPI.md`）
 - wallcats.net（かべネコの料金表・お試しページ）は12/7にWebFetchで開けなかった。12/1撮影の画像と `/guide/kabeneko-review` の確認内容で照合した
 - PR #294（Issue #279 の一部）：`/compare/best-vpn` を公式情報（12/6確認）で更新し、「VPNで日本の動画が見られる」趣旨を削除。NordVPN・Surfshark の料金が古かったので `src/lib/affiliates.ts`（比較表・サービスカード・SurfsharkのCTA文言）も更新。`KabenekoHero` の「中国でも繋がる」を「中国向けの接続方式を案内する」に。経営判断エージェントの判断でマージ（09:12）。本番（09:13デプロイ）で新しいタイトル・最終更新 2026-12-07・新しい料金表示を確認。ブログ村pingの自動送信も成功。7日判定は12/14（基準値は `KPI.md`）
@@ -73,8 +77,9 @@
 
 ## 次にやること（優先順）
 - 12/14：`/compare/best-vpn`（PR #294）の7日判定
-- 12/14：`/china/kabeneko-vs-nordvpn`（PR #297）の7日判定
-- S-18 の残り21本。次は `/china/vpn-comparison`（検索表示72・CTA中盤クリック2）を S-20（NordVPN公式ヘルプとの食い違い、productReview）とまとめて直し、続けて `/china/nordvpn-trouble` に公式の端末別の手順を入れる
+- 12/14：`/china/kabeneko-vs-nordvpn`（PR #297）と `/china/vpn-comparison`（PR #300）の7日判定
+- S-20 の後半：`/china/nordvpn-trouble` に公式の端末別の手順を入れる（直したら vpn-comparison の NordVPN の節からリンクを戻す。BACKLOG S-20）。あわせて `/china/kabeneko-vs-nordvpn` の「ほかにTrojan-GFW・IKEv2・PPTP・L2TPがあり、方式を切り替えられる」を、公式の設定ページどおり（IKEv2・PPTP・L2TPは中国外向け、Trojan-GFWは中国で年に数回規制）に直す（PR #300 のファクトチェックで判明）
+- S-18 の残り20本（`/china/vpn-free-trial`・`/china/vpn-chiebukuro` が先。直したら vpn-comparison からのリンクを戻す）
 - 12/13：`/guide/paypay-overseas`（PR #291）の7日判定。`KPI.md` の基準値と比べ、続けるか戻すかを判断ログに書く
 0. アフィリエイトCTR施策（12/3、オーナー「ネクストアクションを実施、運用、改善」）：`KPI.md` の「施策と効果測定の基準」の表に従う。測る日が来た施策の数字を取って表に書く（台湾eSIMの内部リンクは12/31に日次SEOレポートの数字で比べる。基準値は12/4に記録済み）。次の一手は R-2（かべネコ不具合記事のCTA）。GA4のページ表示回数はオーナーがいる作業で取る
 1. S-2 の実行：再登録4本の残り3本（`/china/short-trip`・`/china/vpn-legal-chiebukuro`・`/china/expat-net-chiebukuro`）→ 統合（トピック単位）→ S-8 を直してから noindex
