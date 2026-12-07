@@ -1,7 +1,6 @@
 "use client";
 
 import { type AffiliateService } from "@/lib/affiliates";
-import Badge from "@/components/ui/Badge";
 import AffiliateButton from "./AffiliateButton";
 
 type Props = {
@@ -25,7 +24,6 @@ export default function ComparisonTable({ services, articleSlug }: Props) {
                 >
                   <div className="flex flex-col items-center gap-1">
                     {s.name}
-                    {s.rank === 1 && <Badge>おすすめ</Badge>}
                   </div>
                 </th>
               ))}
@@ -50,7 +48,7 @@ export default function ComparisonTable({ services, articleSlug }: Props) {
             </tr>
             <tr className="border-t border-neutral-200">
               <td className="px-4 py-3 font-medium text-neutral-900">
-                おすすめポイント
+                向いている人
               </td>
               {services.map((s) => (
                 <td key={s.id} className="px-4 py-3 text-center text-xs">
@@ -82,11 +80,6 @@ export default function ComparisonTable({ services, articleSlug }: Props) {
             key={s.id}
             className="rounded-xl border border-neutral-200 bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
           >
-            {s.rank === 1 && (
-              <div className="mb-2">
-                <Badge>おすすめ</Badge>
-              </div>
-            )}
             <h3 className="text-lg font-bold text-neutral-900">{s.name}</h3>
             <dl className="mt-3 space-y-1 text-sm">
               <div className="flex justify-between">

@@ -1,5 +1,4 @@
 import { type AffiliateService } from "@/lib/affiliates";
-import Badge from "@/components/ui/Badge";
 import AffiliateButton from "./AffiliateButton";
 
 type Props = {
@@ -12,11 +11,6 @@ export default function ServiceCard({ service, articleSlug }: Props) {
     <div className="rounded-xl border border-neutral-200 bg-white p-6 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
       <div className="flex items-start justify-between">
         <div>
-          {service.rank === 1 && (
-            <div className="mb-2">
-              <Badge>おすすめ</Badge>
-            </div>
-          )}
           <h3 className="text-xl font-bold text-neutral-900">{service.name}</h3>
         </div>
       </div>
