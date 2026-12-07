@@ -28,10 +28,13 @@
 - `https://kaigai-digital.com/compare/best-vpn`（PR #294、12/7の更新。無人の作業のため送っていない）
 - `https://kaigai-digital.com/china/kabeneko-vs-nordvpn`（PR #297、12/7昼の更新。無人の作業のため送っていない）
 - `https://kaigai-digital.com/china/vpn-comparison`（PR #300、12/7夕の書き直し。無人の作業のため送っていない）
+- 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-07）
+- 8〜20位リフレッシュ（オーナー依頼・Doc）：PR #303 で4ページのtitle・description・内部リンク、PR #305 で `/compare/rakuten-mobile-overseas` を公式どおりに書き直し（107の国と地域・12/1からの毎月10GB）と他4記事の楽天の数字。7日判定 12/14
+- 本番の楽天記事の上部比較表・サービスカードには `affiliates.ts` のトリファ「1GB ¥390〜」「世界200カ国対応」「総合力No.1」★4.7が出る（未確認の値。S-19・S-22）
 - 夕：PR #300（Issue #299、S-20の前半・S-18の2本目）：`/china/vpn-comparison` を3社の公式情報（12/1〜7確認）で書き直し。NordVPN（中国ではスマホ・Macのアプリがブロック、手動IKEv2/IPsec。Windowsは手動接続もブロック）、Surfshark（アプリで繋がらなければ手動のWireGuardを強く推奨。公式ヘルプを撮影して `public/images/articles/surfshark/`）、かべネコ（中国国内向けにOpenConnect・VLESS+vision）を比較表と節で整理。料金・サーバー数を更新し、星評価・「1位」・productReview・KabenekoHero を削除。タイトルに「おすすめ」を入れた（クリックのあった検索語「中国 vpn おすすめ」）。経営判断エージェントの判断でマージ（18:10）。本番（18:11デプロイ）で表示を確認、ブログ村pingも成功。7日判定は12/14
 - 本番の比較表とサービスカードには `affiliates.ts` の星評価と「総合力No.1」がまだ出る（S-19、オーナー判断待ち）
 - Surfsharkの公式ヘルプ（中国からの接続）は端末別ガイドを shark-china.com という別ドメインに置いている。記事では support.surfshark.com のiOSガイドにだけリンクした

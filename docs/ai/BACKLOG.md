@@ -23,6 +23,9 @@
 | S-6 | P2 | 4月から未更新の記事 約40本の鮮度更新（事実確認つき） | 中 | 高 | 中 | 低 | 中 | 未 |
 | S-8 | P1 | noindex にした記事がサイトマップに残り、follow も止まる（`src/lib/seo.ts`・`sitemap.xml/route.ts`）。S-2 の noindex 実行前に直す | 中 | 低 | 中 | 低 | 高 | 未 |
 | S-7 | P2 | `docs/seo-work-queue.md` の残タスク（A-1〜A-8、B-1〜B-3）との統合 | 中 | 中 | 中 | 低 | 中 | 既存キュー |
+| S-21 | P2 | 8〜20位リフレッシュのレビューで出た本文の古い数字：`/compare/overseas-remittance`（2026年4月時点・出典なし。Wise公式は「0.23%〜」）、`/guide/travel-insurance-credit-card-chiebukuro`（比較表に出典・確認日なし。楽天カードの付帯条件は公式で「募集型企画旅行の代金をカードで払う」、携行品損害が「-」）、`/guide/kabeneko-setup`（「21日間」→公式は「最長21日間」、方式名 Shadowsocks/V2Ray→公式は OpenConnect/VLESS） | 中 | 中 | 中 | 低 | 高 | PR #303 のレビュー |
+| S-22 | P2 | 楽天記事の周辺で未確認の数字：`src/lib/affiliates.ts` のトリファ「1GB ¥390〜」「世界200カ国対応」（全ページの比較表・CTA文言に出る）、best-sim-number の LIBMO 980円・povo「180日に220円〜」、korea/vpn-chiebukuro のトリファ「$4.50〜」・KT SIM「約2,800円」。公式で確かめて直す | 中 | 低 | 中 | 低 | 高 | PR #305 のレビュー |
+| S-23 | P3 | 楽天記事の追加案（公式で確かめられたら）：10GBは暦の月で数えるか（月をまたぐ旅行）、海外での着信・SMS受信の扱い、Rakuten最強プランの段階料金の一言説明、公式の目安からの1日あたりの使用量の試算。別のアプリ「VPNねこ」（Maple Labs）とかべネコの違いをトラブル記事で触れるか | 低 | 低 | 低 | 低 | 中 | PR #303・#305 のレビュー |
 
 ## 収益化・CRO
 | ID | 優先 | 課題 | インパクト | 工数 | 緊急度 | リスク | 確度 | Issue/PR |
