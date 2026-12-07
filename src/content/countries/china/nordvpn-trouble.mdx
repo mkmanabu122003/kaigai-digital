@@ -10,7 +10,7 @@ tags:
   - VPN
   - トラブルシューティング
 publishedAt: '2026-03-22'
-updatedAt: '2026-04-11'
+updatedAt: '2026-12-07'
 author: Kaigai Digital 編集部
 relatedSlugs:
   - compare/best-vpn
@@ -75,11 +75,11 @@ NordVPNの難読化（Obfuscated）サーバーは、VPN通信を通常のHTTPS�
 
 1. NordVPNアプリを開く
 2. 「設定」→「接続」→「VPNプロトコル」を開く
-3. プロトコルを「OpenVPN（TCP）」に変更する
+3. プロトコルを、難読化サーバーに対応したもの（公式ヘルプでは現在NordWhisper）にする
 4. サーバー一覧から「Obfuscated Servers（難読化サーバー）」を選択
 5. 日本のサーバーに接続する
 
-難読化サーバーはOpenVPN（TCP）でのみ利用可能だ。NordLynxでは使えないため注意。
+難読化サーバーは現在、OpenVPNではなくNordWhisperで動いている（[NordVPN 公式ヘルプ](https://support.nordvpn.com/hc/en-us/articles/46609126551697-NordVPN-Obfuscated-Servers-are-getting-an-upgrade-what-changed)、2026年12月7日確認）。
 
 ## 対処法2：接続先サーバーを変更する
 
@@ -95,13 +95,13 @@ NordVPNの難読化（Obfuscated）サーバーは、VPN通信を通常のHTTPS�
 
 NordVPNには複数のプロトコルがある。
 
-| プロトコル | 特徴 | 中国での推奨度 |
-|-----------|------|--------------|
-| OpenVPN（TCP） | 難読化対応。安定性重視 | ★★★★★ |
-| OpenVPN（UDP） | 速度重視だがブロックされやすい | ★★★☆☆ |
-| NordLynx | 高速だが難読化非対応 | ★★☆☆☆ |
+| プロトコル | 特徴 |
+|-----------|------|
+| NordWhisper | 難読化サーバーで使う方式（公式ヘルプ） |
+| OpenVPN（TCP） | 規制のある国向けの公式ヘルプで、試す方式の1つに挙がる |
+| IKEv2/IPsec（手動） | 中国向けの公式ヘルプが案内する手動接続 |
 
-中国では**OpenVPN（TCP）＋難読化**の組み合わせが最も安定する。
+規制のある国全般に向けた[公式ヘルプ](https://support.nordvpn.com/hc/en-us/articles/38297515575697-Troubleshooting-VPN-connection-in-a-country-with-internet-restrictions)は、アプリで「NordWhisper」「難読化サーバー」「OpenVPN（TCP）」を順に試すよう案内している。ただし中国については、公式ヘルプがスマホ・Macのアプリはブロックされるとして手動のIKEv2/IPsec接続を案内しているので、そちらを優先してほしい（[NordVPN ヘルプ](https://support.nordvpn.com/hc/ja/articles/38297825243665)、2026年12月7日確認）。どの方式も中国での接続は保証されていない。
 
 <CTA service="kabeneko" placement="middle" text="21日間無料トライアルを始める" />
 
@@ -138,7 +138,7 @@ NordVPNがどうしても繋がらない場合に備え、代替VPNを事前に�
 - 100カ国のサーバーに対応
 - NordVPNほどではないが中国でも接続実績あり
 
-VPN各社の詳しい比較は[中国VPN比較記事](/china/vpn-comparison)を参照。総合ランキングは[おすすめVPNランキング](/compare/best-vpn)で確認できる。
+VPN各社の詳しい比較は[中国VPN比較記事](/china/vpn-comparison)を参照。VPN全体の比較は[海外おすすめVPN比較](/compare/best-vpn)で確認できる。
 
 ## 緊急時の応急措置
 
@@ -152,7 +152,7 @@ VPNが全滅した場合の応急措置も知っておこう。
 
 ## まとめ：NordVPNが繋がらない時の対処は順番が重要
 
-1. **難読化サーバー**に切り替える（OpenVPN TCP）
+1. **難読化サーバー**に切り替える（NordWhisper）。中国では公式が案内する手動のIKEv2/IPsec接続も用意しておく
 2. **接続先サーバー**を日本→台湾→韓国と変える
 3. **ネットワーク環境**をWi-Fi⇔モバイルデータで切り替える
 4. **アプリを再インストール**する

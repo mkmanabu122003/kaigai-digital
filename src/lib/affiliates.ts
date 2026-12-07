@@ -13,7 +13,6 @@ export type AffiliateService = {
   url: string;
   logo: string;
   price: string;
-  rating: number;
   features: string[];
   bestFor: string;
   category: AffiliateCategory;
@@ -28,9 +27,8 @@ export const affiliateLinks: Record<string, AffiliateService> = {
     url: "https://px.a8.net/svt/ejp?a8mat=3TF1IO+GGEFJU+3YFI+674EQ",
     logo: "/images/services/nordvpn.png",
     price: "月額$2.99〜",
-    rating: 4.8,
-    features: ["6,700+サーバー", "10台同時接続", "30日返金保証"],
-    bestFor: "総合力No.1、初めてのVPNに最適",
+    features: ["10台まで同時接続", "日本のサーバー200台以上（東京・大阪）", "30日間の返金保証"],
+    bestFor: "日本のサーバーを東京・大阪から選びたい人に",
     category: "vpn",
     rank: 1,
     ctaText: {
@@ -45,9 +43,8 @@ export const affiliateLinks: Record<string, AffiliateService> = {
     url: "https://get.surfshark.net/aff_c?offer_id=926&aff_id=45656",
     logo: "/images/services/surfshark.png",
     price: "月額$2.09〜",
-    rating: 4.6,
-    features: ["100カ国対応", "無制限台数", "30日返金保証"],
-    bestFor: "コスパ最強、家族で使うならこれ",
+    features: ["同時接続の台数が無制限", "100か国・4,500台以上のサーバー", "30日間の返金保証"],
+    bestFor: "家族など端末が多い人に",
     category: "vpn",
     rank: 2,
     ctaText: {
@@ -62,9 +59,8 @@ export const affiliateLinks: Record<string, AffiliateService> = {
     url: "https://kabeneko.biz/afsys/res.php?i=KA62&t=",
     logo: "/images/services/kabeneko.png",
     price: "月額¥480〜",
-    rating: 4.3,
-    features: ["日本語完全対応", "中国特化", "4回線まで"],
-    bestFor: "中国駐在の日本人に最適",
+    features: ["4回線まで同時利用", "中国向けの接続方式を公式が案内", "日本語で問い合わせできる"],
+    bestFor: "中国で使う人に。最長21日間の無料お試しあり",
     category: "vpn",
     rank: 3,
   },
@@ -73,16 +69,15 @@ export const affiliateLinks: Record<string, AffiliateService> = {
     name: "トリファ",
     url: "https://px.a8.net/svt/ejp?a8mat=4B1ILK+ATZ1VE+5UDW+5ZMCH",
     logo: "/images/services/trifa.png",
-    price: "1GB ¥390〜",
-    rating: 4.7,
-    features: ["世界200カ国対応", "日本語アプリで簡単設定", "充実の日本語サポート", "海外eSIMアプリNo.1"],
-    bestFor: "海外eSIMの総合力No.1。日本語サポートで初心者でも安心",
+    price: "韓国3日1GB ¥790",
+    features: ["200以上の国と地域に対応（料金は国・日数で変わる）", "日本語アプリで購入・設定", "24時間365日の日本語チャットサポート"],
+    bestFor: "日本語のアプリとサポートで手続きしたい人に",
     category: "esim",
     rank: 1,
     ctaText: {
-      top: "トリファを1GB ¥390〜で始める（日本語サポート）",
+      top: "トリファで行き先のeSIMを見る（日本語サポート）",
       middle: "トリファのeSIMを購入する",
-      bottom: "トリファを1GB ¥390〜で試す",
+      bottom: "トリファの料金を行き先別に見る",
     },
   },
   epos: {
@@ -91,9 +86,8 @@ export const affiliateLinks: Record<string, AffiliateService> = {
     url: "https://px.a8.net/svt/ejp?a8mat=4B1ILK+5K1RWA+38L8+61C2P",
     logo: "/images/services/epos.png",
     price: "年会費永年無料",
-    rating: 4.5,
-    features: ["海外旅行保険が充実（利用付帯）", "疾病治療270万円（年会費無料カード最高水準）", "海外ATMキャッシング対応", "即日発行可能"],
-    bestFor: "海外渡航者のサブカードに最適。年会費無料で旅行保険が充実",
+    features: ["海外旅行傷害保険（利用付帯）", "疾病治療270万円・傷害治療200万円", "海外キャッシング対応", "最短で申込当日に店頭受取"],
+    bestFor: "年会費無料で、海外旅行保険つきのカードがほしい人に",
     category: "credit-card",
     rank: 1,
   },
@@ -102,14 +96,13 @@ export const affiliateLinks: Record<string, AffiliateService> = {
     name: "Wise",
     url: "https://wise.com/invite/dic/vsnmxhi",
     logo: "/images/services/wise.png",
-    price: "送金手数料0.5%〜",
-    rating: 4.7,
-    features: ["実質為替レート", "50通貨以上対応", "マルチカレンシー口座", "紹介で最大¥11,000獲得"],
-    bestFor: "海外送金の手数料を最安に抑えたい人",
+    price: "手数料は送金前に表示",
+    features: ["実際の為替レート（上乗せなし）", "40通貨以上を保有・利用", "日本で150万人以上が利用"],
+    bestFor: "為替レートの上乗せなしで海外送金したい人に",
     category: "remittance",
     rank: 1,
     ctaText: {
-      top: "Wiseに無料登録する（紹介で最大¥11,000獲得）",
+      top: "Wiseに登録して手数料を確認する",
       middle: "Wiseを無料で始める",
       bottom: "Wise公式サイトで登録する",
     },

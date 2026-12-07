@@ -1,8 +1,6 @@
 "use client";
 
 import { type AffiliateService } from "@/lib/affiliates";
-import StarRating from "@/components/ui/StarRating";
-import Badge from "@/components/ui/Badge";
 import AffiliateButton from "./AffiliateButton";
 
 type Props = {
@@ -26,7 +24,6 @@ export default function ComparisonTable({ services, articleSlug }: Props) {
                 >
                   <div className="flex flex-col items-center gap-1">
                     {s.name}
-                    {s.rank === 1 && <Badge>おすすめ</Badge>}
                   </div>
                 </th>
               ))}
@@ -34,7 +31,7 @@ export default function ComparisonTable({ services, articleSlug }: Props) {
           </thead>
           <tbody>
             <tr className="border-t border-neutral-200">
-              <td className="px-4 py-3 font-medium text-neutral-900">月額</td>
+              <td className="px-4 py-3 font-medium text-neutral-900">料金</td>
               {services.map((s) => (
                 <td key={s.id} className="px-4 py-3 text-center">
                   {s.price}
@@ -51,22 +48,11 @@ export default function ComparisonTable({ services, articleSlug }: Props) {
             </tr>
             <tr className="border-t border-neutral-200">
               <td className="px-4 py-3 font-medium text-neutral-900">
-                おすすめポイント
+                向いている人
               </td>
               {services.map((s) => (
                 <td key={s.id} className="px-4 py-3 text-center text-xs">
                   {s.bestFor}
-                </td>
-              ))}
-            </tr>
-            <tr className="border-t border-neutral-200 bg-neutral-50">
-              <td className="px-4 py-3 font-medium text-neutral-900">評価</td>
-              {services.map((s) => (
-                <td key={s.id} className="px-4 py-3">
-                  <div className="flex items-center justify-center gap-1">
-                    <StarRating rating={s.rating} />
-                    <span className="text-sm font-medium">{s.rating}</span>
-                  </div>
                 </td>
               ))}
             </tr>
@@ -94,19 +80,10 @@ export default function ComparisonTable({ services, articleSlug }: Props) {
             key={s.id}
             className="rounded-xl border border-neutral-200 bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
           >
-            {s.rank === 1 && (
-              <div className="mb-2">
-                <Badge>おすすめ</Badge>
-              </div>
-            )}
             <h3 className="text-lg font-bold text-neutral-900">{s.name}</h3>
-            <div className="mt-2 flex items-center gap-1">
-              <StarRating rating={s.rating} />
-              <span className="text-sm font-medium">{s.rating}</span>
-            </div>
             <dl className="mt-3 space-y-1 text-sm">
               <div className="flex justify-between">
-                <dt className="text-neutral-700">月額</dt>
+                <dt className="text-neutral-700">料金</dt>
                 <dd className="font-medium">{s.price}</dd>
               </div>
               {s.features.map((f, i) => (
