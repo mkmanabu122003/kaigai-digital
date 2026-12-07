@@ -19,6 +19,7 @@
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- 12/8 01:45、PR #308（S-19）の分を `/compare/best-esim` で試したが同じ「送信中に問題が発生しました」で送れず。未送信：`/compare/best-esim`・`/compare/airalo-vs-trifa`・`/compare/best-sim-number`・`/china/esim-comparison`・`/china/youtube-chiebukuro`・`/china/nordvpn-trouble`・`/china/vpn-chiebukuro`・`/china/credit-card-chiebukuro`・`/china/expat-digital-prep`・`/uae/esim-chiebukuro`・`/vietnam/sim-chiebukuro`・`/vietnam/esim-comparison`・`/taiwan/esim-chiebukuro`（共通の比較表は全ページに出るので、ほかはサイトマップと通常のクロールに任せる）
 - 12/4 15:10 オーナー「Macを開かずに進めたい」を受け、クラウドブラウザで `/taiwan/net-guide` の登録リクエストを再度試したが、確認画面は表示されないまま同じ「送信中に問題が発生しました」で失敗（クラウドブラウザでは送れないと判断し、ほかのURLは試していない）。代わりに既存のサイトマップ `https://kaigai-digital.com/sitemap.xml` を再送信した（最終読み込みが11/25で古かったため。ステータスは「成功しました」・81ページ）。サイトマップの `lastmod` は記事の `updatedAt` なので、下のURLはGoogleの通常のクロールで拾われるのを待つ。URL検査で `/taiwan/net-guide` は「検出 - インデックス未登録」（前回のクロールなし）
 - `https://kaigai-digital.com/taiwan/net-guide`（PR #285、12/4の大幅改訂。無人の日次作業ではクラウドブラウザのGoogleサインインもMacのChromeも使えないため未送信。オーナーがいる作業で送る）
 - `https://kaigai-digital.com/taiwan/netflix-chiebukuro`、`https://kaigai-digital.com/taiwan/vpn-chiebukuro`（12/3の更新分。MacのChromeにつながらず送れなかった）
@@ -33,10 +34,11 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-07）
+- 12/8：PR #308（S-19、オーナー「星を外して」）：比較表・サービスカードの星・評価の行・おすすめバッジ・「総合力No.1」と、自作の評価データを削除し、公式の事実に置き換えた（記事13本も）。7日判定は12/15。範囲外は S-24・S-25
 - 8〜20位リフレッシュ（オーナー依頼・Doc）：PR #303 で4ページのtitle・description・内部リンク、PR #305 で `/compare/rakuten-mobile-overseas` を公式どおりに書き直し（107の国と地域・12/1からの毎月10GB）と他4記事の楽天の数字。7日判定 12/14
-- 本番の楽天記事の上部比較表・サービスカードには `affiliates.ts` のトリファ「1GB ¥390〜」「世界200カ国対応」「総合力No.1」★4.7が出る（未確認の値。S-19・S-22）
+- 本番の楽天記事の上部比較表・サービスカードには `affiliates.ts` のトリファ「1GB ¥390〜」「世界200カ国対応」「総合力No.1」★4.7が出る（未確認の値。S-19・S-22）→ 12/8 PR #308 で公式の値に直した
 - 夕：PR #300（Issue #299、S-20の前半・S-18の2本目）：`/china/vpn-comparison` を3社の公式情報（12/1〜7確認）で書き直し。NordVPN（中国ではスマホ・Macのアプリがブロック、手動IKEv2/IPsec。Windowsは手動接続もブロック）、Surfshark（アプリで繋がらなければ手動のWireGuardを強く推奨。公式ヘルプを撮影して `public/images/articles/surfshark/`）、かべネコ（中国国内向けにOpenConnect・VLESS+vision）を比較表と節で整理。料金・サーバー数を更新し、星評価・「1位」・productReview・KabenekoHero を削除。タイトルに「おすすめ」を入れた（クリックのあった検索語「中国 vpn おすすめ」）。経営判断エージェントの判断でマージ（18:10）。本番（18:11デプロイ）で表示を確認、ブログ村pingも成功。7日判定は12/14
-- 本番の比較表とサービスカードには `affiliates.ts` の星評価と「総合力No.1」がまだ出る（S-19、オーナー判断待ち）
+- 本番の比較表とサービスカードには `affiliates.ts` の星評価と「総合力No.1」がまだ出る（S-19、オーナー判断待ち）→ 12/8 PR #308 で削除
 - Surfsharkの公式ヘルプ（中国からの接続）は端末別ガイドを shark-china.com という別ドメインに置いている。記事では support.surfshark.com のiOSガイドにだけリンクした
 - 昼：PR #297（Issue #296、S-18の1本目）：`/china/kabeneko-vs-nordvpn` を公式情報（12/1〜7確認）で更新。NordVPN公式ヘルプの「中国ではiOS・macOS・Androidアプリが完全にブロック（手動IKEv2/IPsec）、Windowsは手動接続もブロック」を日本語版ヘルプのスクショ（`public/images/articles/nordvpn/`）と端末別の表で示した。新料金・返金条件（初回購入から30日以内、App StoreはApple）・試す費用の表を追加し、出典のない星評価・傾向表・速度比較・自作の productReview を削除。経営判断エージェントの判断でマージ（13:11）。7日判定は12/14（基準値は `KPI.md`）
 - wallcats.net（かべネコの料金表・お試しページ）は12/7にWebFetchで開けなかった。12/1撮影の画像と `/guide/kabeneko-review` の確認内容で照合した
@@ -79,6 +81,7 @@
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
+- 12/15：S-19（PR #308、星評価の撤去）の7日判定。`KPI.md` の基準値と比べる
 - 12/14：`/compare/best-vpn`（PR #294）の7日判定
 - 12/14：`/china/kabeneko-vs-nordvpn`（PR #297）と `/china/vpn-comparison`（PR #300）の7日判定
 - S-20 の後半：`/china/nordvpn-trouble` に公式の端末別の手順を入れる（直したら vpn-comparison の NordVPN の節からリンクを戻す。BACKLOG S-20）。あわせて `/china/kabeneko-vs-nordvpn` の「ほかにTrojan-GFW・IKEv2・PPTP・L2TPがあり、方式を切り替えられる」を、公式の設定ページどおり（IKEv2・PPTP・L2TPは中国外向け、Trojan-GFWは中国で年に数回規制）に直す（PR #300 のファクトチェックで判明）
