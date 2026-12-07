@@ -1,20 +1,20 @@
 ---
-title: 中国で使えるVPN比較｜かべネコ・NordVPN・Surfshark【2026年】
-description: 中国で使われているVPN3社を比較。かべネコVPN・NordVPN・Surfsharkの安定性・料金・接続方式を公式情報と公開レビューから解説する。
+title: 中国で使えるVPN比較｜かべネコ・NordVPN・Surfsharkの公式の案内と料金【2026年】
+description: 中国向けVPN3社を公式情報で比較。NordVPNはスマホ・Macのアプリが中国でブロック、Surfsharkは手動のWireGuard接続を案内。中国での接続方法・料金・試し方を2026年12月確認の情報で整理。
 category: country
 country: china
 tags:
   - 中国
   - VPN
   - 比較
-  - おすすめ
   - かべネコ
   - NordVPN
   - Surfshark
 publishedAt: '2026-03-21'
-updatedAt: '2026-08-11'
+updatedAt: '2026-12-07'
 author: Kaigai Digital 編集部
 relatedSlugs:
+  - china/kabeneko-vs-nordvpn
   - compare/best-vpn
   - china/net-guide
   - china/line-vpn
@@ -23,139 +23,123 @@ affiliateServices:
   - nordvpn
   - surfshark
 faq:
-  - question: 中国で最もおすすめのVPNは？
+  - question: 中国で使うVPNはどれを選べばいいですか？
     answer: >-
-      中国に特化するならかべネコVPN、中国以外でも使うならNordVPNがおすすめです。かべネコは中国での接続方式が豊富で安定性が高く、NordVPNは世界111カ国のサーバーに対応しています。
-  - question: 中国では有料VPNでも使えないことがありますか？
+      中国が目的なら、公式が中国国内向けの接続方式を案内し、支払い前に最長21日間試せるかべネコVPNが準備しやすいです。中国以外の国も回るならNordVPNかSurfsharkですが、どちらも公式ヘルプで中国では手動接続を案内しているので、日本にいるうちに設定しておきましょう（2026年12月確認）。どのVPNも中国での接続は保証されていません。
+  - question: NordVPNやSurfsharkのアプリは中国で使えますか？
     answer: >-
-      はい。中国のGFW（グレートファイアウォール）は常に進化しており、有料VPNでも一時的に接続できなくなることがあります。特に国家的イベント時は規制が強化されます。複数のVPNを用意しておくと安心です。
+      NordVPNは公式ヘルプで、iOS・macOS・Android用のアプリは中国で完全にブロックされているとして手動のIKEv2/IPsec接続を案内し、Windowsはアプリと手動接続の設定がブロックされたと告知しています。Surfsharkは、アプリで接続できない場合はWireGuardプロトコルの手動接続を強く推奨しています（いずれも2026年12月6〜7日確認）。
+  - question: 中国では有料VPNでも繋がらないことがありますか？
+    answer: >-
+      あります。かべネコVPNは2024年9月に一部の方式のサーバーが規制を受けたと告知し、2026年2月には全人代の前に規制が強まるとして予告を出しています。繋がらない時に備えて、接続方式を複数設定しておくか、2社を用意しておくと安心です。
   - question: 無料VPNは中国で使えますか？
-    answer: 無料VPNの大半は中国で接続できません。接続できても速度が極端に遅く、セキュリティリスクもあります。中国では有料VPNの利用を強く推奨します。
-  - question: 中国でVPNを2社契約するメリットはありますか？
     answer: >-
-      大きなメリットがあります。GFWの規制強化時に1社が繋がらなくなっても、もう1社で接続できる確率が高くなります。かべネコVPN＋NordVPNの組み合わせが定番です。
-productReview:
-  name: かべネコVPN
-  description: 中国のGFW突破に特化した日本企業のVPN。月額480円〜、21日間無料トライアル付き。
-  rating: 4.3
-  ratingCount: 1
-  price: '480'
-  priceCurrency: JPY
+      おすすめしません。無料VPNは運営元や通信の扱いが分かりにくいものがあります。かべネコVPNは最長21日間の無料お試し、NordVPNとSurfsharkは30日間の返金保証があるので、有料VPNを出発前に試すほうが安心です。
 seo:
   canonical: ''
   noindex: false
 ---
 
-<KabenekoHero />
+## 結論：中国が目的ならかべネコ。NordVPN・Surfsharkは手動接続を日本で設定
 
-## 中国VPNは「かべネコ」が中国特化で1位、「NordVPN」が総合力で1位
+**中国への準備のしやすさはかべネコVPNが上だ。** NordVPNとSurfsharkは、公式ヘルプが中国ではアプリでなく手動接続を案内している。3社の公式サイトと公式ヘルプを2026年12月1〜7日に読み、中国での扱いを整理した。
 
-**中国だけで使うならかべネコVPN、海外全般で使うならNordVPNを選べば間違いない。**
+- **かべネコVPN**：公式が中国国内からの接続方式（OpenConnect・VLESS+vision）を案内。支払い前に最長21日間試せる
+- **NordVPN**：iOS・macOS・Android用のアプリは中国で「完全にブロックされています」とし、手動のIKEv2/IPsec接続を案内。Windowsはアプリと手動接続の設定がブロックされたと告知
+- **Surfshark**：アプリで接続できない場合は、WireGuardプロトコルの手動接続を「強く推奨」
 
-中国のグレートファイアウォール（GFW）は世界最強のネット規制だ。有料VPNでも繋がらないことがある厳しい環境で、駐在者コミュニティのレビューや公式情報をもとにVPN3社を比較する。
+この記事は公式情報を整理したもので、**編集部は中国での接続テストや速度の測定をしていない。** どのVPNも、中国での接続は保証されていない。
 
 <CTA service="kabeneko" placement="top" text="かべネコVPNを21日間無料で試す（クレカ不要）" />
 
-## 中国で使えるVPN比較表
+## 中国で使えるVPN3社の比較表（公式情報、2026年12月確認）
 
 | 項目 | かべネコVPN | NordVPN | Surfshark |
 |------|-----------|---------|-----------|
-| 月額料金 | ¥480〜 | $3.39〜（約510円） | $1.99〜（約300円） |
-| 中国での安定性 | ★★★★★ | ★★★★☆ | ★★★☆☆ |
-| 通信速度 | ★★★★☆ | ★★★★★ | ★★★★☆ |
-| 接続方式 | VLESS+Vision/OpenConnect/Trojan | NordLynx/OpenVPN | WireGuard/OpenVPN |
-| 同時接続台数 | 4台 | 10台 | 無制限 |
-| サーバー数 | 非公開（日本中心） | 7,000台以上（111カ国） | 3,200台以上（100カ国） |
-| 日本語サポート | 完全対応 | あり | あり |
-| 無料トライアル | 21日間 | なし（30日返金保証） | なし（30日返金保証） |
-| おすすめの人 | 中国駐在者 | 初めてのVPN・海外全般 | コスパ重視 |
+| 中国での使い方（公式の案内） | OpenConnect・VLESS+visionを使う | スマホ・Macはアプリがブロック。手動のIKEv2/IPsec接続 | アプリで繋がらなければ手動のWireGuard接続 |
+| 試し方 | 最長21日間無料（支払い不要） | 30日間の返金保証（先に支払い） | 30日間の返金保証（先に支払い） |
+| 長く使う場合 | 12ヶ月5,760円（月480円） | 2年プラン 月$2.99（最初の27か月で$80.73） | 2年プラン 月$2.09（最初の27か月で$56.43） |
+| 1か月だけ | 880円 | $14.99（Basic） | 料金ページに表示なし |
+| 同時接続 | 4回線 | 10台 | 無制限 |
+| サーバー | 国別の一覧なし | 150か国・6,797台 | 100か国・4,500台以上 |
 
-## かべネコVPN — 中国特化の日本企業
+表から分かることは3つある。
 
-かべネコVPNは中国での利用に特化した日本のVPNサービスだ。
+- **中国向けの方式を公式がアプリで案内しているのは、かべネコだけ。** NordVPNとSurfsharkは中国では手動接続が前提になる
+- **クレジットカードなしで先に試せるのはかべネコ。** ほかの2社は先に払い、30日以内に返金を申請する形だ
+- **料金の安さと台数はSurfshark、サーバーの国の多さはNordVPN。** 中国以外も回る人の比べどころになる
 
-**中国で強い理由：**
-- VLESS+Vision/OpenConnect/Trojanなど複数の接続方式に対応。GFWにひとつの方式がブロックされても別の方式で接続できる
-- 日本企業が運営しており、日本語サポートが完全対応
-- 月額480円と手頃な料金
-- 21日間の無料トライアルで事前にテスト可能
+出典：
+- かべネコVPN：[公式トップ](https://kabeneko.biz/)（12月7日確認）、[料金表](https://wallcats.net/price_table/)・[設定ページ](https://kabeneko.biz/setup/)（12月1日確認）
+- NordVPN：[料金](https://nordvpn.com/pricing/)（12月7日確認、米ドル表示）、[サーバー一覧](https://nordvpn.com/servers/)（12月6日確認）
+- Surfshark：[料金](https://surfshark.com/pricing)（12月7日確認、ドル表示）、[サーバー一覧](https://surfshark.com/servers)（12月7日確認）
 
-**注意点：**
-- サーバーは日本を中心に少数。中国以外の国で使うには不向き
-- 同時接続4台まで。家族で共有するには足りない場合がある
-- 接続できない場合の対処法は[かべネコVPNのトラブルシューティング](/china/kabeneko-trouble)を参照
+料金はキャンペーンや為替で変わる。NordVPN・Surfsharkは更新時の料金も変わるので、契約前に公式サイトで確かめてほしい。
 
-中国駐在で「とにかく中国で安定して繋がるVPNが欲しい」という人にはかべネコが最適だ。登録・セットアップの手順は[かべネコVPNの使い方ガイド](/guide/kabeneko-setup)で図解付きで解説している。
+## NordVPN：スマホ・Macは手動のIKEv2接続
 
-## NordVPN — 世界最大手の総合力
+NordVPNの公式ヘルプには「中国から接続できない」という項目があり、端末ごとに手順を分けている（2026年12月6〜7日確認）。
 
-NordVPNは世界で最も利用者が多いVPNサービスだ。
+![NordVPN公式ヘルプ「中国からiOSデバイスで接続できない」の画面。iOS用NordVPNアプリは中国では完全にブロックされており、手動のIKEv2/IPsec接続方法を使う必要があると書かれている](/images/articles/nordvpn/nordvpn-china-ios-help-2026-12-07.webp)
 
-**中国で強い理由：**
-- 独自プロトコル「NordLynx」が高速で安定
-- 111カ国以上のサーバーに接続可能。中国以外の国でも使える
-- 30日間の返金保証で気軽に試せる
-- セキュリティ機能が充実（Kill Switch、脅威対策等）
+*出典：[NordVPN公式ヘルプ「中国からiOSデバイスで接続できない」](https://support.nordvpn.com/hc/ja/articles/38297825243665)（2026年12月7日撮影）*
 
-**注意点：**
-- GFW強化時に一時的に接続できなくなることがある
-- かべネコほど中国に特化した接続方式は持っていない
+- **iPhone・iPad・Mac・Android**：アプリは中国で完全にブロック。手動のIKEv2/IPsec接続を設定する（Androidは strongSwan アプリを使う）
+- **Windows**：アプリと手動接続の設定がブロックされた。開発チームが対応中とし、別の端末から接続するよう案内
 
-中国だけでなく東南アジアやヨーロッパなど複数国で使う予定がある人、初めてVPNを使う人にはNordVPNがおすすめだ。
+手動接続には、Nordアカウントにログインして「サービス認証情報」を出す必要がある。**中国でNordVPNを使うなら、日本にいるうちにスマホやMacの手動接続まで済ませておこう。** 端末別の表と料金の詳しい比較は[かべネコVPNとNordVPNの比較](/china/kabeneko-vs-nordvpn)にまとめている。
+
+出典：NordVPN公式ヘルプ [iOS](https://support.nordvpn.com/hc/en-us/articles/38297825243665-I-can-t-connect-from-China-on-iOS)・[macOS](https://support.nordvpn.com/hc/en-us/articles/38298273904401-I-can-t-connect-from-China-on-macOS)・[Android](https://support.nordvpn.com/hc/en-us/articles/38297934721809-I-can-t-connect-from-China-on-Android)・[Windows](https://support.nordvpn.com/hc/en-us/articles/38299506505489-I-can-t-connect-from-China-on-Windows)（2026年12月6〜7日確認）
 
 <CTA service="nordvpn" placement="middle" />
 
-## Surfshark — コスパ最強のVPN
+## Surfshark：アプリで繋がらなければ手動のWireGuard接続
 
-Surfsharkは月額$1.99〜と最も安価なVPNだ。
+Surfsharkの公式ヘルプにも「中国からの接続」という項目がある（2026年11月23日更新、12月7日確認）。中国で最近起きている接続の問題に触れ、アプリで接続できない場合はWireGuardプロトコルの手動接続を「強く推奨」している。
 
-**中国で強い理由：**
-- デバイス接続台数が無制限。家族全員で使える
-- 100カ国のサーバーに対応
-- 料金が安い
+![Surfshark公式ヘルプ「中国からの接続」の画面。Surfsharkアプリ経由で接続できない場合は、WireGuardプロトコルを使用した手動接続を強く推奨すると書かれている](/images/articles/surfshark/surfshark-china-help-2026-12-07.webp)
 
-**注意点：**
-- 中国での安定性はかべネコ・NordVPNに劣る
-- GFW強化時に接続が不安定になりやすい
+*出典：[Surfshark公式ヘルプ「中国からの接続」](https://support.surfshark.com/hc/ja/articles/12629532662802)（2026年12月7日撮影）*
 
-コスパ重視で「繋がらないこともあるかもしれないが安いほうがいい」という人向け。メインVPNとしてはかべネコかNordVPNを推奨する。登録から接続までの手順は[Surfsharkの使い方ガイド](/guide/surfshark-setup)で解説している。
+- **手順**：Windows・Android・iOS・macOS・Linuxの端末別のガイドがある。iOSの場合は、Surfsharkのサイトにログインして手動設定の画面でWireGuardの鍵と設定ファイルを作り、WireGuardアプリに読み込む（[iOSのガイド](https://support.surfshark.com/hc/en-us/articles/13015577072530-How-to-connect-to-Surfshark-on-iOS-from-China-using-WireGuard-manual-connection)）
+- **アプリ側の機能**：規制のあるネットワークを検知すると自動で入る「NoBorders」モードがある。ただし[NoBordersのヘルプ](https://support.surfshark.com/hc/en-us/articles/360010423359-How-to-use-Surfshark-NoBorders)は中国には触れておらず、中国向けの公式の案内は上の手動接続だ
+- **向いている人**：同時接続が無制限なので、家族の端末をまとめて守りたい人。2年プランは3社のうちドル建てで最安
 
-## 中国VPNの選び方ポイント
+設定ファイルはSurfsharkのサイトで作るので、NordVPNと同じく**日本で設定を済ませておく**のが安心だ。登録からアプリの接続までの手順は[Surfsharkの使い方ガイド](/guide/surfshark-setup)で解説している。
 
-### 1. 必ず日本で契約・インストールを済ませる
+## かべネコVPN：中国国内向けの方式を公式が案内
 
-中国ではVPNサービスのサイト自体がブロックされている。契約もアプリのダウンロードも日本にいる間に完了させること。
+かべネコVPNの[公式の設定ページ](https://kabeneko.biz/setup/)は、中国国内からはOpenConnect方式とVLESS+vision方式を使うよう案内している（2026年12月1日確認）。ほかにTrojan-GFW・IKEv2などがあり、方式を切り替えられる。
 
-### 2. 複数のVPNを用意しておくと安心
+規制への対応も公式が告知している。
 
-中国のGFWは常にアップデートされている。ひとつのVPNが使えなくなるリスクに備え、かべネコ＋NordVPNのように2社契約しておくのが理想だ。かべネコは21日間無料、NordVPNは30日返金保証があるため、両方試してから決めるのも手だ。各社の無料トライアル・返金保証の活用法は[中国VPNを無料で試す方法](/china/vpn-free-trial)で詳しく解説している。
+- 2024年9月の[緊急告知](https://kabeneko.biz/em_info-2024-09-08/)：VLESS+vision方式のサーバーに規制が入り、稼働中の35台のうち21台が影響を受けた（14台は利用可能）
+- 2026年2月の[全人代前の規制予告](https://kabeneko.biz/2026-02-26_zenjindai_preannounce/)：OpenConnect方式はこれまで規制されたことがないとし、未設定なら設定するよう勧めている
 
-### 3. 接続できないときの対処法
+お試しはメールアドレスだけで申し込め、支払いは要らない。期間が過ぎると自動で終わり、課金されない。注意点は、申し込み後の返金ができないことと、同時に使えるのが4回線までなことだ。登録手順は[かべネコVPNの使い方ガイド](/guide/kabeneko-setup)、繋がらない時の手順は[かべネコVPNのトラブル対処法](/china/kabeneko-trouble)を参照してほしい。
 
-VPNが接続できない場合は以下を試す。
+## 中国に行く前にやっておくこと
 
-1. 別のサーバーに切り替える（日本→台湾→韓国の順）
-2. 接続プロトコルを変更する
-3. Wi-Fiからモバイルデータに切り替える
-4. アプリを再起動する
+1. **VPNを日本で契約し、設定まで済ませる**：NordVPNの認証情報もSurfsharkの設定ファイルも、各社のサイトにログインして出す。中国からそのサイトに入れる保証はない
+2. **接続方式を2つ以上用意する**：かべネコならOpenConnectとVLESS+vision、NordVPN・Surfsharkなら手動接続。規制は時期で変わる
+3. **試せる期間を逆算する**：かべネコのお試しは最長21日間、NordVPN・Surfsharkの返金は30日以内の申請が条件だ。出発の1〜2週間前に申し込めば、中国で試してから決められる
 
-VPN各社の総合比較は[おすすめVPNランキング](/compare/best-vpn)も参考にしてほしい。中国のネット規制全体の対策は[中国のネット環境完全ガイド](/china/net-guide)で解説している。LINEの利用方法は[中国でLINEを使う方法](/china/line-vpn)を参照。
+## まとめ：用途別の選び方
 
-中国VPNに関する知恵袋の質問と回答は[中国VPNおすすめの知恵袋まとめ](/china/vpn-chiebukuro)で紹介している。NordVPNが中国で繋がらない場合の対処法は[NordVPNが中国で繋がらない時の解決策](/china/nordvpn-trouble)を確認してほしい。
+| 用途 | おすすめ | 理由（公式情報から） |
+|------|---------|------|
+| 中国への出張・旅行 | かべネコVPN | 中国国内向けの方式を案内。支払い前に最長21日間試せる |
+| 中国駐在 | かべネコを主に、NordVPNかSurfsharkを予備に | 予備は手動接続を日本で設定しておく |
+| 中国と他の国を回る | NordVPN | 150か国のサーバー。中国ではスマホ・Macの手動接続 |
+| 家族の端末が多い | Surfshark | 同時接続が無制限。中国では手動のWireGuard接続 |
 
-## まとめ：中国VPNはかべネコとNordVPNの2強
+使う目的がはっきりしているなら、目的別の記事も確かめてほしい。
 
-- **中国特化ならかべネコVPN** — 接続方式が豊富で安定性が高い。21日無料トライアル
-- **総合力ならNordVPN** — 世界111カ国対応。30日返金保証
-- **コスパならSurfshark** — 月額$1.99〜。デバイス無制限
+- **仕事でオンライン会議をする**：[中国でZoom・Teamsを使う方法](/china/zoom-teams)
+- **ChatGPTなどのAIツールを使う**：[中国でChatGPTを使う方法](/china/chatgpt-vpn)
+- **SNSを使う**：[中国でInstagram・Xを使う方法](/china/instagram-twitter-vpn)
 
-### 用途によって必要な性能は変わる
-
-同じVPNでも、何に使うかで求められる要件が違う。用途がはっきりしているなら、個別の記事も確認してほしい。
-
-- **仕事でオンライン会議をする** — [中国でZoom・Teamsを使う方法](/china/zoom-teams)。会議中に切断されない安定性が最優先になる
-- **ChatGPTなどのAIツールを使う** — [中国でChatGPTを使う方法](/china/chatgpt-vpn)。テキスト中心なので速度より接続の確実性が効く
-- **SNSを日常的に使う** — [中国でInstagram・Xを使う方法](/china/instagram-twitter-vpn)。画像・動画の読み込みで帯域を消費する
+中国以外の国も含めたVPNの比較は[おすすめVPN 3選](/compare/best-vpn)、中国のネット事情全般は[中国のネット環境完全ガイド](/china/net-guide)、LINEの使い方は[中国でLINEを使う方法](/china/line-vpn)で解説している。
 
 <CTA service="kabeneko" placement="bottom" text="かべネコVPNを無料で試す" />
 
