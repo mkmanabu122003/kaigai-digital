@@ -63,7 +63,7 @@ export const affiliateLinks: Record<string, AffiliateService> = {
     logo: "/images/services/kabeneko.png",
     price: "月額¥480〜",
     rating: 4.3,
-    features: ["日本語完全対応", "中国特化", "4台同時接続"],
+    features: ["日本語完全対応", "中国特化", "4回線まで"],
     bestFor: "中国駐在の日本人に最適",
     category: "vpn",
     rank: 3,

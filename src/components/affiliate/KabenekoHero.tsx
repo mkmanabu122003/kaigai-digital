@@ -15,10 +15,10 @@ export default function KabenekoHero() {
       </div>
       <div className="px-5 py-4 sm:px-6 sm:py-5">
         <p className="text-sm font-bold text-primary-700 sm:text-base">
-          中国でも繋がる、日本企業運営のVPN
+          中国向けの接続方式を案内する、日本企業運営のVPN
         </p>
         <p className="mt-1 text-xs text-neutral-700 sm:text-sm">
-          かべネコVPN — 月額¥480〜・21日間無料トライアル・クレカ不要
+          かべネコVPN — 12か月プランで月あたり480円（1か月880円）・21日間無料トライアル・クレカ不要
         </p>
       </div>
     </div>
