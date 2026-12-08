@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-07 夕 時点）
+# 引き継ぎ（2026-12-08 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -19,6 +19,7 @@
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/taiwan/esim-chiebukuro`（PR #311、12/8朝のS-13の書き直し。無人の作業のためクラウドブラウザのGoogleサインインを使わず、送っていない。サイトマップと通常のクロールに任せる）
 - 12/8 01:45、PR #308（S-19）の分を `/compare/best-esim` で試したが同じ「送信中に問題が発生しました」で送れず。未送信：`/compare/best-esim`・`/compare/airalo-vs-trifa`・`/compare/best-sim-number`・`/china/esim-comparison`・`/china/youtube-chiebukuro`・`/china/nordvpn-trouble`・`/china/vpn-chiebukuro`・`/china/credit-card-chiebukuro`・`/china/expat-digital-prep`・`/uae/esim-chiebukuro`・`/vietnam/sim-chiebukuro`・`/vietnam/esim-comparison`・`/taiwan/esim-chiebukuro`（共通の比較表は全ページに出るので、ほかはサイトマップと通常のクロールに任せる）
 - 12/4 15:10 オーナー「Macを開かずに進めたい」を受け、クラウドブラウザで `/taiwan/net-guide` の登録リクエストを再度試したが、確認画面は表示されないまま同じ「送信中に問題が発生しました」で失敗（クラウドブラウザでは送れないと判断し、ほかのURLは試していない）。代わりに既存のサイトマップ `https://kaigai-digital.com/sitemap.xml` を再送信した（最終読み込みが11/25で古かったため。ステータスは「成功しました」・81ページ）。サイトマップの `lastmod` は記事の `updatedAt` なので、下のURLはGoogleの通常のクロールで拾われるのを待つ。URL検査で `/taiwan/net-guide` は「検出 - インデックス未登録」（前回のクロールなし）
 - `https://kaigai-digital.com/taiwan/net-guide`（PR #285、12/4の大幅改訂。無人の日次作業ではクラウドブラウザのGoogleサインインもMacのChromeも使えないため未送信。オーナーがいる作業で送る）
@@ -32,6 +33,9 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-08）
+- 朝：PR #311（Issue #310、S-13）：`/taiwan/esim-chiebukuro` を各社の公式料金（12/8確認）で書き直し。日数別の比較表、3GBの目安、空港での準備、実名認証、ローミング、App Storeの評価、料金画面2枚。本番確認済み・ブログ村ping成功。7日判定12/15（`KPI.md`）。続きは BACKLOG S-26〜S-28
 
 ## 完了（2026-12-07）
 - 12/8：PR #308（S-19、オーナー「星を外して」）：比較表・サービスカードの星・評価の行・おすすめバッジ・「総合力No.1」と、自作の評価データを削除し、公式の事実に置き換えた（記事13本も）。7日判定は12/15。範囲外は S-24・S-25
@@ -81,6 +85,7 @@
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
+- 12/15：`/taiwan/esim-chiebukuro`（PR #311）の7日判定。上部CTAのクリックと「台湾 esim おすすめ 知恵袋」の順位を見る（`KPI.md`）
 - 12/15：S-19（PR #308、星評価の撤去）の7日判定。`KPI.md` の基準値と比べる
 - 12/14：`/compare/best-vpn`（PR #294）の7日判定
 - 12/14：`/china/kabeneko-vs-nordvpn`（PR #297）と `/china/vpn-comparison`（PR #300）の7日判定
@@ -89,7 +94,7 @@
 - 12/13：`/guide/paypay-overseas`（PR #291）の7日判定。`KPI.md` の基準値と比べ、続けるか戻すかを判断ログに書く
 0. アフィリエイトCTR施策（12/3、オーナー「ネクストアクションを実施、運用、改善」）：`KPI.md` の「施策と効果測定の基準」の表に従う。測る日が来た施策の数字を取って表に書く（台湾eSIMの内部リンクは12/31に日次SEOレポートの数字で比べる。基準値は12/4に記録済み）。次の一手は R-2（かべネコ不具合記事のCTA）。GA4のページ表示回数はオーナーがいる作業で取る
 1. S-2 の実行：再登録4本の残り3本（`/china/short-trip`・`/china/vpn-legal-chiebukuro`・`/china/expat-net-chiebukuro`）→ 統合（トピック単位）→ S-8 を直してから noindex
-2. S-13：`/taiwan/esim-chiebukuro`（アフィリエイト成果の出た記事）の料金・空港SIMの記述を、net-guide に載せた12/4の公式情報にそろえる（S-11 は12/6に完了）
+2. S-13 は12/8に完了（PR #311）。続きは S-26（net-guide の整理と「中華電信は現金のみ」の確かめ直し）
 2b. Issue #279 の残り：`/korea/netflix-chiebukuro`・`/thailand/netflix-vpn`・`/compare/streaming-vpn`・`/korea/vpn-chiebukuro`・`/thailand/vpn-chiebukuro`・`/guide/japan-radio-abroad`（台湾の3記事と4か国の net-guide は12/4、`/compare/best-vpn` は12/7で完了）。韓国・タイの net-guide から直接リンクしている streaming-vpn・thailand/netflix-vpn・korea/netflix-chiebukuro が先。続いて S-17（出典のない数字）
 3. S-3 / S-4：低CTR記事のtitle/description改善PR（登録数が22以上になったら主軸にする）
 4. R-1：CTAクリック計測の点検
