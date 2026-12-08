@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-08 朝 時点）
+# 引き継ぎ（2026-12-08 昼 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -19,6 +19,7 @@
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/china/nordvpn-trouble`（PR #314、12/8昼の書き直し）、あわせてリンク・文を直した `/china/kabeneko-vs-nordvpn`・`/china/vpn-comparison`・`/guide/kabeneko-review`。無人の作業のため送っていない（サイトマップと通常のクロールに任せる）
 - `https://kaigai-digital.com/taiwan/esim-chiebukuro`（PR #311、12/8朝のS-13の書き直し。無人の作業のためクラウドブラウザのGoogleサインインを使わず、送っていない。サイトマップと通常のクロールに任せる）
 - 12/8 01:45、PR #308（S-19）の分を `/compare/best-esim` で試したが同じ「送信中に問題が発生しました」で送れず。未送信：`/compare/best-esim`・`/compare/airalo-vs-trifa`・`/compare/best-sim-number`・`/china/esim-comparison`・`/china/youtube-chiebukuro`・`/china/nordvpn-trouble`・`/china/vpn-chiebukuro`・`/china/credit-card-chiebukuro`・`/china/expat-digital-prep`・`/uae/esim-chiebukuro`・`/vietnam/sim-chiebukuro`・`/vietnam/esim-comparison`・`/taiwan/esim-chiebukuro`（共通の比較表は全ページに出るので、ほかはサイトマップと通常のクロールに任せる）
 - 12/4 15:10 オーナー「Macを開かずに進めたい」を受け、クラウドブラウザで `/taiwan/net-guide` の登録リクエストを再度試したが、確認画面は表示されないまま同じ「送信中に問題が発生しました」で失敗（クラウドブラウザでは送れないと判断し、ほかのURLは試していない）。代わりに既存のサイトマップ `https://kaigai-digital.com/sitemap.xml` を再送信した（最終読み込みが11/25で古かったため。ステータスは「成功しました」・81ページ）。サイトマップの `lastmod` は記事の `updatedAt` なので、下のURLはGoogleの通常のクロールで拾われるのを待つ。URL検査で `/taiwan/net-guide` は「検出 - インデックス未登録」（前回のクロールなし）
@@ -35,6 +36,7 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-08）
+- 昼：PR #314（Issue #313、S-20後半・S-25）：`/china/nordvpn-trouble` を公式の中国向け手順（手動IKEv2/IPsec、端末別）で書き直し。vpn-comparison からのリンクを戻し、kabeneko-vs-nordvpn・kabeneko-review のリンク文と接続方式の一覧を修正。本番確認済み・ブログ村ping成功。7日判定12/15（`KPI.md`）。続きは BACKLOG S-29
 - 朝：PR #311（Issue #310、S-13）：`/taiwan/esim-chiebukuro` を各社の公式料金（12/8確認）で書き直し。日数別の比較表、3GBの目安、空港での準備、実名認証、ローミング、App Storeの評価、料金画面2枚。本番確認済み・ブログ村ping成功。7日判定12/15（`KPI.md`）。続きは BACKLOG S-26〜S-28
 
 ## 完了（2026-12-07）
@@ -85,11 +87,11 @@
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
+- 12/15：`/china/nordvpn-trouble`（PR #314）の7日判定。GSCの表示が出始めるか、CTA（かべネコ上部・中盤）の表示とクリック（`KPI.md`）
 - 12/15：`/taiwan/esim-chiebukuro`（PR #311）の7日判定。上部CTAのクリックと「台湾 esim おすすめ 知恵袋」の順位を見る（`KPI.md`）
 - 12/15：S-19（PR #308、星評価の撤去）の7日判定。`KPI.md` の基準値と比べる
 - 12/14：`/compare/best-vpn`（PR #294）の7日判定
 - 12/14：`/china/kabeneko-vs-nordvpn`（PR #297）と `/china/vpn-comparison`（PR #300）の7日判定
-- S-20 の後半：`/china/nordvpn-trouble` に公式の端末別の手順を入れる（直したら vpn-comparison の NordVPN の節からリンクを戻す。BACKLOG S-20）。あわせて `/china/kabeneko-vs-nordvpn` の「ほかにTrojan-GFW・IKEv2・PPTP・L2TPがあり、方式を切り替えられる」を、公式の設定ページどおり（IKEv2・PPTP・L2TPは中国外向け、Trojan-GFWは中国で年に数回規制）に直す（PR #300 のファクトチェックで判明）
 - S-18 の残り20本（`/china/vpn-free-trial`・`/china/vpn-chiebukuro` が先。直したら vpn-comparison からのリンクを戻す）
 - 12/13：`/guide/paypay-overseas`（PR #291）の7日判定。`KPI.md` の基準値と比べ、続けるか戻すかを判断ログに書く
 0. アフィリエイトCTR施策（12/3、オーナー「ネクストアクションを実施、運用、改善」）：`KPI.md` の「施策と効果測定の基準」の表に従う。測る日が来た施策の数字を取って表に書く（台湾eSIMの内部リンクは12/31に日次SEOレポートの数字で比べる。基準値は12/4に記録済み）。次の一手は R-2（かべネコ不具合記事のCTA）。GA4のページ表示回数はオーナーがいる作業で取る
