@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-08 夕 時点）
+# 引き継ぎ（2026-12-09 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -19,6 +19,7 @@
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/compare/streaming-vpn`（PR #320、12/9朝の全面書き直し）。09:20ごろクラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査は「検出 - インデックス未登録」（前回のクロールなし、参照元は best-vpn・taiwan/vpn-chiebukuro・サイトマップ）。あわせて1文を直した `/guide/hotel-wifi-safety` も未送信。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/kabeneko-setup`（PR #317、12/8夕の書き直し）。18:16にクラウドブラウザから送ったが、同じ「送信中に問題が発生しました」で失敗。URL検査は「検出 - インデックス未登録」（前回のクロールなし）。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/china/nordvpn-trouble`（PR #314、12/8昼の書き直し）、あわせてリンク・文を直した `/china/kabeneko-vs-nordvpn`・`/china/vpn-comparison`・`/guide/kabeneko-review`。無人の作業のため送っていない（サイトマップと通常のクロールに任せる）
 - `https://kaigai-digital.com/taiwan/esim-chiebukuro`（PR #311、12/8朝のS-13の書き直し。無人の作業のためクラウドブラウザのGoogleサインインを使わず、送っていない。サイトマップと通常のクロールに任せる）
@@ -36,6 +37,9 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
+## 完了（2026-12-09）
+- 朝：PR #320（Issue #319、#279 の一部）：`/compare/streaming-vpn` を全面書き直し。日本の動画・ラジオ11サービスの公式の案内（12/9確認）を一覧表にし、海外で見られるか・保存した作品・VPNの扱い、出発前のチェックリスト、Netflixのデータ量と7日分の試算、Prime Videoヘルプの画面（12/9撮影）、NHK WORLD-JAPAN。VPNは公共Wi-Fiの安全対策に絞り、affiliateServices はトリファのみ。`/guide/hotel-wifi-safety` の誤った1文を直し（updatedAt 12/9）、`/taiwan/netflix-chiebukuro` からリンク。本番確認済み・ブログ村ping成功。7日判定12/16（`KPI.md`）。続きは BACKLOG S-30〜S-32
+
 ## 完了（2026-12-08）
 - 夕：PR #317（Issue #316、S-21の1本目）：`/guide/kabeneko-setup` を公式の設定手順で書き直し（方式の比較表、端末別のアプリ、ユーザー名の決まり、Karingの「CN China」「Rule」、公式画面2枚）。本番確認済み・ブログ村ping成功。7日判定12/15（`KPI.md`）。S-21の残りは overseas-remittance と travel-insurance。`/china/kabeneko-trouble` の同時接続の書き方（「同じサーバー」）は公式iPhoneガイド（「同一VPNユーザー名で接続中の端末があると接続できない」）と食い違う可能性があり、次に trouble を触るときに確かめる
 - 昼：PR #314（Issue #313、S-20後半・S-25）：`/china/nordvpn-trouble` を公式の中国向け手順（手動IKEv2/IPsec、端末別）で書き直し。vpn-comparison からのリンクを戻し、kabeneko-vs-nordvpn・kabeneko-review のリンク文と接続方式の一覧を修正。本番確認済み・ブログ村ping成功。7日判定12/15（`KPI.md`）。続きは BACKLOG S-29
@@ -52,7 +56,7 @@
 - wallcats.net（かべネコの料金表・お試しページ）は12/7にWebFetchで開けなかった。12/1撮影の画像と `/guide/kabeneko-review` の確認内容で照合した
 - PR #294（Issue #279 の一部）：`/compare/best-vpn` を公式情報（12/6確認）で更新し、「VPNで日本の動画が見られる」趣旨を削除。NordVPN・Surfshark の料金が古かったので `src/lib/affiliates.ts`（比較表・サービスカード・SurfsharkのCTA文言）も更新。`KabenekoHero` の「中国でも繋がる」を「中国向けの接続方式を案内する」に。経営判断エージェントの判断でマージ（09:12）。本番（09:13デプロイ）で新しいタイトル・最終更新 2026-12-07・新しい料金表示を確認。ブログ村pingの自動送信も成功。7日判定は12/14（基準値は `KPI.md`）
 - NordVPNの料金ページはクラウドブラウザでロボット確認が出たため撮影していない（無人の作業なので確認には触れていない）。料金は WebFetch で確認した
-- 記事下の関連記事カードに `/compare/streaming-vpn` の古い説明文（「TVer・ABEMA・Netflix対応VPN」）が出る → #279 で直す
+- 記事下の関連記事カードに `/compare/streaming-vpn` の古い説明文（「TVer・ABEMA・Netflix対応VPN」）が出る → 12/9 PR #320 で直した
 
 ## 完了（2026-12-06）
 - 12/5・12/6の定期実行が動かなかったため、オーナーの指示で手動実行
@@ -85,10 +89,12 @@
 - 未登録51URLの振り分け：統合16／noindex候補10／再登録4／強化21（#266、PR #267）
 
 ## エージェントが判断する持ち越し（2026-12-02〜）
-- 動画記事の主張の見直し（Issue #279）：`/taiwan/net-guide`（FAQ・状況表・「VPNが必要な場面」・まとめ）、`/korea/netflix-chiebukuro`、`/thailand/netflix-vpn`、`/compare/streaming-vpn`、`/compare/best-vpn`、`/guide/japan-radio-abroad` に「VPNで日本の動画・radikoが使える」趣旨が残る。台湾の3記事と、韓国・タイ・ベトナム・UAEの `net-guide` は12/4に直した。`/korea/vpn-chiebukuro`・`/thailand/vpn-chiebukuro` の description にも「日本のNetflix・TVer視聴にはVPNが有効」が残る（12/4のレビューで発見）。比較LP `/compare/streaming-vpn` は目的そのものが変わるため、作り直すかを判断ログに残す
+- 動画記事の主張の見直し（Issue #279）：`/taiwan/net-guide`（FAQ・状況表・「VPNが必要な場面」・まとめ）、`/korea/netflix-chiebukuro`、`/thailand/netflix-vpn`、`/compare/best-vpn`、`/guide/japan-radio-abroad` に「VPNで日本の動画・radikoが使える」趣旨が残る。台湾の3記事と、韓国・タイ・ベトナム・UAEの `net-guide` は12/4に直した。`/korea/vpn-chiebukuro`・`/thailand/vpn-chiebukuro` の description にも「日本のNetflix・TVer視聴にはVPNが有効」が残る（12/4のレビューで発見）。比較LP `/compare/streaming-vpn` は12/9に「公式の案内の一覧」へ作り直した（PR #320、判断ログに記録）
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
+- S-30（P1）：`/compare/streaming-vpn` にリンクしている約16記事の「VPNで日本の動画・radikoが見られる」趣旨と古いリンク文を直す。`/guide/japan-radio-abroad` から。#279 の残り（韓国・タイの netflix 記事、korea/thailand の vpn-chiebukuro）と重なるので一緒に進める
+- 12/16：`/compare/streaming-vpn`（PR #320）の7日判定。インデックスされたか、「海外 tver」などの表示、「vpn 動画」系の表示が落ちていないか、CTA表示→クリック（`KPI.md`）
 - 12/15：`/guide/kabeneko-setup`（PR #317）の7日判定。インデックスされたか、「かべネコ 使い方」「かべネコ 設定」の順位、trouble記事と検索語が割れていないか（`KPI.md`）
 - S-21 の残り：`/compare/overseas-remittance`（Wise公式「0.23%〜」）と `/guide/travel-insurance-credit-card-chiebukuro`（比較表に出典・確認日）
 - S-18 の `/china/vpn-free-trial`・`/china/vpn-chiebukuro` は INDEX-TRIAGE で vpn-comparison への統合案があり、オーナー判断待ち。書き直す前に統合の答えを待つ
@@ -102,7 +108,7 @@
 0. アフィリエイトCTR施策（12/3、オーナー「ネクストアクションを実施、運用、改善」）：`KPI.md` の「施策と効果測定の基準」の表に従う。測る日が来た施策の数字を取って表に書く（台湾eSIMの内部リンクは12/31に日次SEOレポートの数字で比べる。基準値は12/4に記録済み）。次の一手は R-2（かべネコ不具合記事のCTA）。GA4のページ表示回数はオーナーがいる作業で取る
 1. S-2 の実行：再登録4本の残り3本（`/china/short-trip`・`/china/vpn-legal-chiebukuro`・`/china/expat-net-chiebukuro`）→ 統合（トピック単位）→ S-8 を直してから noindex
 2. S-13 は12/8に完了（PR #311）。続きは S-26（net-guide の整理と「中華電信は現金のみ」の確かめ直し）
-2b. Issue #279 の残り：`/korea/netflix-chiebukuro`・`/thailand/netflix-vpn`・`/compare/streaming-vpn`・`/korea/vpn-chiebukuro`・`/thailand/vpn-chiebukuro`・`/guide/japan-radio-abroad`（台湾の3記事と4か国の net-guide は12/4、`/compare/best-vpn` は12/7で完了）。韓国・タイの net-guide から直接リンクしている streaming-vpn・thailand/netflix-vpn・korea/netflix-chiebukuro が先。続いて S-17（出典のない数字）
+2b. Issue #279 の残り：`/korea/netflix-chiebukuro`・`/thailand/netflix-vpn`・`/korea/vpn-chiebukuro`・`/thailand/vpn-chiebukuro`・`/guide/japan-radio-abroad`（台湾の3記事と4か国の net-guide は12/4、`/compare/best-vpn` は12/7、`/compare/streaming-vpn` は12/9で完了）。韓国・タイの net-guide から直接リンクしている streaming-vpn・thailand/netflix-vpn・korea/netflix-chiebukuro が先。続いて S-17（出典のない数字）
 3. S-3 / S-4：低CTR記事のtitle/description改善PR（登録数が22以上になったら主軸にする）
 4. R-1：CTAクリック計測の点検
 5. D-4 / D-5：lintエラー解消、tsxのdevDependencies化
