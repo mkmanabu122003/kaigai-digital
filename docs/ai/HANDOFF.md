@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-09 昼 時点）
+# 引き継ぎ（2026-12-09 夕 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -19,6 +19,7 @@
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/guide/nordvpn-setup`（PR #326、12/9夕の全面書き直し）。18:20ごろクラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査は「検出 - インデックス未登録」（前回のクロールなし、参照元はサイトマップだけ）。あわせてリンク文を直した `/compare/best-vpn`・`/china/kabeneko-vs-nordvpn` も未送信。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/japan-radio-abroad`（PR #323、12/9昼の全面書き直し）。13:17にクラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査は「検出 - インデックス未登録」（前回のクロールなし、参照元はサイトマップだけ）。あわせてリンクを足した `/compare/best-vpn`・`/compare/streaming-vpn`・`/taiwan/vpn-chiebukuro` も未送信。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/compare/streaming-vpn`（PR #320、12/9朝の全面書き直し）。09:20ごろクラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査は「検出 - インデックス未登録」（前回のクロールなし、参照元は best-vpn・taiwan/vpn-chiebukuro・サイトマップ）。あわせて1文を直した `/guide/hotel-wifi-safety` も未送信。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/kabeneko-setup`（PR #317、12/8夕の書き直し）。18:16にクラウドブラウザから送ったが、同じ「送信中に問題が発生しました」で失敗。URL検査は「検出 - インデックス未登録」（前回のクロールなし）。サイトマップと通常のクロールに任せる
@@ -39,6 +40,7 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-09）
+- 夕：PR #326（Issue #325、S-30 の2本目・S-18）：`/guide/nordvpn-setup` を全面書き直し。公式の料金と返金条件、旅行の長さ別の試算、自動更新の止め方、端末別のアプリ・自動接続・Kill Switch・プロトコル、中国は手動IKEv2/IPsec、公式ヘルプの画面3枚（`public/images/articles/nordvpn/`、12/9撮影）。best-vpn・kabeneko-vs-nordvpn からリンク。本番確認済み・ブログ村ping成功。7日判定12/16（`KPI.md`）。S-30 の次は thailand/netflix-vpn・korea/netflix-chiebukuro だが、2本とも INDEX-TRIAGE の noindex 候補でオーナー判断待ちのため、先に uae/whatsapp-line・korea/vpn-chiebukuro・surfshark-setup・expat-checklist を進める。新しく見つけた全記事の問題：見出しにidが付かず目次・ページ内リンクが飛ばない（BACKLOG S-33）
 - 昼：PR #323（Issue #322、S-30 の1本目・#279 の残り）：`/guide/japan-radio-abroad` を全面書き直し。radiko・らじるらじるは公式に日本国内限定、帰国後の聴き直し早見表（1週間以内／8〜29日／30日以上）、ラジコプレミアムの料金表（Web登録：エリアフリー385円・タイムフリー30 480円・ダブル865円、12/9確認）、「いま海外にいて聴けないとき」、出発前のポッドキャストの準備、公式画面3枚（`public/images/articles/radio/`）。best-vpn からもリンクを足した（被リンク3本）。本番確認済み・ブログ村ping成功。7日判定12/16（`KPI.md`）。生成用の `articles-data/batch-2.csv` 14行目に旧title「VPN設定で日本のラジオが復活」と旧KWが残る（再生成すると古い内容に戻るおそれ。batch-generate を使う前に直す）
 - 朝：PR #320（Issue #319、#279 の一部）：`/compare/streaming-vpn` を全面書き直し。日本の動画・ラジオ11サービスの公式の案内（12/9確認）を一覧表にし、海外で見られるか・保存した作品・VPNの扱い、出発前のチェックリスト、Netflixのデータ量と7日分の試算、Prime Videoヘルプの画面（12/9撮影）、NHK WORLD-JAPAN。VPNは公共Wi-Fiの安全対策に絞り、affiliateServices はトリファのみ。`/guide/hotel-wifi-safety` の誤った1文を直し（updatedAt 12/9）、`/taiwan/netflix-chiebukuro` からリンク。本番確認済み・ブログ村ping成功。7日判定12/16（`KPI.md`）。続きは BACKLOG S-30〜S-32
 
