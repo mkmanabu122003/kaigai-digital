@@ -4,7 +4,7 @@ import matter from "gray-matter";
 import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import remarkHtml from "remark-html";
-import rehypeSlug from "rehype-slug";
+import { addHeadingIds } from "./heading-ids";
 
 export type ArticleFrontmatter = {
   title: string;
@@ -246,7 +246,7 @@ export async function markdownToHtml(markdown: string): Promise<string> {
 
   // 外部リンクは新規タブで開く。記事を読み進めている途中で
   // 出典（官公庁・メーカーの公式情報）へ離脱させないため。
-  return result
-    .toString()
+  // 見出しに id を付ける（目次のリンク先。Issue #328）。
+  return addHeadingIds(result.toString())
     .replace(/<a href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener noreferrer"');
 }
