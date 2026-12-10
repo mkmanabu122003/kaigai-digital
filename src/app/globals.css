@@ -98,6 +98,12 @@ body {
   margin-bottom: 12px;
 }
 
+/* 目次から飛んだとき、固定ヘッダー（高さ56〜64px）の下に見出しが隠れないようにする */
+.article-content h2,
+.article-content h3 {
+  scroll-margin-top: 80px;
+}
+
 @media (min-width: 1024px) {
   .article-content h2 {
     font-size: 26px;
