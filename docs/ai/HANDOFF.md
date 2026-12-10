@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-09 夕 時点）
+# 引き継ぎ（2026-12-10 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -38,6 +38,9 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-10）
+- 朝：PR #329（Issue #328、S-33）：記事の見出し h2・h3 に id が無く、サイドバー・スマホの目次のリンクが全記事で `#` になって飛ばなかったのを修正。`src/lib/heading-ids.ts`（見出しの文字から id を作る。記号を外し、空白は `-`、同じ見出しは連番）を `src/lib/mdx.ts` の `markdownToHtml` から呼び、`globals.css` で固定ヘッダーの下に隠れないよう scroll-margin-top 80px。テストは `npm run test:heading-ids`（CIでは動かない）。経営判断エージェントの判断でマージ（09:06）。本番で `/guide/nordvpn-setup`・`/taiwan/esim-chiebukuro` の目次から見出しへ飛ぶことを確認。記事の内容は変わらないので登録リクエストは送っていない。残り：package.json の未使用の rehype-slug・rehype-autolink-headings を外す（別PR、低）
 
 ## 完了（2026-12-09）
 - 夕：PR #326（Issue #325、S-30 の2本目・S-18）：`/guide/nordvpn-setup` を全面書き直し。公式の料金と返金条件、旅行の長さ別の試算、自動更新の止め方、端末別のアプリ・自動接続・Kill Switch・プロトコル、中国は手動IKEv2/IPsec、公式ヘルプの画面3枚（`public/images/articles/nordvpn/`、12/9撮影）。best-vpn・kabeneko-vs-nordvpn からリンク。本番確認済み・ブログ村ping成功。7日判定12/16（`KPI.md`）。S-30 の次は thailand/netflix-vpn・korea/netflix-chiebukuro だが、2本とも INDEX-TRIAGE の noindex 候補でオーナー判断待ちのため、先に uae/whatsapp-line・korea/vpn-chiebukuro・surfshark-setup・expat-checklist を進める。新しく見つけた全記事の問題：見出しにidが付かず目次・ページ内リンクが飛ばない（BACKLOG S-33）
