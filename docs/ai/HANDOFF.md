@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-10 朝 時点）
+# 引き継ぎ（2026-12-10 昼 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -19,6 +19,7 @@
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/guide/expat-checklist`（PR #332、12/10昼の全面書き直し）。無人の作業のため送っていない。11/30のURL検査は「検出 - インデックス未登録」（前回のクロールなし）。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/nordvpn-setup`（PR #326、12/9夕の全面書き直し）。18:20ごろクラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査は「検出 - インデックス未登録」（前回のクロールなし、参照元はサイトマップだけ）。あわせてリンク文を直した `/compare/best-vpn`・`/china/kabeneko-vs-nordvpn` も未送信。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/japan-radio-abroad`（PR #323、12/9昼の全面書き直し）。13:17にクラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査は「検出 - インデックス未登録」（前回のクロールなし、参照元はサイトマップだけ）。あわせてリンクを足した `/compare/best-vpn`・`/compare/streaming-vpn`・`/taiwan/vpn-chiebukuro` も未送信。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/compare/streaming-vpn`（PR #320、12/9朝の全面書き直し）。09:20ごろクラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査は「検出 - インデックス未登録」（前回のクロールなし、参照元は best-vpn・taiwan/vpn-chiebukuro・サイトマップ）。あわせて1文を直した `/guide/hotel-wifi-safety` も未送信。サイトマップと通常のクロールに任せる
@@ -40,6 +41,8 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-10）
+- 昼：12/10 朝の docs だけの変更（4003f37、PR #330）で本番ビルドが失敗。同じ中身のプレビューは成功、サイトのコードは成功した 9f26033 と同じで、本番は 9f26033 のまま（PR #329 は出ている）。Vercel側の失敗で、ログが見られず原因は不明（12/6・12/7に続く。BACKLOG D-2）。次のマージ（d6c40d0、13:10）の本番ビルドは成功。docs/ai だけの変更でも本番ビルドが走るのは `scripts/vercel-ignore-build.sh` の SKIP_PATHS が reports/ だけのため。docs/ai/ を足すかはbot設定の変更なのでオーナー判断
+- 昼：PR #332（Issue #331、S-30）：`/guide/expat-checklist` を公式情報で全面書き直し。時期別の早見表、中国本土のeSIM対応iPhone 5機種（Appleサポート）、エポス付帯保険（最長90日・利用付帯・本人のみ）と「3か月を超える赴任は途中から補償がなくなる」整理、動画4社（TVer・Netflix・U-NEXT・ABEMA）の公式の扱い、スクショ2枚（`public/images/articles/expat/`）。作り話の相談エピソード・最上級表現・Wiseの数字を削除し、統合元 `/uae/whatsapp-line` へのリンクを `/uae/line-call-chiebukuro` に張り替え。本番確認・ブログ村ping成功。7日判定12/17（`KPI.md`）。宿題：統合元 `/guide/smartphone-settings-before-travel` を301で統合する前に、その記事のSIMロック解除・オフライン地図などを取り込む／12/15の nordvpn-trouble 判定でnoindex・統合になったら、この記事のリンクも `/guide/nordvpn-setup` に張り替える／価値レビューの中の改善案（海外転出届のあとの影響、番号を残す方法の箇条書き、節の並べ替え）は字数の上限と合わせて次の見直しで
 - 朝：PR #329（Issue #328、S-33）：記事の見出し h2・h3 に id が無く、サイドバー・スマホの目次のリンクが全記事で `#` になって飛ばなかったのを修正。`src/lib/heading-ids.ts`（見出しの文字から id を作る。記号を外し、空白は `-`、同じ見出しは連番）を `src/lib/mdx.ts` の `markdownToHtml` から呼び、`globals.css` で固定ヘッダーの下に隠れないよう scroll-margin-top 80px。テストは `npm run test:heading-ids`（CIでは動かない）。経営判断エージェントの判断でマージ（09:06）。本番で `/guide/nordvpn-setup`・`/taiwan/esim-chiebukuro` の目次から見出しへ飛ぶことを確認。記事の内容は変わらないので登録リクエストは送っていない。残り：package.json の未使用の rehype-slug・rehype-autolink-headings を外す（別PR、低）
 
 ## 完了（2026-12-09）
@@ -100,6 +103,8 @@
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
+- S-30 の次：`/uae/whatsapp-line`（INDEX-TRIAGE では line-call-chiebukuro への統合元なので、触るかを先に確かめる）・`/korea/vpn-chiebukuro`・`/guide/surfshark-setup`（12/10昼に expat-checklist 完了・PR #332。thailand/netflix-vpn・korea/netflix-chiebukuro は noindex 候補でオーナー判断待ち）
+- 12/17：`/guide/expat-checklist`（PR #332）の7日判定。インデックスされたか、「海外赴任 準備 チェックリスト」などの表示、CTA表示→クリック（`KPI.md`）
 - S-30（P1）：`/compare/streaming-vpn` にリンクしている約16記事の「VPNで日本の動画・radikoが見られる」趣旨と古いリンク文を直す。`/guide/japan-radio-abroad` は12/9昼に完了（PR #323）。次は `/thailand/netflix-vpn`・`/korea/netflix-chiebukuro`（#279 の残りで、韓国・タイの net-guide から直接リンクされている）、続いて `/guide/nordvpn-setup`・korea/thailand の vpn-chiebukuro
 - 12/16：`/guide/japan-radio-abroad`（PR #323）の7日判定。インデックスされたか、「radiko 海外」「らじるらじる 海外」の表示、CTA表示→クリック（`KPI.md`）
 - 12/16：`/compare/streaming-vpn`（PR #320）の7日判定。インデックスされたか、「海外 tver」などの表示、「vpn 動画」系の表示が落ちていないか、CTA表示→クリック（`KPI.md`）
