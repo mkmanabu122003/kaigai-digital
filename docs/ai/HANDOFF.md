@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-10 昼 時点）
+# 引き継ぎ（2026-12-11 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -19,6 +19,7 @@
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/china/line-vpn`（PR #338、12/11朝の書き直し）、あわせてリンク文を直した `/compare/best-esim`。無人の作業のため送っていない。11/30のURL検査は「検出 - インデックス未登録」（前回のクロールなし）。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/thailand/sim-chiebukuro`（PR #335、12/10夕の書き直し）。登録済みのページ。無人の作業のため送っていない。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/expat-checklist`（PR #332、12/10昼の全面書き直し）。無人の作業のため送っていない。11/30のURL検査は「検出 - インデックス未登録」（前回のクロールなし）。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/nordvpn-setup`（PR #326、12/9夕の全面書き直し）。18:20ごろクラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査は「検出 - インデックス未登録」（前回のクロールなし、参照元はサイトマップだけ）。あわせてリンク文を直した `/compare/best-vpn`・`/china/kabeneko-vs-nordvpn` も未送信。サイトマップと通常のクロールに任せる
@@ -40,6 +41,9 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-11）
+- 朝：PR #338（Issue #337、S-18・S-20・S-24）：`/china/line-vpn` を公式情報で書き直し。トリファ（VPN不要タイプのeSIM）とVPN3社の比較表、トリファ公式画面、料金表とデータ量の目安、日本で済ませる準備チェックリスト。NordVPNの旧価格・誤った手順、日本のLINE Pay、出典のない口コミを削除。`/compare/best-esim` のリンク文も更新。本番確認・ブログ村ping成功、登録リクエストは未送信。7日判定12/18
 
 ## 完了（2026-12-10）
 - 夕：PR #335（Issue #334）：`/thailand/sim-chiebukuro` を公式料金で書き直し。トリファ・AIS・True の日数別比較表（12/10 TTS 1バーツ=4.83円）、結論表、空港購入の注意、ahamo・楽天のローミング、トリファ公式画面1枚（`public/images/articles/thailand-sim/`）。出典のない料金・知恵袋の声を削除し、統合候補へのリンクを外した。本番確認・ブログ村ping成功。7日判定12/17（`KPI.md`）。S-30 の残り3本（korea/vpn-chiebukuro・uae/whatsapp-line・guide/surfshark-setup）はINDEX-TRIAGEの統合・noindex候補なので触っていない。Trueの8日Infiniteは料金カード499バーツ、FAQ 449バーツと公式ページ内で食い違う（本文に注記）
@@ -105,6 +109,9 @@
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
+- 12/18：`/china/line-vpn`（PR #338）の7日判定。インデックスされたか、「中国 LINE」系の表示、CTA（トリファ上部、かべネコ中盤・下部）の表示→クリック（`KPI.md`）
+- line-vpn の続き：(1) 日本のキャリアの国際ローミング（ahamo など）の行を、キャリア公式の中国の料金・条件を確かめてから比較表に足す (2) 記事下の共通比較表でトリファの料金が「韓国3日1GB ¥790」と出ている（中国の記事でも同じ。サービス共通の表示のため、国別に出し分けるかはサイトデザインとしてオーナーに確認） (3) トップページの「LINEを使うVPN →」のリンク文（サイトデザイン）
+- S-18 の残り14本は多くが INDEX-TRIAGE の統合・noindex 候補。統合・noindex 候補でないのは「強化」の `/china/net-guide`・`/uae/net-guide`・`/china/banking-access`・`/guide/hotel-wifi-safety` と、「再登録を狙う」の `/china/short-trip`・`/china/expat-net-chiebukuro`。次はこの6本から、リンクの多い `/china/net-guide`（S-26 と合わせて）か、クロール済みの `/china/short-trip` を選ぶ
 - S-30 の残り（`/uae/whatsapp-line`・`/korea/vpn-chiebukuro` は統合候補、`/guide/surfshark-setup` は noindex 候補）は、INDEX-TRIAGE のオーナー判断が出るまで触らない（12/10夕に確認）。それまでは、登録済みで出典のない数字が残る記事を公式情報で直す（候補：BACKLOG S-17 の UAE・タイ・韓国 net-guide、S-18 の旧価格、S-21 の残り）
 - 12/17：`/thailand/sim-chiebukuro`（PR #335）の7日判定。表示・平均順位（基準 表示28・27.4位、「タイ esim 現地」16位・「タイ sim おすすめ」65位）、CTA表示→クリック（`KPI.md`）
 - 12/17：`/guide/expat-checklist`（PR #332）の7日判定。インデックスされたか、「海外赴任 準備 チェックリスト」などの表示、CTA表示→クリック（`KPI.md`）
