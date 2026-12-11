@@ -1,14 +1,16 @@
 "use client";
 
-import { type AffiliateService } from "@/lib/affiliates";
+import { type AffiliateService, getPriceForCountry } from "@/lib/affiliates";
 import AffiliateButton from "./AffiliateButton";
 
 type Props = {
   services: AffiliateService[];
   articleSlug: string;
+  // 国別記事の国ID。料金をその国のものにする
+  country?: string;
 };
 
-export default function ComparisonTable({ services, articleSlug }: Props) {
+export default function ComparisonTable({ services, articleSlug, country }: Props) {
   return (
     <div className="my-8">
       {/* PC: テーブル表示 */}
@@ -34,7 +36,7 @@ export default function ComparisonTable({ services, articleSlug }: Props) {
               <td className="px-4 py-3 font-medium text-neutral-900">料金</td>
               {services.map((s) => (
                 <td key={s.id} className="px-4 py-3 text-center">
-                  {s.price}
+                  {getPriceForCountry(s, country)}
                 </td>
               ))}
             </tr>
@@ -84,7 +86,7 @@ export default function ComparisonTable({ services, articleSlug }: Props) {
             <dl className="mt-3 space-y-1 text-sm">
               <div className="flex justify-between">
                 <dt className="text-neutral-700">料金</dt>
-                <dd className="font-medium">{s.price}</dd>
+                <dd className="font-medium">{getPriceForCountry(s, country)}</dd>
               </div>
               {s.features.map((f, i) => (
                 <div key={i} className="flex justify-between">
