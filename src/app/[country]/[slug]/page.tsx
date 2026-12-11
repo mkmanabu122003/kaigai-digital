@@ -121,6 +121,7 @@ export default async function CountryArticlePage({ params }: Props) {
               <ComparisonTable
                 services={affiliateServices}
                 articleSlug={`${country}/${slug}`}
+                country={country}
               />
             )}
 
