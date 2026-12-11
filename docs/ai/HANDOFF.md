@@ -110,7 +110,7 @@
 
 ## 次にやること（優先順）
 - 12/18：`/china/line-vpn`（PR #338）の7日判定。インデックスされたか、「中国 LINE」系の表示、CTA（トリファ上部、かべネコ中盤・下部）の表示→クリック（`KPI.md`）
-- line-vpn の続き：(1) 日本のキャリアの国際ローミング（ahamo など）の行を、キャリア公式の中国の料金・条件を確かめてから比較表に足す (2) 記事下の共通比較表でトリファの料金が「韓国3日1GB ¥790」と出ている（中国の記事でも同じ。サービス共通の表示のため、国別に出し分けるかはサイトデザインとしてオーナーに確認） (3) トップページの「LINEを使うVPN →」のリンク文（サイトデザイン）
+- line-vpn の続き：(1) 日本のキャリアの国際ローミング（ahamo など）の行を、キャリア公式の中国の料金・条件を確かめてから比較表に足す (2) ~~記事下の共通比較表のトリファ料金~~ → 12/11 PR #341 で国別に出し分け済み（オーナーOK）。新しい国を足すときは `src/lib/affiliates.ts` の `priceByCountry` に公式料金を足す （本番で中国・韓国・台湾・比較LPを確認済み。気づいた点：`/korea/net-guide` 本文の「韓国プランは1GB / 7日〜」と、`/compare/airalo-vs-trifa` の料金比較表（2026年4月時点、韓国7日1GB ¥790 など）は、公式の今の料金表（3日1GB ¥790 など）と合わないので、次にどちらかの記事を直すときに公式で確かめて直す） (3) トップページの「LINEを使うVPN →」のリンク文（サイトデザイン）
 - S-18 の残り14本は多くが INDEX-TRIAGE の統合・noindex 候補。統合・noindex 候補でないのは「強化」の `/china/net-guide`・`/uae/net-guide`・`/china/banking-access`・`/guide/hotel-wifi-safety` と、「再登録を狙う」の `/china/short-trip`・`/china/expat-net-chiebukuro`。次はこの6本から、リンクの多い `/china/net-guide`（S-26 と合わせて）か、クロール済みの `/china/short-trip` を選ぶ
 - S-30 の残り（`/uae/whatsapp-line`・`/korea/vpn-chiebukuro` は統合候補、`/guide/surfshark-setup` は noindex 候補）は、INDEX-TRIAGE のオーナー判断が出るまで触らない（12/10夕に確認）。それまでは、登録済みで出典のない数字が残る記事を公式情報で直す（候補：BACKLOG S-17 の UAE・タイ・韓国 net-guide、S-18 の旧価格、S-21 の残り）
 - 12/17：`/thailand/sim-chiebukuro`（PR #335）の7日判定。表示・平均順位（基準 表示28・27.4位、「タイ esim 現地」16位・「タイ sim おすすめ」65位）、CTA表示→クリック（`KPI.md`）
