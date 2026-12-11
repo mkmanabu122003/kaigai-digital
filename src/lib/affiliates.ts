@@ -74,14 +74,14 @@ export const affiliateLinks: Record<string, AffiliateService> = {
     logo: "/images/services/trifa.png",
     // トリファ公式の国別ページの料金表（2026-12-11確認、どの国も3日間1GB ¥790）
     // https://www.trifa.co/ja/countries/{china,korea,taiwan,thailand,viet_nam,united_arab_emirates}
-    price: "行き先で変わる（例：韓国3日1GB ¥790）",
+    price: "国・日数で変わる（例：韓国3日1GB ¥790）",
     priceByCountry: {
       china: "中国3日1GB ¥790",
       korea: "韓国3日1GB ¥790",
       taiwan: "台湾3日1GB ¥790",
       thailand: "タイ3日1GB ¥790",
       vietnam: "ベトナム3日1GB ¥790",
-      uae: "UAE3日1GB ¥790",
+      uae: "UAE 3日1GB ¥790",
     },
     features: ["200以上の国と地域に対応（料金は国・日数で変わる）", "日本語アプリで購入・設定", "24時間365日の日本語チャットサポート"],
     bestFor: "日本語のアプリとサポートで手続きしたい人に",
