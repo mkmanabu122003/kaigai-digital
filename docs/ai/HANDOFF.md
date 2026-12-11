@@ -19,6 +19,7 @@
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/compare/airalo-vs-trifa`（PR #344、12/11昼の書き直し）、あわせてトリファ料金の1行を直した `/korea/net-guide`。無人の作業のため送っていない。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/china/line-vpn`（PR #338、12/11朝の書き直し）、あわせてリンク文を直した `/compare/best-esim`。無人の作業のため送っていない。11/30のURL検査は「検出 - インデックス未登録」（前回のクロールなし）。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/thailand/sim-chiebukuro`（PR #335、12/10夕の書き直し）。登録済みのページ。無人の作業のため送っていない。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/expat-checklist`（PR #332、12/10昼の全面書き直し）。無人の作業のため送っていない。11/30のURL検査は「検出 - インデックス未登録」（前回のクロールなし）。サイトマップと通常のクロールに任せる
@@ -43,6 +44,7 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-11）
+- 昼：PR #344（Issue #343、S-9）：`/compare/airalo-vs-trifa` を両社の公式料金（12/11確認）で書き直し。韓国・台湾の3日・7日は比べたプランすべてAiraloが安いと明記し、トリファを選ぶ理由は日本語チャットと1日単位の日数に絞った。両社の公式画面2枚（`public/images/articles/airalo-trifa/`）。`/korea/net-guide` のトリファ料金1行も修正。本番確認・ブログ村ping成功、登録リクエストは未送信。7日判定12/18。次の候補：S-34（best-esim のAiralo記述と◎○△）
 - 朝：PR #338（Issue #337、S-18・S-20・S-24）：`/china/line-vpn` を公式情報で書き直し。トリファ（VPN不要タイプのeSIM）とVPN3社の比較表、トリファ公式画面、料金表とデータ量の目安、日本で済ませる準備チェックリスト。NordVPNの旧価格・誤った手順、日本のLINE Pay、出典のない口コミを削除。`/compare/best-esim` のリンク文も更新。本番確認・ブログ村ping成功、登録リクエストは未送信。7日判定12/18
 
 ## 完了（2026-12-10）
@@ -109,6 +111,8 @@
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
+- 12/18：`/compare/airalo-vs-trifa`（PR #344）の7日判定。インデックスされたか、「airalo トリファ」系の表示、CTA（トリファ3か所）の表示→クリック（`KPI.md`）
+- S-34（P2）：`/compare/best-esim` のAiraloの行（「$3.50〜」「米ドル建て」）と◎○△を公式（12/11）に合わせる。airalo-vs-trifa と食い違っている
 - 12/18：`/china/line-vpn`（PR #338）の7日判定。インデックスされたか、「中国 LINE」系の表示、CTA（トリファ上部、かべネコ中盤・下部）の表示→クリック（`KPI.md`）
 - line-vpn の続き：(1) 日本のキャリアの国際ローミング（ahamo など）の行を、キャリア公式の中国の料金・条件を確かめてから比較表に足す (2) ~~記事下の共通比較表のトリファ料金~~ → 12/11 PR #341 で国別に出し分け済み（オーナーOK）。新しい国を足すときは `src/lib/affiliates.ts` の `priceByCountry` に公式料金を足す （本番で中国・韓国・台湾・比較LPを確認済み。気づいた点：`/korea/net-guide` 本文の「韓国プランは1GB / 7日〜」と、`/compare/airalo-vs-trifa` の料金比較表（2026年4月時点、韓国7日1GB ¥790 など）は、公式の今の料金表（3日1GB ¥790 など）と合わないので、次にどちらかの記事を直すときに公式で確かめて直す） (3) トップページの「LINEを使うVPN →」のリンク文（サイトデザイン）
 - S-18 の残り14本は多くが INDEX-TRIAGE の統合・noindex 候補。統合・noindex 候補でないのは「強化」の `/china/net-guide`・`/uae/net-guide`・`/china/banking-access`・`/guide/hotel-wifi-safety` と、「再登録を狙う」の `/china/short-trip`・`/china/expat-net-chiebukuro`。次はこの6本から、リンクの多い `/china/net-guide`（S-26 と合わせて）か、クロール済みの `/china/short-trip` を選ぶ
