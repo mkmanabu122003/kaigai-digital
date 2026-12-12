@@ -35,7 +35,8 @@ export async function GET() {
     };
   });
 
-  const articlePages = slugs.map((s) => {
+  // noindex の記事はサイトマップに載せない（載せると「送信されたURLにnoindex」になる）
+  const articlePages = slugs.filter((s) => !s.noindex).map((s) => {
     let url: string;
     if (s.category === "country") {
       url = `/${s.slug}`;

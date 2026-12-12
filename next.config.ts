@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
       { source: "/china/banking-chiebukuro", destination: "/china/banking-access", permanent: true },
       { source: "/guide/japan-streaming-abroad", destination: "/compare/streaming-vpn", permanent: true },
       { source: "/guide/free-wifi-danger-chiebukuro", destination: "/guide/hotel-wifi-safety", permanent: true },
+      // ── 記事統廃合による301（2026-12-12、オーナー承認。docs/ai/INDEX-TRIAGE.md の「中国で使えるVPNの選び方」）──
+      { source: "/china/vpn-chiebukuro", destination: "/china/vpn-comparison", permanent: true },
+      { source: "/china/vpn-free-trial", destination: "/china/vpn-comparison", permanent: true },
     ];
   },
 };

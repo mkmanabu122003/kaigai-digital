@@ -40,6 +40,7 @@ export async function generateMetadata({ params }: Props) {
     title: article.frontmatter.title,
     description: article.frontmatter.description,
     path: `/guide/${slug}`,
+    noindex: article.frontmatter.seo?.noindex,
   });
 }
 

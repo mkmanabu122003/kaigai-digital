@@ -44,6 +44,7 @@ export async function generateMetadata({ params }: Props) {
     title: article.frontmatter.title,
     description: article.frontmatter.description,
     path: `/compare/${slug}`,
+    noindex: article.frontmatter.seo?.noindex,
   });
 }
 
