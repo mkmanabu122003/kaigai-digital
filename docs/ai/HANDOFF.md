@@ -20,6 +20,7 @@
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/china/short-trip`（PR #356、12/12昼の全面書き直し）、あわせて4か所を直した `/china/net-guide`。無人の作業のため送っていない。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/china/vpn-comparison`（PR #353、統合先。12/12朝）。無人の作業のため送っていない。統合元の2本と noindex の chatgpt-vpn には送らない
 - `https://kaigai-digital.com/china/net-guide`（PR #350、12/12朝の書き直し）。無人の作業のため送っていない。11/30のカバレッジは「検出 - インデックス未登録」。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/compare/best-esim`（PR #347、12/11夕の書き直し）。無人の作業のため送っていない。サイトマップと通常のクロールに任せる
@@ -48,6 +49,7 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-12）
+- 昼：PR #356（Issue #355、S-18・S-24）：`/china/short-trip` を公式情報で全面書き直し（3日出張の使い方別のeSIM費用、トリファ料金表の画像、会社のメール・Teams・SMSの確認、VPNは予備、チェックリスト、ビザ免除の延長）。`/china/net-guide` の4か所を事実に合わせた（NordVPN・Surfshark とも27か月分、支払い方法の登録なしで試せるのはかべネコVPNだけ）。本番確認・ブログ村ping成功、登録リクエストは未送信。7日判定12/19。net-guide のインデックスはまだ確かめられず（最新のカバレッジデータが11/30のまま）、統合4本は待ち
 - 朝：PR #350（Issue #349、S-18・S-24）：中国ハブ `/china/net-guide` を公式情報で書き直し。使えないアプリ・使えるアプリの状況表（規制・提供なしを分け、出典つき）、回線ごとの早見表、使えないアプリの代わりに日本でしておくこと、WeChat Pay・Alipayに日本のカードを登録する手順と手数料・上限（WeChatヘルプの画面1枚、12/12撮影）、VPN3社の中国向け方式と料金、香港・マカオ・台湾は対象外、滞在の長さ別の準備。統合・noindex 候補（google-chiebukuro・map-apps・instagram-twitter-vpn・chatgpt-vpn・vpn-free-trial・vpn-chiebukuro・zoom-teams・free-wifi・business-trip-chiebukuro・expat-digital-prep）へのハブからのリンクは外した（各記事は他の記事から1本以上リンクが残る）。本番確認済み・ブログ村ping成功。7日判定12/19
 - PR #353：`/china/vpn-chiebukuro`・`/china/vpn-free-trial` を `/china/vpn-comparison` へ301、`/china/chatgpt-vpn` を noindex（オーナー承認 12/12）。noindex の記事をサイトマップから外し、noindex でも follow に、compare・guide でも noindex が効くようにした。本番で転送・robots・サイトマップを確認、ブログ村ping成功
 - paypay-overseas の7日判定（12/13）の材料：12/11の日次SEOデータ（11/11〜12/8）でページ全体 表示222・クリック2・CTR0.9%・平均15.3位（前の期間 表示290・クリック4・9.5位）、「paypay 使える国」27表示・10.2位、「paypay使える国」7表示・9.9位、CTA表示 上部3・中盤3・下部1、クリック0。期間の大半が12/6の書き直しより前なので、12/13は12/6以降の数字が入った最新の日次SEOデータで基準値（表示258・クリック2・CTR0.8%・12.5位、「paypay 使える国」9.7位・43表示）と比べる
@@ -121,6 +123,8 @@
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
+- 12/19：`/china/short-trip`（PR #356）の7日判定。インデックスされたか（基準：INDEX-TRIAGE で未登録・表示5）、「中国 出張 ネット」系の表示、CTA（トリファ上部・下部、かべネコ中盤）の表示→クリック（`KPI.md`）
+- short-trip の持ち越し：(1) タイトルの【2026年】を1月に更新 (2) サイドバーの見出し「おすすめVPN」の下にトリファ（eSIM）が出る（テンプレートの問題、サイト全体デザインに当たるかを確かめてから） (3) `/china/business-trip-chiebukuro` を統合するときは、つながらないときの対処と滞在日数の節を short-trip に移す (4) ビザの一次出典を外交部の公式サイトに差し替える（今は光明網に転載された外交部領事司の通知）
 - 毎回の日次作業：`/china/net-guide` がインデックスされたかを確かめる（日次SEOデータの表示・URL検査）。インデックスされたら、`/china/google-chiebukuro`・`/china/map-apps`・`/china/instagram-twitter-vpn`・`/china/youtube-chiebukuro` を net-guide へ301で統合するPRを出す（12/12 オーナー承認済み。統合元の有用な節を移し、301を足し、内部リンクを張り替える。3つのレビューと経営判断エージェントを通す）。それまでは統合しない
 - PR #353 の持ち越し：(1) `/china/chatgpt-vpn` の本文（「VPNがあれば使える」）が net-guide・vpn-comparison の案内と食い違う。noindex でも一覧・RSS・関連記事から開ける。本文を直すか、削除・301か（削除・301はオーナー確認） (2) RSS・関連記事・`scripts/request-indexing.ts --since` で noindex の記事を外す（request-indexing は運用スクリプト） (3) `scripts/lib/index-triage-groups.ts` から削除した2本を消す（INDEX-TRIAGE を作り直すとき） (4) short-trip の「21日無料」の表現と古い料金（S-18）
 - 12/19：`/china/net-guide`（PR #350）の7日判定。インデックスされたか、「中国 ネット環境」「中国 使えないアプリ」「中国 LINE 使えない」などの表示、CTA（トリファ上部、かべネコ中盤・下部）の表示→クリック（`KPI.md`）
