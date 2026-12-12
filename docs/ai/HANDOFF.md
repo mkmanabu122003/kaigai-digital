@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-11 夕 時点）
+# 引き継ぎ（2026-12-12 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -19,6 +19,7 @@
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/china/net-guide`（PR #350、12/12朝の書き直し）。無人の作業のため送っていない。11/30のカバレッジは「検出 - インデックス未登録」。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/compare/best-esim`（PR #347、12/11夕の書き直し）。無人の作業のため送っていない。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/compare/airalo-vs-trifa`（PR #344、12/11昼の書き直し）、あわせてトリファ料金の1行を直した `/korea/net-guide`。無人の作業のため送っていない。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/china/line-vpn`（PR #338、12/11朝の書き直し）、あわせてリンク文を直した `/compare/best-esim`。無人の作業のため送っていない。11/30のURL検査は「検出 - インデックス未登録」（前回のクロールなし）。サイトマップと通常のクロールに任せる
@@ -43,6 +44,10 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-12）
+- 朝：PR #350（Issue #349、S-18・S-24）：中国ハブ `/china/net-guide` を公式情報で書き直し。使えないアプリ・使えるアプリの状況表（規制・提供なしを分け、出典つき）、回線ごとの早見表、使えないアプリの代わりに日本でしておくこと、WeChat Pay・Alipayに日本のカードを登録する手順と手数料・上限（WeChatヘルプの画面1枚、12/12撮影）、VPN3社の中国向け方式と料金、香港・マカオ・台湾は対象外、滞在の長さ別の準備。統合・noindex 候補（google-chiebukuro・map-apps・instagram-twitter-vpn・chatgpt-vpn・vpn-free-trial・vpn-chiebukuro・zoom-teams・free-wifi・business-trip-chiebukuro・expat-digital-prep）へのハブからのリンクは外した（各記事は他の記事から1本以上リンクが残る）。本番確認済み・ブログ村ping成功。7日判定12/19
+- paypay-overseas の7日判定（12/13）の材料：12/11の日次SEOデータ（11/11〜12/8）でページ全体 表示222・クリック2・CTR0.9%・平均15.3位（前の期間 表示290・クリック4・9.5位）、「paypay 使える国」27表示・10.2位、「paypay使える国」7表示・9.9位、CTA表示 上部3・中盤3・下部1、クリック0。期間の大半が12/6の書き直しより前なので、12/13は12/6以降の数字が入った最新の日次SEOデータで基準値（表示258・クリック2・CTR0.8%・12.5位、「paypay 使える国」9.7位・43表示）と比べる
 
 ## 完了（2026-12-11）
 - 夕：PR #347（Issue #346、S-34）：`/compare/best-esim` を5社の公式ページ（12/11確認）で書き直し。韓国7日の料金表（Ubigiは日本円表示の値）、サポート・テザリング表、行き先別の選び方、公式画面3枚。結論は「3GBはAiraloとUbigiが同額、10GBはUbigi、無制限はAiraloが最安。日本語で相談するならトリファ」。本番確認・ブログ村ping成功、登録リクエストは未送信。7日判定12/18
@@ -113,6 +118,8 @@
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
+- 12/19：`/china/net-guide`（PR #350）の7日判定。インデックスされたか、「中国 ネット環境」「中国 使えないアプリ」「中国 LINE 使えない」などの表示、CTA（トリファ上部、かべネコ中盤・下部）の表示→クリック（`KPI.md`）
+- net-guide の続き：(1) 「中国の+86の番号は要らない（日本の番号でよい）」の出典を、WeChat・Alipayの公式で確かめる（WeChatヘルプの画面には書かれていない） (2) `/china/banking-access`（INDEX-TRIAGE で「残して強化」）へのリンクを支払いの節から戻すか決める (3) 価値レビューの任意の提案：回線ごとの経路図（自作の図） (4) 本文は6,973字で警告の7,000字の手前。足すときはどこかを削る
 - 12/18：`/compare/airalo-vs-trifa`（PR #344）の7日判定。インデックスされたか、「airalo トリファ」系の表示、CTA（トリファ3か所）の表示→クリック（`KPI.md`）
 - 12/18：`/compare/best-esim`（PR #347）の7日判定。「海外 esim おすすめ」「esim 比較」などの表示・順位、CTA（トリファ3か所）の表示→クリック（`KPI.md`）
 - best-esim の続き（任意）：トリファの画像を韓国7日の画面に替える、選び方の表の「無制限を安く→Airalo」に「1日3GBを超えると1Mbps」を添える、Ubigiの「7通貨」の出典を書く。本文は4,492字で上限まで8字なので、足すときはどこかを削る。比較LPのテンプレートが記事上部に出す表は提携先（トリファ）だけで、5社比較と見え方がずれる（サイトデザイン→オーナー判断の候補）
