@@ -15,6 +15,8 @@
 ## オーナー承認待ち
 
 - 振り分けのうち統合（301＝URL変更）とnoindexの実行（`docs/ai/INDEX-TRIAGE.md`）。「再登録を狙う」記事の加筆はエージェントが判断して進める
+- 12/12 オーナー決定「インデックス後に統合」：`/china/google-chiebukuro`・`/china/map-apps`・`/china/instagram-twitter-vpn` は、`/china/net-guide` がインデックスされたのを確かめてから net-guide へ301で統合する（承認済み。実行はインデックス確認後）
+- 確かめ直し（12/12）：日次レポートで6本をまとめて「net-guideへの統合候補」と書いたが、INDEX-TRIAGE では `/china/vpn-chiebukuro`・`/china/vpn-free-trial` の統合先は `/china/vpn-comparison`、`/china/chatgpt-vpn` は noindex 候補。この3本と、INDEX-TRIAGE で net-guide への統合候補の `/china/youtube-chiebukuro` の扱いをオーナーに確かめる
 - 検証用に作った一時ブランチ2本の削除（`test/vercel-ignore-verify`、`seo-analysis/ignore-verify-tmp`）。この作業環境からはブランチ削除が許可されないため、GitHubの画面から削除する
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
@@ -118,6 +120,7 @@
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
+- 毎回の日次作業：`/china/net-guide` がインデックスされたかを確かめる（日次SEOデータの表示・URL検査）。インデックスされたら、`/china/google-chiebukuro`・`/china/map-apps`・`/china/instagram-twitter-vpn` を net-guide へ301で統合するPRを出す（12/12 オーナー承認済み。統合元の有用な節を移し、301を足し、内部リンクを張り替える。3つのレビューと経営判断エージェントを通す）。それまでは統合しない
 - 12/19：`/china/net-guide`（PR #350）の7日判定。インデックスされたか、「中国 ネット環境」「中国 使えないアプリ」「中国 LINE 使えない」などの表示、CTA（トリファ上部、かべネコ中盤・下部）の表示→クリック（`KPI.md`）
 - net-guide の続き：(1) 「中国の+86の番号は要らない（日本の番号でよい）」の出典を、WeChat・Alipayの公式で確かめる（WeChatヘルプの画面には書かれていない） (2) `/china/banking-access`（INDEX-TRIAGE で「残して強化」）へのリンクを支払いの節から戻すか決める (3) 価値レビューの任意の提案：回線ごとの経路図（自作の図） (4) 本文は6,973字で警告の7,000字の手前。足すときはどこかを削る
 - 12/18：`/compare/airalo-vs-trifa`（PR #344）の7日判定。インデックスされたか、「airalo トリファ」系の表示、CTA（トリファ3か所）の表示→クリック（`KPI.md`）
