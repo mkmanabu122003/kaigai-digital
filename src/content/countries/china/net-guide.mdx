@@ -1,7 +1,6 @@
 ---
-title: 中国のネット環境完全ガイド【2026年】使えないアプリ一覧と対策
-description: >-
-  中国ではGoogle・LINE・YouTubeなど主要サービスが規制されています。使えないアプリ一覧と、VPN・eSIMでの対策を旅行者・出張者・駐在員別に解説します。
+title: 中国のネット環境【2026年】LINE・Googleなど使えないアプリ一覧と回線別の対策
+description: 中国本土ではLINE・Google・YouTubeなどが使えない。回線ごとの違い（Wi-Fi・eSIM・VPN）、代わりの準備、Alipay・WeChat Payの海外カード登録を公式情報（2026年12月確認）で整理。
 category: country
 country: china
 tags:
@@ -11,175 +10,206 @@ tags:
   - グレートファイアウォール
   - VPN
   - eSIM
-  - GFW
+  - WeChat Pay
 publishedAt: '2026-03-21'
-updatedAt: '2026-04-20'
+updatedAt: '2026-12-12'
 author: Kaigai Digital 編集部
 relatedSlugs:
-  - compare/best-vpn
-  - compare/best-esim
   - china/line-vpn
   - china/vpn-comparison
   - china/esim-comparison
-  - china/zoom-teams
-  - china/expat-digital-prep
-  - china/banking-access
+  - china/nordvpn-trouble
+  - guide/kabeneko-setup
+  - compare/best-esim
+  - compare/best-vpn
   - china/short-trip
+  - guide/expat-checklist
 affiliateServices:
-  - nordvpn
+  - trifa
   - kabeneko
+  - nordvpn
 faq:
   - question: 中国でGoogleやLINEは使えますか？
     answer: >-
-      そのままでは使えません。中国のグレートファイアウォール（GFW）により、Google・LINE・YouTube・Instagram・X・Facebook・WhatsAppなどはすべてブロックされています。VPNを使えば利用可能です。
-  - question: 中国でVPNなしで使えるアプリは？
+      中国本土の回線（ホテルや空港のWi-Fi、現地SIM）からはそのままでは使えません。トリファの公式ページは、中国の金盾（グレートファイアウォール）の対象としてLINE・WhatsApp・Gmail・Google検索・Google Maps・X・Instagram・Facebook・YouTubeを挙げています（2026年12月12日確認）。使うには、インターネットの出口が中国本土の外にあるeSIMか、中国向けの方式を持つVPNを日本で用意します。
+  - question: 中国でVPNなしでLINEやGoogleを使う方法はありますか？
     answer: >-
-      WeChat（微信）、百度、Bilibili、Alipay、Microsoft系サービス（Teams・Outlook・Bing）は規制対象外で、VPNなしで利用できます。
-  - question: 短期旅行でもVPNは必要ですか？
-    answer: はい。1日でもGoogleマップやLINEが使えないと不便です。出発前にVPNアプリをインストールしておくことを強く推奨します。
-  - question: 中国のネット規制は香港やマカオでも同じですか？
+      中国本土の外に出口があるeSIMを使う方法があります。トリファは中国プランについて、China Mobile Hong Kongを経由するため、規制を避ける目的でVPNを別に契約する必要はないと案内しています（2026年12月12日確認）。ただしホテルのWi-Fiにつないでいる間は中国国内の回線を通るので、規制の影響を受けます。
+  - question: 中国の支払いは日本のクレジットカードで大丈夫ですか？
     answer: >-
-      香港とマカオはグレートファイアウォールの対象外です。Google・LINE・YouTubeなどはVPNなしで普通に利用できます。ただし中国本土に移動した瞬間に規制がかかるため、本土に入る前にVPNを準備しておきましょう。
+      中国ではQRコード決済が広く使われています。WeChat Pay（微信支付）とAlipay（支付宝）は海外発行のカードを登録できます。WeChat Payの公式ヘルプによると、1回200元未満は手数料がかからず、200元を超えると3%の手数料がかかります（2026年12月12日確認）。登録にはパスポートでの本人確認が要るので、日本で済ませておきましょう。PayPayは中国では使えません。
+  - question: 香港やマカオでも同じ規制がありますか？
+    answer: >-
+      ありません。トリファの公式ページは、金盾による規制は中国本土だけが対象で、香港とマカオは対象外と案内しています（2026年12月12日確認）。台湾も対象外です。香港から本土へ移るときは、本土で使える回線（VPN不要タイプのeSIMかVPN）に切り替える準備をしておきましょう。
 seo:
   canonical: ''
   noindex: false
 ---
 
-## 中国ではGoogle・LINE・YouTubeがすべて使えない
+## 結論：中国本土では「回線の出口」を外に置く準備を日本で済ませる
 
-**中国のネット規制は世界で最も厳しく、日本人が普段使うアプリの大半が使えない。**
+**中国本土の回線からは、LINE・Google・YouTube・Instagramなどがそのままでは使えない。** ホテルや空港のWi-Fiも、現地SIMも同じだ。
 
-中国政府が運用する「グレートファイアウォール（GFW / 防火長城）」により、海外の主要サービスは軒並みブロックされている。2000年代初頭に導入されて以降、年々精度が上がっており、2025〜2026年にかけてもVPN遮断の手口はアップデートされ続けている。渡航前の対策が必須だ。
+使うための方法は2つある。どちらも日本にいる間に準備を終える。
 
-この記事は中国渡航者向けのネット環境ハブページとして、**使えないアプリ一覧・VPN/eSIMでの対策・地域別の違い・目的別の準備・よくあるトラブル**までまとめて掲載している。用途別の詳細は各セクションのリンク先で深掘りできる。
+- **VPN不要タイプのeSIM**：スマホの回線ごと、インターネットの出口を中国本土の外に置く。トリファは中国プランでVPNを別に契約する必要はないと案内している
+- **中国向けの方式を持つVPN**：Wi-Fiでも使えるが、ふつうのアプリの接続がブロックされることがある。各社が中国向けの手動の方式を案内している
 
-<CTA service="nordvpn" placement="top" />
+あわせて、**支払いの準備（WeChat Pay・Alipayに日本のカードを登録）**も日本で済ませておくと現地で困りにくい。
 
-## 中国で使えないサービス・使えるサービス一覧
+この記事は各社・各サービスの公式ページ（2026年12月確認。確認日は各節に記載）を整理したものだ。**編集部は中国での接続テストをしていない。** どの方法も、中国での接続は保証されていない。
 
-<!-- SAT:{"countryName":"中国","entries":[{"category":"メッセージ","services":"LINE、WhatsApp、Telegram","status":"blocked","statusLabel":"規制"},{"category":"メッセージ","services":"WeChat（微信）","status":"available","statusLabel":"利用可能"},{"category":"検索","services":"Google、Yahoo!","status":"blocked","statusLabel":"規制"},{"category":"検索","services":"百度（Baidu）、Bing","status":"available","statusLabel":"利用可能"},{"category":"SNS","services":"Instagram、X、Facebook","status":"blocked","statusLabel":"規制"},{"category":"動画","services":"YouTube、Netflix、TikTok（海外版）","status":"blocked","statusLabel":"規制"},{"category":"動画","services":"Bilibili、YOUKU","status":"available","statusLabel":"利用可能"},{"category":"ビジネス","services":"Zoom","status":"blocked","statusLabel":"規制"},{"category":"ビジネス","services":"Teams、Outlook","status":"available","statusLabel":"利用可能"},{"category":"メール","services":"Gmail","status":"blocked","statusLabel":"規制"},{"category":"地図","services":"Googleマップ","status":"blocked","statusLabel":"規制"},{"category":"地図","services":"百度マップ、高徳地図","status":"available","statusLabel":"利用可能"},{"category":"AI","services":"ChatGPT","status":"blocked","statusLabel":"規制"},{"category":"決済","services":"Alipay、WeChat Pay","status":"available","statusLabel":"利用可能"},{"category":"ストレージ","services":"Dropbox、Google Drive","status":"blocked","statusLabel":"規制"}]} -->
+<CTA service="trifa" placement="top" text="トリファで中国のeSIM料金を見る（日本語サポート）" />
 
-ChatGPTも規制対象で、中国からはVPNなしでアクセスできない。ChatGPTの利用方法は[中国でChatGPTを使う方法](/china/chatgpt-vpn)で解説している。
+## 中国本土で使えないアプリ・使えるアプリ一覧
 
-Instagram・X（Twitter）などのSNSもすべてブロックされている。各SNSの規制状況と対策は[中国でInstagram・X（Twitter）を使う方法](/china/instagram-twitter-vpn)にまとめている。
+<!-- SAT:{"countryName":"中国本土","entries":[{"category":"連絡","services":"LINE、WhatsApp、Gmail","status":"blocked","statusLabel":"規制"},{"category":"検索・地図","services":"Google検索、Google Maps","status":"blocked","statusLabel":"規制"},{"category":"SNS・動画","services":"X、Instagram、Facebook、YouTube","status":"blocked","statusLabel":"規制"},{"category":"動画配信","services":"Netflix","status":"blocked","statusLabel":"提供なし"},{"category":"AI","services":"ChatGPT","status":"blocked","statusLabel":"提供なし"},{"category":"連絡・支払い","services":"WeChat（微信）、WeChat Pay","status":"available","statusLabel":"利用可能"},{"category":"支払い","services":"Alipay（支付宝）","status":"available","statusLabel":"利用可能"}]} -->
 
-Microsoft系サービス（Teams、Outlook、Bing）は規制対象外だ。ビジネス利用ならTeamsが安定して使える。
+表の「規制」は、中国本土の回線から使えないサービスだ。「提供なし」は、サービスの会社が中国を対象の国に入れていないもの。それぞれの出典は次のとおり（いずれも2026年12月12日確認）。
 
-## 地域による規制の違い（本土・香港・マカオ・台湾）
+| サービス | 公式の案内 | 出典 |
+|------|------|------|
+| LINE・Google・YouTubeなど9つ | 金盾（グレートファイアウォール）の対象 | [トリファ 中国のeSIM](https://www.trifa.co/ja/countries/china) |
+| Netflix | 「ご利用いただけない国や地域」に中国が入っている | [Netflixヘルプ](https://help.netflix.com/ja/node/14164) |
+| ChatGPT | 対応する国と地域の一覧に中国本土・香港・マカオがない | [OpenAIヘルプ](https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries) |
+| WeChat Pay | 海外のカードで中国本土の日常の買い物に使える | [WeChatヘルプ](https://cs.help.wechat.com/hc/en-us/articles/11975770896271-How-to-Set-Up-International-Cards-for-Weixin-Pay) |
 
-中国と一口に言っても、エリアによってネット規制の状況は大きく異なる。
+**ChatGPTはVPNで使おうとしないほうがよい。** OpenAIは、一覧にない場所から使うとアカウントが停止される場合があると書いている。
 
-- **中国本土（北京・上海・広州・深圳など）** — GFWの対象。VPNなしではGoogle・LINE・YouTubeなど主要サービスは使えない
-- **香港** — GFW対象外。Google・LINE・Instagramなど世界の主要サービスがVPNなしで使える。ただし2020年以降は一部国家安全関連の規制が追加されている
-- **マカオ** — GFW対象外。香港と同様に国際サービスが利用可能
-- **台湾** — 全く別の国扱い。中国のネット規制とは完全に独立で、日本と同じ感覚でネットが使える
+一覧はトリファが挙げたサービスに絞った。Yahoo!など一覧にないサービスは、公式の案内では確かめられなかった。
 
-香港・マカオの扱いは[中国ネット規制と香港マカオの違い](/china/net-guide)と上記FAQで整理している通りだが、注意点は**本土↔香港の移動時の切り替わり**だ。高速鉄道や橋で本土と香港を往復する場合、本土に入った瞬間にGFWが働き始める。旅行全体を通してVPNを入れておくのが安全策になる。
+日本の動画配信サービスが海外でどう扱われるかは、[日本の動画・ラジオを海外で見る方法](/compare/streaming-vpn)に11サービス分まとめている。
 
-## 中国の Wi-Fi・SIM 環境の実態
+## 回線ごとに何が起きるか（早見表）
 
-中国ではVPN以外にも、Wi-FiやSIMの使い方が日本と大きく異なる。
+**規制は「Wi-Fiかモバイル回線か」ではなく、「中国国内の回線を通るか」で決まる。** トリファの公式ページ（2026年12月12日確認）によると、ホテル・カフェ・空港のフリーWi-Fiも中国国内の回線を通る。つながっても規制の影響を受ける。
 
-### ホテル・空港のWi-Fi
+| 使う回線 | LINE・Googleについての公式の案内 | 費用の目安 | 気をつけること |
+|------|------|------|------|
+| ホテル・空港のWi-Fi、現地SIM | 規制の影響を受ける | — | ほかの手段と組み合わせる |
+| VPN不要タイプのeSIM（トリファ） | 規制を避けるためのVPNは不要 | 3日1GB ¥790〜 | eSIM対応のスマホが要る。電話番号は付かない |
+| 中国向けの方式のVPN | 各社が手動の方式を案内 | 月480円〜（かべネコ12か月） | 接続がブロックされることがある |
+| 日本の携帯のローミング | 規制についての案内はない | ahamoは月40GBまで追加料金なし | 15日を過ぎると遅くなる（ahamo） |
 
-大手ホテルチェーンや国際空港のWi-Fiは安定しているが、**GFWは当然効く**ため、VPNなしではGoogleやLINEには繋がらない。セキュリティ面でもフリーWi-Fiは注意が必要で、詳しい対策は[中国のフリーWi-Fi事情と安全対策](/china/free-wifi)でまとめている。ホテルWi-Fi全般のセキュリティは[ホテルWi-Fiの安全な使い方](/guide/hotel-wifi-safety)も参考になる。
+出典：[トリファ 中国のeSIM](https://www.trifa.co/ja/countries/china)、[ahamo 海外データ通信](https://ahamo.com/services/roaming-data/)（いずれも12月12日確認）。VPNの料金は下の「VPNを使う場合」の節を参照。
 
-### 現地SIMカード・eSIM
+ahamoは中国を含む91の国・地域で海外のデータ通信が使えるが、ページは中国の規制に触れていない。LINEやGoogleが使えるかを公式で確かめられないので、この記事では勧めていない。
 
-中国本土で現地SIM（China Mobile・China Unicom・China Telecom）を買うと、**APNが本土仕様になるためGFW経由の通信**になる。これに対し**香港APN接続のeSIM**を使えば、VPNなしでもGoogleやLINEに繋がるケースがある。詳しくは[中国で使えるeSIM比較](/china/esim-comparison)でまとめている。
+![トリファ公式サイトの中国ページ。China Mobile Hong Kongを経由して接続するため、LINEなどが日本にいるときと同じように使え、VPNを別途契約する必要はないと書かれている](/images/articles/line/trifa-china-no-vpn-2026-12-11.webp)
 
-### 地図アプリ
+*トリファ公式サイトの中国ページ（2026年12月11日撮影）。[公式ページ](https://www.trifa.co/ja/countries/china)*
 
-Googleマップは中国本土では使えない。百度マップ・高徳地図（中国語）や、ダウンロード済みのオフライン地図を使うのが基本になる。詳しい準備方法は[中国で使える地図アプリまとめ](/china/map-apps)を確認してほしい。
+トリファの中国プランの料金表、データ量の目安、設定のしかたは[中国でLINEを使う方法](/china/line-vpn)にまとめた。香港経由のeSIMとふつうのeSIMの違いは[中国のeSIM比較](/china/esim-comparison)、会社ごとの比べ方は[海外eSIMのおすすめ比較](/compare/best-esim)にある。
 
-### 日本のLINEを使い続ける方法
+## 使えないアプリの代わりに日本でしておくこと
 
-LINEは中国本土で完全にブロックされている。日本の友人・家族・会社との連絡に必要な人は[中国でLINEを使う方法](/china/line-vpn)を出発前に読んでおくことを推奨する。
+eSIMやVPNがつながらない場面にも備えておきたい。用途ごとに、日本でできる準備をまとめた。
 
-## 中国のネット規制対策1：VPNを使う
+| 用途 | 日本でしておくこと | 根拠 |
+|------|------|------|
+| LINE | トーク履歴をバックアップし、LINE以外の連絡手段も家族や職場と決めておく | [LINE公式ガイド](https://guide.line.me/ja/signup-and-migration/talk-backup.html) |
+| 地図・道案内 | 高徳地図（Amap）を入れ、ホテルの住所を紙かオフラインで控える | 上海市・トリファ |
+| 中国国内の相手との連絡 | WeChatのアカウントを作っておく | WeChatヘルプ（電話番号で登録） |
+| 支払い | WeChat Pay・Alipayに日本のカードを登録し、本人確認まで済ませる | 下の節 |
+| Google検索・YouTube・SNS | 中国で使うならeSIMかVPNを用意する（[YouTubeの場合](/china/youtube-chiebukuro)） | トリファ |
+| アプリの入手 | VPNやeSIMのアプリは日本で入れる | トリファ |
 
-VPNは中国のネット規制を突破する最も確実な方法だ。VPN経由で日本のサーバーに接続すれば、Google・LINE・YouTubeなどすべてのサービスが使える。YouTubeの視聴方法は[中国でYouTubeを見る方法の知恵袋まとめ](/china/youtube-chiebukuro)も参考にしてほしい。
+高徳地図は中国の地図アプリだ。上海市政府の英語サイト（2026年7月13日）によると、英語・日本語・韓国語などで使え、主な機能はログインなしで使える。タクシーや公共交通の経路も出る。
 
-**重要：VPNは必ず日本にいる間にインストールしておくこと。** 中国に入ってからではVPNサービスのサイトにアクセスできない。
+アプリを日本で入れておくのは、中国の回線からはアプリストアにつながらないことがあるからだ。トリファの公式ページ（12月12日確認）がそう案内している。出典：[上海市政府「Digital map services expand support for international visitors」](https://english.shanghai.gov.cn/en-EasyShanghai/20260713/379bcea6e1bd4defaa7db2451d68d3dd.html)、[トリファ 中国のeSIM](https://www.trifa.co/ja/countries/china)（いずれも12月12日確認）。
 
-中国で実績のあるVPNは以下の3つ。
+## 支払いの準備：WeChat Pay・Alipayに日本のカードを登録する
 
-- **かべネコVPN** — 中国特化の日本企業。月額480円。接続方式が豊富で中国での安定性が高い。21日間の無料トライアルあり。[かべネコVPNの使い方・登録手順はこちら](/guide/kabeneko-setup)
-- **NordVPN** — 世界最大手。中国以外の国でも使う人に最適。30日間返金保証
-- **Surfshark** — 月額$1.99からのコスパ重視。デバイス無制限
+トリファの公式ページは、中国ではQRコード決済が広く普及し、店によっては現金が使いにくいと書いている。**WeChat PayとAlipayには、海外発行のクレジットカードを登録できる。**
 
-各VPNの詳しい比較は[中国で使えるVPN比較記事](/china/vpn-comparison)を参照してほしい。全VPNの総合比較は[おすすめVPNランキング](/compare/best-vpn)でも解説している。実際に中国で使ったユーザーの声は[中国VPNの知恵袋まとめ](/china/vpn-chiebukuro)と[中国VPN無料トライアルの使い方](/china/vpn-free-trial)で紹介している。
+![WeChatヘルプの「How to Set Up International Cards for Weixin Pay?」。登録の3ステップ、パスポートでの本人確認、200元未満は手数料なしで200元を超えると3%の手数料がかかることが書かれている](/images/articles/china/weixin-pay-international-card-help-2026-12-12.webp)
 
-### VPNが中国本土で繋がらない時のトラブルシューティング
+*WeChatヘルプの英語ページ（ページの日付2025年2月18日、2026年12月12日撮影）。要点は「登録は3ステップ」「パスポートの写しで本人確認」「1回200元未満は手数料なし、200元を超えると3%」。途中のFAQを一部省略してつないでいる。[ヘルプのページ](https://cs.help.wechat.com/hc/en-us/articles/11975770896271-How-to-Set-Up-International-Cards-for-Weixin-Pay)*
 
-中国ではVPN遮断技術が日々アップデートされており、普段使えているVPNが突然繋がらなくなることがある。特にNordVPNは汎用型で中国対策が手薄になる時期があり、かべネコVPNは日本運営で中国特化チューニングを続けているが、それでも一時的な不調は起こる。
+| 確かめること | WeChat Pay（微信支付） | Alipay（支付宝） |
+|------|------|------|
+| 登録できるカード | Visa・Mastercard・JCB・Diners Club・Discover（2つのアプリ共通の案内） | 同左 |
+| 手数料 | 1回200元未満は無料、200元を超えると3% | 同じ（2つのアプリ共通の案内では200元以下が無料） |
+| 上限 | 1回5,000ドル、年5万ドル（2つのアプリ共通の案内） | 同左 |
+| 本人確認 | パスポートの写しをアップロード | 登録時に案内に従う |
+| 使えないこと | 紅包（お年玉）や送金 | — |
 
-- NordVPNで繋がらないケース → [NordVPNが中国で繋がらない時の対処法](/china/nordvpn-trouble)
-- かべネコVPNで繋がらないケース → [かべネコVPNが中国で繋がらない時の対処法](/china/kabeneko-trouble)
-- どちらを選ぶか迷う場合 → [かべネコVPN vs NordVPN中国での比較](/china/kabeneko-vs-nordvpn)
+出典：[WeChatヘルプ](https://cs.help.wechat.com/hc/en-us/articles/11975770896271-How-to-Set-Up-International-Cards-for-Weixin-Pay)（手数料・本人確認・使えないこと）、中国政府の外国人向け案内を転載した[China Daily「Using foreign bank cards for mobile payments in China」](https://govt.chinadaily.com.cn/s/202502/25/WS67bd6c5a498eec7e1f730389/using-foreign-bank-cards-for-mobile-payments-in-china.html)（2025年2月25日更新。カードのブランド・Alipayの手数料・上限）。いずれも2026年12月12日確認。
 
-事前に予備のVPNを2種類準備しておくと、片方が落ちてももう片方で凌げるため、長期滞在者には2本持ちを推奨する。
+WeChat Payの登録は3ステップだ（WeChatヘルプ）。
 
-## 中国のネット規制対策2：eSIMを使う
+1. WeChatアプリを最新にして、電話番号で登録する。中国の+86の番号は要らない。SMSの確認コードを受け取れる日本の番号でよい
+2. 「Me（自分）」→「Pay and Services」→「Wallet」を開く
+3. 「Bank Cards」でカードを追加し、案内に従って本人確認の情報を入れる
 
-eSIMにはVPN不要タイプ（香港APN経由）と通常タイプがある。
+手数料を軽くする措置もある。[北京市政府の英語サイト](https://english.beijing.gov.cn/travellinginbeijing/essentials/inboundtourismfacilitationmeasures/202603/t20260326_4566766.html)（2026年3月26日掲載）によると、WeChat Payに海外のカードを初めて登録した人は、最初の取引から60日間、1日1,000元未満の取引で手数料がかからない（1回あたりの減額は最大30元）。終了日は書かれていないので、使う前にアプリの支払い画面で確かめよう。
 
-VPN不要タイプは香港のネットワークを経由するため、一部のケースでLINEやGoogleが使える。ただし安定性は時期によって変動する。確実にアクセスしたいならVPNとの併用がベストだ。
+**PayPayは中国では使えない。** PayPayの海外の支払いは韓国と台湾だけだ。詳しくは[PayPayが使える国の解説](/guide/paypay-overseas)にある。長く住む人の日本への送金は[海外送金サービスの比較](/compare/overseas-remittance)で扱っている。
 
-eSIMの詳しい比較は[中国おすすめeSIM比較記事](/china/esim-comparison)を確認してほしい。各社のプランや料金は[海外eSIM比較ランキング](/compare/best-esim)にまとめている。
+## VPNを使う場合：中国向けの方式を日本で設定する
+
+VPNはWi-Fiでも使え、パソコンにも使える。その代わり中国では、VPNの接続そのものがブロックされることがある。各社が中国向けの方式を案内している。
+
+| VPN | 中国についての公式の案内 | 料金の目安 | 試し方 |
+|------|------|------|------|
+| かべネコVPN | 中国国内ではOpenConnect・VLESS+visionを使う | 月480円（年間プラン） | 最長21日間無料、カード不要 |
+| NordVPN | iOSアプリはブロック。手動のIKEv2/IPsecで接続 | 2年 月$2.99 | 30日間の返金保証 |
+| Surfshark | アプリで繋がらなければ手動のWireGuardを強く推奨 | 2年 月$2.09 | 30日間の返金保証 |
+
+出典：かべネコVPN [公式サイト](https://kabeneko.biz/)（12月11日）・[設定ページ](https://kabeneko.biz/setup/)（12月8日）、NordVPN [料金](https://nordvpn.com/pricing/)・[公式ヘルプ（iOS）](https://support.nordvpn.com/hc/ja/articles/38297825243665)（12月11日）、Surfshark [料金](https://surfshark.com/pricing)・[公式ヘルプ「中国からの接続」](https://support.surfshark.com/hc/ja/articles/12629532662802)（12月7日）。NordVPNとSurfsharkはドル表示で、2年プラン（NordVPNは27か月分）を最初にまとめて払う。NordVPNはmacOS・Androidのアプリも中国ではブロックされると案内している（12月6〜7日確認、[NordVPNが中国で繋がらない時の対処法](/china/nordvpn-trouble)に端末別の出典）。
+
+- **お金を払う前に試せるのはかべネコVPNだけ。** ほかの2社は先に払い、30日以内に返金を申請する形だ
+- **NordVPNは手動接続が前提になる。** Surfsharkも、アプリでつながらなければ手動接続を勧めている。手動の設定にはサイトへのログインが要るので、日本で済ませる
 
 <CTA service="kabeneko" placement="middle" text="21日間無料トライアルを始める" />
 
-## 番号維持・海外送金の準備
+3社の同時接続やサーバー数まで比べたいなら[中国で使えるVPN比較](/china/vpn-comparison)、中国以外の国も含めるなら[海外旅行のVPNおすすめ比較](/compare/best-vpn)、2社に絞って迷うなら[かべネコVPNとNordVPNの比較](/china/kabeneko-vs-nordvpn)がある。設定の手順は[かべネコVPNの使い方](/guide/kabeneko-setup)と、上のNordVPNの記事に端末別にまとめた。かべネコVPNがつながらないときは[かべネコVPNのトラブル対処法](/china/kabeneko-trouble)を見てほしい。
 
-中国赴任や長期滞在の場合、日本の電話番号維持と海外送金の手段も確保しておこう。
+中国の工業情報化部は2017年1月の通知で、許可なくVPNを含む専用線を設けて国境をまたぐ事業を行うことを禁じた。この通知は事業者に向けたもので、旅行者の個人利用の扱いは書かれていない。くわしくは[中国でVPNは違法？](/china/vpn-legal-chiebukuro)で整理している。
 
-- **日本の電話番号維持** — 格安SIMへの乗り換えやeSIMでの番号保持が可能。詳しくは[海外での電話番号維持の方法](/compare/best-sim-number)を参照
-- **海外送金** — 中国から日本への送金にはWiseが手数料最安。詳しくは[海外送金サービス比較](/compare/overseas-remittance)を参照
+## 香港・マカオ・台湾は規制の対象外
 
-## 旅行者・出張者・駐在員別のネット対策ポイント
+トリファの公式ページによると、金盾による規制は中国本土だけが対象だ。香港とマカオは対象外で、台湾も同じく対象外としている（2026年12月12日確認）。
 
-### 旅行者（1〜2週間）
+| 行き先 | 金盾の規制 | 準備のポイント |
+|------|------|------|
+| 中国本土 | 対象 | VPN不要タイプのeSIMかVPNを日本で用意 |
+| 香港・マカオ | 対象外 | トリファの香港プランは本人確認が要る |
+| 台湾 | 対象外 | トリファの台湾プランは本人確認が要る |
 
-最低限VPNだけ準備すればOK。ホテルのWi-Fiとスマホのテザリングで対応できる。eSIMがあるとさらに便利だ。短期の準備方法は[中国出張3日間のネット準備ガイド](/china/short-trip)が参考になる。
+香港から高速鉄道などで本土に入るなら、本土で使える回線を用意しておこう。eSIMは、買う前に対象の国に中国本土が入っているかを確かめる。台湾については[台湾のネット環境ガイド](/taiwan/net-guide)にまとめている。
 
-### 出張者（数日〜1ヶ月）
+## 滞在の長さ別の準備
 
-VPN＋eSIMの組み合わせを推奨する。ビジネスでZoomを使う場合はVPN必須だが、TeamsならVPNなしで使える。詳しくは[中国でZoom・Teamsは使えるか](/china/zoom-teams)で解説している。
+| 滞在 | 最低限の準備 | 次に読む記事 |
+|------|------|------|
+| 旅行・短い出張（数日〜2週間） | eSIMかVPNのどちらか1つ、WeChat Payの登録 | [中国出張3日間のネット準備](/china/short-trip) |
+| 長めの出張（2週間〜1か月） | eSIMとVPNの両方、トーク履歴のバックアップ | [中国でLINEを使う方法](/china/line-vpn) |
+| 駐在・赴任（3か月以上） | 上に加えて、日本の電話番号の残し方、送金、保険 | [海外赴任のデジタル準備チェックリスト](/guide/expat-checklist) |
 
-### 駐在員（3ヶ月以上）
+駐在で日本の番号を残す方法は[海外赴任の番号維持の比較](/compare/best-sim-number)、駐在者からよく出る疑問は[中国駐在のネット準備](/china/expat-net-chiebukuro)で扱っている。
 
-VPN・eSIM・番号維持・銀行アクセス・送金手段をすべて準備しておく必要がある。出発前のチェックリストは[中国赴任のデジタル準備チェックリスト](/china/expat-digital-prep)を活用してほしい。駐在員同士の知恵袋的なQ&Aは[中国駐在員のネット準備まとめ](/china/expat-net-chiebukuro)に集約している。
+規制は時期によっても変わる。かべネコVPNは、重要な政治日程に合わせて規制が行われることが多いと告知している（[2026年2月の全人代前の告知](https://kabeneko.biz/2026-02-26_zenjindai_preannounce/)）。
 
-日本の銀行サイトへのアクセスにもVPNが必要になるケースがある。[中国から日本の銀行サイトにアクセスする方法](/china/banking-access)を事前に確認しておこう。駐在員のクレジットカード運用は[中国駐在員のクレジットカード知恵袋まとめ](/china/credit-card-chiebukuro)でも整理している。
+## 出発前のチェックリスト
 
-出張者向けには[中国出張ネット環境の知恵袋まとめ](/china/business-trip-chiebukuro)も用意しており、1週間前後の出張で特に気をつける点をコンパクトにまとめている。
+出発前（日本で）：
 
-LINEの利用方法については[中国でLINEを使う方法](/china/line-vpn)で詳しく解説している。
+- VPN不要タイプのeSIMを買い、インストールまで済ませる
+- VPNを使うなら、中国向けの方式を設定して接続を試す
+- LINEのトーク履歴をバックアップし、LINE以外の連絡手段を決める
+- WeChatに登録し、WeChat Pay・Alipayにカードと本人確認を登録する
+- ホテルの住所・連絡先を紙かオフラインで控える
 
-「中国でGoogle使えない」「中国でVPN使うのは違法？」といった疑問は、[中国でGoogleが使えない時の知恵袋まとめ](/china/google-chiebukuro)と[中国VPNの違法性に関する知恵袋まとめ](/china/vpn-legal-chiebukuro)でも解説している。
+到着後：Wi-Fiを切ってeSIMで試す。VPNは中国向けの方式に切り替える。
 
-## 渡航前のチェックリスト（早見表）
+## まとめ：中国本土は回線と支払いの準備を日本で終える
 
-出発までに準備しておくべき項目をまとめる。
+- 中国本土の回線からは、LINE・Google・YouTubeなどが使えない。ホテルのWi-Fiも同じだ
+- VPNの設定が要らないのはVPN不要タイプのeSIM。VPNなら、払う前に試せるかべネコVPNか、手動接続で使うNordVPN・Surfshark
+- 支払いはWeChat Pay・Alipayに日本のカードを登録しておく。1回200元を超えると3%の手数料がかかる
 
-| 項目 | 推奨 | 関連記事 |
-|------|------|---------|
-| VPN契約（2本推奨） | かべネコ＋NordVPN | [中国VPN比較](/china/vpn-comparison) |
-| VPNアプリ事前インストール | 必須（中国入国後は入れられない） | [VPNの無料トライアル](/china/vpn-free-trial) |
-| オフライン地図ダウンロード | Googleマップ＋Maps.me | [中国で使える地図アプリ](/china/map-apps) |
-| eSIM購入 | 香港APN型が便利 | [中国eSIM比較](/china/esim-comparison) |
-| クレジットカード | Visa/Master 2枚以上 | [クレジットカード知恵袋](/china/credit-card-chiebukuro) |
-| ビジネス用ツール確認 | Teams/Outlookは可、Zoomは要VPN | [中国でZoom・Teams](/china/zoom-teams) |
-| LINE代替手段 | WeChatアカウント作成も | [中国でLINE](/china/line-vpn) |
-
-## まとめ：中国渡航前にVPNの準備は必須
-
-中国では日本で使う主要アプリの大半が規制されている。VPNは渡航前に必ず準備しておこう。
-
-- **VPN** — かべネコVPN（中国特化）またはNordVPN（総合力）がおすすめ
-- **eSIM** — VPN不要タイプなら一部サービスが使えるが、VPN併用が確実
-- **赴任の場合** — 番号維持・送金手段も含めて総合的に準備を
+VPNも準備しておきたい人は、お金を払う前に試せるかべネコVPNから始めるとよい。
 
 <CTA service="kabeneko" placement="bottom" text="かべネコVPNを無料で試す" />
 
