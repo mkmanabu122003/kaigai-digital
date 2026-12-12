@@ -132,12 +132,14 @@ export function getAllSlugs(): {
   slug: string;
   updatedAt?: string;
   publishedAt?: string;
+  noindex?: boolean;
 }[] {
   const slugs: {
     category: string;
     slug: string;
     updatedAt?: string;
     publishedAt?: string;
+    noindex?: boolean;
   }[] = [];
 
   // Countries
@@ -153,6 +155,7 @@ export function getAllSlugs(): {
           slug: rel,
           updatedAt: data.updatedAt,
           publishedAt: data.publishedAt,
+          noindex: data.seo?.noindex === true,
         });
       }
     }
@@ -170,6 +173,7 @@ export function getAllSlugs(): {
           slug,
           updatedAt: data.updatedAt,
           publishedAt: data.publishedAt,
+          noindex: data.seo?.noindex === true,
         });
       }
     }

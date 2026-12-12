@@ -45,6 +45,7 @@ export function generateSeoMetadata({
       description,
       images: [{ url: image, alt: siteConfig.name }],
     },
-    robots: noindex ? { index: false, follow: false } : undefined,
+    // noindex にしても、ページ内のリンクはたどらせる（統合先・ハブへの評価を止めない）
+    robots: noindex ? { index: false, follow: true } : undefined,
   };
 }
