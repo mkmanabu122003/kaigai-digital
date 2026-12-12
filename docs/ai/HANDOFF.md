@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-12 朝 時点）
+# 引き継ぎ（2026-12-12 朝 時点、09:50 更新）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -15,12 +15,12 @@
 ## オーナー承認待ち
 
 - 振り分けのうち統合（301＝URL変更）とnoindexの実行（`docs/ai/INDEX-TRIAGE.md`）。「再登録を狙う」記事の加筆はエージェントが判断して進める
-- 12/12 オーナー決定「インデックス後に統合」：`/china/google-chiebukuro`・`/china/map-apps`・`/china/instagram-twitter-vpn` は、`/china/net-guide` がインデックスされたのを確かめてから net-guide へ301で統合する（承認済み。実行はインデックス確認後）
-- 確かめ直し（12/12）：日次レポートで6本をまとめて「net-guideへの統合候補」と書いたが、INDEX-TRIAGE では `/china/vpn-chiebukuro`・`/china/vpn-free-trial` の統合先は `/china/vpn-comparison`、`/china/chatgpt-vpn` は noindex 候補。この3本と、INDEX-TRIAGE で net-guide への統合候補の `/china/youtube-chiebukuro` の扱いをオーナーに確かめる
+- 12/12 オーナー決定「インデックス後に統合」「Ok」：`/china/google-chiebukuro`・`/china/map-apps`・`/china/instagram-twitter-vpn`・`/china/youtube-chiebukuro` は、`/china/net-guide` がインデックスされたのを確かめてから net-guide へ301で統合する（承認済み。実行はインデックス確認後）。`/china/vpn-chiebukuro`・`/china/vpn-free-trial`（→ vpn-comparison へ301）と `/china/chatgpt-vpn`（noindex）は PR #353 で実施済み
 - 検証用に作った一時ブランチ2本の削除（`test/vercel-ignore-verify`、`seo-analysis/ignore-verify-tmp`）。この作業環境からはブランチ削除が許可されないため、GitHubの画面から削除する
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/china/vpn-comparison`（PR #353、統合先。12/12朝）。無人の作業のため送っていない。統合元の2本と noindex の chatgpt-vpn には送らない
 - `https://kaigai-digital.com/china/net-guide`（PR #350、12/12朝の書き直し）。無人の作業のため送っていない。11/30のカバレッジは「検出 - インデックス未登録」。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/compare/best-esim`（PR #347、12/11夕の書き直し）。無人の作業のため送っていない。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/compare/airalo-vs-trifa`（PR #344、12/11昼の書き直し）、あわせてトリファ料金の1行を直した `/korea/net-guide`。無人の作業のため送っていない。サイトマップと通常のクロールに任せる
@@ -49,6 +49,7 @@
 
 ## 完了（2026-12-12）
 - 朝：PR #350（Issue #349、S-18・S-24）：中国ハブ `/china/net-guide` を公式情報で書き直し。使えないアプリ・使えるアプリの状況表（規制・提供なしを分け、出典つき）、回線ごとの早見表、使えないアプリの代わりに日本でしておくこと、WeChat Pay・Alipayに日本のカードを登録する手順と手数料・上限（WeChatヘルプの画面1枚、12/12撮影）、VPN3社の中国向け方式と料金、香港・マカオ・台湾は対象外、滞在の長さ別の準備。統合・noindex 候補（google-chiebukuro・map-apps・instagram-twitter-vpn・chatgpt-vpn・vpn-free-trial・vpn-chiebukuro・zoom-teams・free-wifi・business-trip-chiebukuro・expat-digital-prep）へのハブからのリンクは外した（各記事は他の記事から1本以上リンクが残る）。本番確認済み・ブログ村ping成功。7日判定12/19
+- PR #353：`/china/vpn-chiebukuro`・`/china/vpn-free-trial` を `/china/vpn-comparison` へ301、`/china/chatgpt-vpn` を noindex（オーナー承認 12/12）。noindex の記事をサイトマップから外し、noindex でも follow に、compare・guide でも noindex が効くようにした。本番で転送・robots・サイトマップを確認、ブログ村ping成功
 - paypay-overseas の7日判定（12/13）の材料：12/11の日次SEOデータ（11/11〜12/8）でページ全体 表示222・クリック2・CTR0.9%・平均15.3位（前の期間 表示290・クリック4・9.5位）、「paypay 使える国」27表示・10.2位、「paypay使える国」7表示・9.9位、CTA表示 上部3・中盤3・下部1、クリック0。期間の大半が12/6の書き直しより前なので、12/13は12/6以降の数字が入った最新の日次SEOデータで基準値（表示258・クリック2・CTR0.8%・12.5位、「paypay 使える国」9.7位・43表示）と比べる
 
 ## 完了（2026-12-11）
@@ -120,7 +121,8 @@
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
-- 毎回の日次作業：`/china/net-guide` がインデックスされたかを確かめる（日次SEOデータの表示・URL検査）。インデックスされたら、`/china/google-chiebukuro`・`/china/map-apps`・`/china/instagram-twitter-vpn` を net-guide へ301で統合するPRを出す（12/12 オーナー承認済み。統合元の有用な節を移し、301を足し、内部リンクを張り替える。3つのレビューと経営判断エージェントを通す）。それまでは統合しない
+- 毎回の日次作業：`/china/net-guide` がインデックスされたかを確かめる（日次SEOデータの表示・URL検査）。インデックスされたら、`/china/google-chiebukuro`・`/china/map-apps`・`/china/instagram-twitter-vpn`・`/china/youtube-chiebukuro` を net-guide へ301で統合するPRを出す（12/12 オーナー承認済み。統合元の有用な節を移し、301を足し、内部リンクを張り替える。3つのレビューと経営判断エージェントを通す）。それまでは統合しない
+- PR #353 の持ち越し：(1) `/china/chatgpt-vpn` の本文（「VPNがあれば使える」）が net-guide・vpn-comparison の案内と食い違う。noindex でも一覧・RSS・関連記事から開ける。本文を直すか、削除・301か（削除・301はオーナー確認） (2) RSS・関連記事・`scripts/request-indexing.ts --since` で noindex の記事を外す（request-indexing は運用スクリプト） (3) `scripts/lib/index-triage-groups.ts` から削除した2本を消す（INDEX-TRIAGE を作り直すとき） (4) short-trip の「21日無料」の表現と古い料金（S-18）
 - 12/19：`/china/net-guide`（PR #350）の7日判定。インデックスされたか、「中国 ネット環境」「中国 使えないアプリ」「中国 LINE 使えない」などの表示、CTA（トリファ上部、かべネコ中盤・下部）の表示→クリック（`KPI.md`）
 - net-guide の続き：(1) 「中国の+86の番号は要らない（日本の番号でよい）」の出典を、WeChat・Alipayの公式で確かめる（WeChatヘルプの画面には書かれていない） (2) `/china/banking-access`（INDEX-TRIAGE で「残して強化」）へのリンクを支払いの節から戻すか決める (3) 価値レビューの任意の提案：回線ごとの経路図（自作の図） (4) 本文は6,973字で警告の7,000字の手前。足すときはどこかを削る
 - 12/18：`/compare/airalo-vs-trifa`（PR #344）の7日判定。インデックスされたか、「airalo トリファ」系の表示、CTA（トリファ3か所）の表示→クリック（`KPI.md`）
