@@ -36,5 +36,6 @@ jobs:
             echo "No coverage changes to commit"
           else
             git commit -m "coverage: weekly snapshot ${DATE}"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
