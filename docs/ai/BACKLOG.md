@@ -11,6 +11,7 @@
 | D-4 | P3 | lint エラー3件（setState in effect等）・警告7件 | 低 | 低 | 低 | 低 | 高 | 未 |
 | D-5 | P3 | `tsx` が devDependencies に無く、CIが毎回 npx で取得 | 低 | 低 | 低 | 低 | 高 | 未 |
 | D-6 | P3 | seo-analysis ワークフローが GITHUB_TOKEN で main に直接push | 低 | 中 | 低 | 中 | 中 | 未 |
+| D-7 | P1 | 週次インデックス確認（coverage-check.yml）が12/7に失敗：URL検査は完了したが、結果のpushがほかの更新と重なって拒否され、12/7のファイルが残らなかった。push前に `git pull --rebase` を入れる（botの設定なのでオーナー確認、12/13週次で依頼） | 中 | 低 | 高 | 低 | 高 | 未（オーナー確認待ち） |
 
 ## SEO
 | ID | 優先 | 課題 | インパクト | 工数 | 緊急度 | リスク | 確度 | Issue/PR |
