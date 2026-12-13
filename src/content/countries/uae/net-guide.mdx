@@ -1,7 +1,7 @@
 ---
-title: UAE/ドバイのネット環境完全ガイド【2026年】VoIP規制と対策
+title: UAE・ドバイのネット環境ガイド【2026年】通話の決まり・eSIM料金・VPNの注意
 description: >-
-  UAEではLINE通話・WhatsApp通話・FaceTimeなどVoIP通話が規制されています。テキストは利用可能。VPN・eSIMでの対策を旅行者・出張者・駐在員別に解説します。
+  UAE（ドバイ）では許可のない通話アプリの利用は違法の可能性があると規制当局が案内。日本と連絡する方法、eSIM料金（トリファ・du）、VPNの注意を公式情報で整理。
 category: country
 country: uae
 tags:
@@ -9,153 +9,176 @@ tags:
   - ドバイ
   - ネット環境
   - VoIP
-  - 規制
-  - VPN
   - eSIM
+  - VPN
 publishedAt: '2026-03-22'
-updatedAt: '2026-12-04'
+updatedAt: '2026-12-13'
 author: Kaigai Digital 編集部
 relatedSlugs:
-  - compare/best-vpn
   - compare/best-esim
-  - uae/whatsapp-line
+  - uae/esim-chiebukuro
+  - guide/hotel-wifi-safety
   - guide/expat-checklist
 affiliateServices:
+  - trifa
   - nordvpn
   - surfshark
-  - trifa
 faq:
-  - question: UAEでLINEやWhatsAppのテキストメッセージは使えますか？
+  - question: UAEでLINEやWhatsAppのメッセージは使えますか？
     answer: >-
-      はい。UAEで規制されているのはVoIP通話（音声通話・ビデオ通話）のみです。LINE・WhatsAppのテキストメッセージ、写真・動画の送受信はそのまま利用できます。
-  - question: UAEでVPNを使うのは違法ですか？
+      UAEの規制当局TDRAが規制の対象として案内しているのは、インターネットを使った音声通話・ビデオ通話（VoIP）です。テキストや写真のやりとりは、この通話の規制の対象としては書かれていません。日本の家族との連絡は、メッセージを中心に考えておくと安心です（TDRAのFAQ、2026年12月13日確認）。
+  - question: VPNを使えばUAEでLINE通話できますか？
     answer: >-
-      UAE法ではVPN自体は違法ではないが、VPNを使って違法行為を行うことは処罰対象となります。VoIP規制の回避は法的にグレーゾーンであるため、利用は自己責任で行ってください。
-  - question: ドバイでFaceTimeは使えますか？
+      当サイトはおすすめしません。TDRAのFAQは、許可や承認のない通話サービスを使うことは違法の可能性が高いとし、使わないよう求めています。また連邦法令2021年第34号の第10条は、他人のアドレスなどでIPアドレスを偽り、犯罪を行う・発覚を防ぐ目的の行為に、禁錮と50万〜200万ディルハムの罰金（またはいずれか）を定めています。
+  - question: UAEでVPNを使うこと自体は違法ですか？
     answer: >-
-      FaceTimeはUAE全土でブロックされています。Apple端末でもFaceTimeの利用はできません。VPNを経由すれば通話できる場合がありますが、法的リスクを理解した上で判断してください。
-  - question: UAEで日本の家族とビデオ通話する方法はありますか？
+      TDRAは2016年の声明で、企業や銀行が社内ネットワークにつなぐためにVPNを使うことを妨げる規制はなく、法律が対象にするのはサービスを悪用する人だと説明しています。ホテルのWi-Fiで通信を守る使い方と、許可のない通話をつなぐ使い方は分けて考えてください（声明は当時の名称TRAで出たもの）。
+  - question: ドバイでWeb会議（Teams・Zoom）は使えますか？
     answer: >-
-      UAE公認アプリのBOTIMやToTokを使う方法があります。ただし日本側にもアプリのインストールが必要です。VPN経由でLINEやWhatsAppのビデオ通話を使う方法もありますが、法的にはグレーゾーンです。
+      TDRAは2020年3月、Microsoft Teams・Skype for Business・Zoom・Google Hangouts Meet・Cisco Webex・BlueJeans・Slackなどを、例外として追って通知があるまでUAEの全ネットワークで使えるようにしたと発表しています（遠隔学習の支援として）。今も続いているかの新しい発表は見つかっていません。仕事の会議は、まずこれらのアプリで調整するとよいでしょう。
+  - question: ドバイの空港で無料のSIMはもらえますか？
+    answer: >-
+      通信会社duの公式ページは、入国審査を終えた旅行者が無料の旅行者eSIM（10GB・24時間有効）を受け取れると案内しています。18歳以上で有効な訪問ビザがあること、パスポート1冊につき2枚までなどの条件があります（2026年12月13日確認）。
 seo:
   canonical: ''
   noindex: false
 ---
 
-## UAEではVoIP通話がブロック。テキストは使える
+## 結論：出発前の準備は3つ（通話の代わり・eSIM・VPNの使い道）
 
-**UAEのネット規制はVoIP（インターネット電話）に特化している。**
+**UAE（ドバイ・アブダビ）で気をつけるのは、ネットそのものより「通話」だ。** 規制当局TDRAは、許可や承認のない通話アプリ（VoIP）を使うことは違法の可能性が高いとし、使わないよう求めている。
 
-LINE通話、WhatsApp通話、FaceTime、Skypeの音声・ビデオ通話がすべてブロック対象だ。一方、テキストメッセージや画像の送受信は問題なく使える。中国のようにGoogle・SNSが丸ごと遮断されるわけではない。
+出発前にやることは次の3つ。
 
-この記事ではUAE（ドバイ・アブダビ）渡航者向けのネット環境ハブとして、**VoIP規制の具体範囲・都市別の通信状況・VPNの合法性・eSIMとSIMの選び方・駐在員向けの準備**までまとめている。詳細は各セクションのリンク先で深掘りできる。
+1. **日本の家族・会社との連絡手段を決めておく。** メッセージ中心にし、仕事の会議はTDRAが認めたTeams・Zoomなどで
+2. **データ通信はeSIMで用意する。** トリファなら日本で設定でき、7日間3GBで1,960円（2026年12月13日確認）
+3. **VPNは通話のためではなく、ホテルのWi-Fi対策や会社のネットワーク用と考える**
 
-<CTA service="nordvpn" placement="top" />
+この記事は、TDRA・UAEの法令・通信会社du・トリファ・在ドバイ日本国総領事館などの公式情報を編集部で整理したものだ（2026年12月13日確認）。**編集部が現地で通話やネットを試した結果ではない。**
 
-## UAEで使えないサービス・使えるサービス一覧
+<CTA service="trifa" placement="top" text="トリファのUAEプランの料金を見る" />
 
-<!-- SAT:{"countryName":"UAE","entries":[{"category":"メッセージ（テキスト）","services":"LINE、WhatsApp、Telegram","status":"available","statusLabel":"利用可能"},{"category":"音声・ビデオ通話","services":"LINE通話、WhatsApp通話、FaceTime、Skype","status":"blocked","statusLabel":"規制"},{"category":"検索","services":"Google、Yahoo!","status":"available","statusLabel":"利用可能"},{"category":"SNS","services":"Instagram、X、Facebook","status":"available","statusLabel":"利用可能"},{"category":"動画","services":"YouTube、Netflix","status":"available","statusLabel":"利用可能"},{"category":"動画（日本の配信）","services":"TVer","status":"blocked","statusLabel":"海外では視聴不可（公式）"},{"category":"日本の作品（条件つき）","services":"ABEMA","status":"limited","statusLabel":"国・番組による（VPNは推奨外）"},{"category":"地図","services":"Googleマップ","status":"available","statusLabel":"利用可能"},{"category":"メール","services":"Gmail","status":"available","statusLabel":"利用可能"},{"category":"ビジネス","services":"Zoom、Teams","status":"available","statusLabel":"利用可能"},{"category":"VoIP全般","services":"Discord通話、Viber通話","status":"blocked","statusLabel":"規制"}]} -->
+## UAEで使えるもの・注意が要るもの
 
-規制の対象はあくまでVoIP通話のみ。SNS・検索・メール・地図は制限なく使える。ドバイ出張で困るのは「日本への電話」だけ、というケースが多い。
+<!-- SAT:{"countryName":"UAE","entries":[{"category":"メッセージ","services":"LINE、WhatsAppのテキスト・写真","status":"available","statusLabel":"TDRAの通話（VoIP）規制の対象として記載なし"},{"category":"音声・ビデオ通話","services":"LINE通話、WhatsApp通話、FaceTimeなど","status":"blocked","statusLabel":"TDRAの許可・承認がなければ使わない"},{"category":"Web会議","services":"Teams、Zoom、Google Meet、Webex、Slack","status":"available","statusLabel":"TDRAが2020年に例外として許可"},{"category":"検索・地図・メール","services":"Google、Googleマップ、Gmail","status":"available","statusLabel":"通話の規制の対象外（現地では未確認）"},{"category":"SNS・動画","services":"Instagram、X、YouTube","status":"available","statusLabel":"通話の規制の対象外（現地では未確認）"},{"category":"動画（日本の配信）","services":"TVer","status":"blocked","statusLabel":"海外では視聴不可（公式）"}]} -->
 
-## なぜVoIPが規制されているのか
+- 通話の扱いは[TDRAのFAQ](https://tdra.gov.ae/en/FAQs)、Web会議は[TDRAの2020年3月30日の発表](https://tdra.gov.ae/en/media/tdra-statements/additional-apps-for-distance-learning)による（2026年12月13日確認）
+- TVerは日本国内限定で、VPN経由の視聴もサポート外（[TVer ヘルプ](https://help.tver.jp/hc/ja/articles/5106803908633)）
 
-UAEの通信事業者du・Etisalat（e&）は国営だ。VoIP通話は通信事業者の音声通話収入を奪うため、政府方針でブロックされている。代替としてBOTIM、ToTokなどUAE公認アプリが提供されているが、日本の家族や同僚は使っていないのが実情だ。
+## 通話の決まり：TDRAの公式の説明
 
-## 都市別のネット事情（ドバイ・アブダビ・シャルジャ）
+TDRAのFAQ（2026年12月13日確認）は、ネットを使った通話について次のように説明している。
 
-### ドバイ（商業中心・日本人観光客の主要渡航先）
+| FAQの問い | TDRAの答え（要約） |
+|---|---|
+| VoIPは何として扱う？ | 通信サービス。提供には免許か適用除外が要る |
+| 誰が提供できる？ | 免許を持つ通信会社、その会社と組む事業者、TDRAが承認した事業者 |
+| Skypeのような他社の通話は？ | この方針の対象。許可・承認がなければ、通話に使うのは違法 |
+| 使った利用者に責任はある？ | 免許のない通話サービスを、定額のネット接続などに載せて使うと、刑事上の違反になりうる |
+| 買ったソフトがUAEで動くなら使ってよい？ | 許可・承認がなければ違法の可能性が高く、使わないよう求める |
+| 通話サービスのサイトが開けないのは？ | 通信会社は、許可のない通話サービスを含む一部の内容をブロックする義務がある |
 
-ドバイ・マリーナ、ダウンタウン（ブルジュ・ハリファ周辺）、パーム・ジュメイラ、JBR等の観光・商業地帯は5Gのカバレッジが広く、通信品質は世界でもトップクラス。モール（ドバイモール・モール・オブ・ジ・エミレーツ）では無料Wi-Fiも充実している。ビジネス利用でも通信は快適だ。
+FAQは、承認した通話アプリの最新の一覧へのリンクを載せている。ただし当サイトは、その一覧の中身を確かめられていない。2020年にTDRAが発表した例外（Teams・Zoomなど）に、LINE・WhatsApp・FaceTimeの通話は入っていない。**日本との通話を、これらのアプリに頼る計画は立てないほうがよい。**
 
-### アブダビ（首都・ビジネス拠点）
+## 日本と連絡を取る方法
 
-アブダビ市街地・ヤス島・サディヤート島も通信インフラは整備されている。官公庁が集中するため通信の安定性は特に高い。出張者の業務利用には問題なし。
+| 方法 | 日本側に必要なもの | 向く場面 |
+|---|---|---|
+| LINE・WhatsAppのメッセージ | いつものアプリ | 家族・友人との日常の連絡 |
+| Teams・Zoom・Google Meetなど | 同じサービスのアカウントやアプリ | 会社の会議、家族とのビデオ通話 |
+| 日本の携帯の国際ローミングで電話 | 普通の電話番号 | 急ぎの電話、銀行・カード会社への連絡 |
 
-### シャルジャ・ラスアルハイマ
+- ローミングの対象国と料金は携帯会社ごとに違う。出発前に各社の公式ページで確かめよう
+- トリファのeSIMは電話番号がつかないデータ専用だ（[トリファ公式](https://www.trifa.co/ja/web/countries/ARE)）。電話は日本のSIMのローミングで行う
 
-シャルジャはドバイからの通勤圏として発展しており、中心部の通信は良好。北部のラスアルハイマは観光地（ジャバル・ジャイスなど）で電波が弱くなる地点がある。山岳ドライブの際はオフラインマップを併用したい。
+日本の番号を残す方法は[海外で日本の電話番号を維持する方法](/compare/best-sim-number)にまとめている。
 
-### 砂漠サファリ・離島ツアー
+## VPNは通話のためには使わない
 
-砂漠サファリ、ムサンダム半島のクルーズなどではエリア外になることが多い。ツアー参加の際はVPNがあっても通信そのものが届かない状況を想定して準備を。
+**VPNで日本のサーバーにつなぎ、LINE通話をつなぐ方法を、当サイトはおすすめしない。** 理由は2つある。
 
-## VPNでVoIP規制を回避する方法
+- TDRAのFAQは、許可・承認のない通話サービスを使うことを「違法の可能性が高い」としている
+- 連邦法令2021年第34号の第10条は、IPアドレスを偽って犯罪を行う・発覚を防ぐ行為を罰する。罰則は有期の禁錮と50万〜200万ディルハムの罰金（またはいずれか）だ（[UAE法令ポータル](https://uaelegislation.gov.ae/en/legislations/1526/download)）。VPNでの通話がこの条文に当たるかは、公式には示されていない
 
-VPNを使えばLINE通話やWhatsApp通話が使える場合がある。VPNで日本サーバーに接続し、VoIP通信を暗号化してブロックを回避する仕組みだ。
+VPNそのものについては、TDRA（当時はTRA）が2016年7月31日に声明を出している（[TDRAの声明](https://tdra.gov.ae/en/media/press-release/2016/telecommunications-regulatory-authority-issues-statement-on-the-use-of-vpn-to-cl)）。企業や銀行が社内ネットワークにつなぐVPNを妨げる規制はなく、法律が対象にするのはサービスを悪用する人だという。
 
-ただし**UAEでのVPN利用は法的にグレーゾーン**だ。VPN自体は合法だが、規制コンテンツへのアクセスに使用した場合は罰則の対象となりうる。利用は自己責任で判断してほしい。
+そのうえでVPNが役立つのは、次のような場面だ。
 
-UAEで実績のあるVPNは以下の通り。
+- **ホテル・空港・モールのフリーWi-Fiで通信を守る。** つなぐ順番は[ホテル・空港のフリーWi-Fiの安全な使い方](/guide/hotel-wifi-safety)にまとめた
+- **出張で会社の社内システムにつなぐ。** 会社が指定するVPNがあれば、それを使う
 
-- **NordVPN** — 世界最大手。UAE含む中東での接続実績が豊富。30日間返金保証
-- **Surfshark** — 月額$1.99から。デバイス無制限でコスパに優れる
+個人でVPNを用意するなら、主な2社の料金は次のとおり（各社の料金ページ、2026年12月13日確認）。
 
-VPNの詳しい比較は[おすすめVPN比較ランキング](/compare/best-vpn)を参照してほしい。WhatsApp・LINEの通話事情は[UAEでWhatsApp・LINE通話を使う方法](/uae/whatsapp-line)、[UAEのLINE通話知恵袋まとめ](/uae/line-call-chiebukuro)の両方でさらに詳しく解説している。
+| サービス | 2年プランの月額 | 最初の支払い | 返金保証 | 同時に使える台数 |
+|---|---|---|---|---|
+| NordVPN | 月$2.99（Basic） | 27か月で$80.73 | 30日間 | 10台 |
+| Surfshark | 月$2.09（Starter） | 27か月で$56.43 | 30日間 | 無制限 |
 
-<CTA service="surfshark" placement="middle" />
+違いは[海外で使うVPNの料金比較](/compare/best-vpn)にまとめている。
 
-## UAEでのeSIMの選び方
+<CTA service="nordvpn" placement="middle" text="NordVPNの料金と30日間返金保証を見る" />
 
-UAEでのモバイルデータ通信はeSIMが最も手軽だ。
+## eSIMとSIMの料金【日数別】
 
-### グローバルeSIM（トリファ）
+UAEでのデータ通信は、日本で設定しておけるeSIMか、現地の通信会社のSIMで用意する。
 
-- アプリから即時購入・設定が完了する
-- 短期旅行ならトリファが最も手軽
-- UAEプランは1GBから選べる
+| 選び方 | 料金（2026年12月13日確認） | 条件・特徴 |
+|---|---|---|
+| トリファ 3日間 | 1GB 790円／3GB 1,760円／無制限 2,970円 | 日本で購入・設定できる。回線はdu |
+| トリファ 7日間 | 3GB 1,960円／10GB 3,820円／無制限 5,990円 | テザリング可、電話番号なし |
+| トリファ 14日間 | 3GB 2,310円／20GB 4,680円／無制限 11,190円 | 購入日から3か月以内に使い始める |
+| du 無料の旅行者eSIM | 0円（10GB・24時間） | 入国審査のあと受け取る。18歳以上・有効な訪問ビザ |
+| du 有料の旅行者プラン | 49ディルハム〜（VAT込み） | データと通話分（Flexi minutes）つき |
 
-### ローカルキャリアeSIM
+- トリファの3GB（3日）・10GB（7日）・20GB（14日）は割引表示中の料金。通常は2,200円・5,090円・6,690円と表示されていた
+- duの無料eSIMは、パスポート1冊につき2枚まで（店頭のSIMを含む）。回線（SIM）の有効期間は30日で、パスポートとビザを持って店舗に行けば30日延長できる（[du 旅行者eSIM](https://shop.du.ae/en/personal/prepaid/du-tourist-prepaid-plans)）
+- duの無料分は24時間で終わる。2日目以降は有料プランを足すか、トリファなど別のeSIMを使う
 
-UAEの主要キャリアもeSIMに対応している。
+![トリファ公式サイトのUAE 7日間プランの料金画面](/images/articles/uae/trifa-uae-7days-2026-12-13.webp)
 
-| キャリア | 特徴 | おすすめの人 |
-|---------|------|------------|
-| du | 観光客向けプランが充実 | 短期〜中期滞在 |
-| Etisalat（e&） | UAE最大手。カバー範囲が広い | 長期滞在・駐在 |
+*トリファ公式サイトのUAEのプラン（7日間を選んだ画面、2026年12月13日撮影）*
 
-空港到着時にSIMを購入することもできるが、eSIMなら機内で設定を済ませて到着後すぐにネットが使える。eSIMの比較は[海外おすすめeSIM比較ランキング](/compare/best-esim)も参考にしてほしい。UAE・ドバイのeSIMについて知恵袋に寄せられた質問と回答は[UAE eSIMの知恵袋まとめ](/uae/esim-chiebukuro)で紹介している。
+![du公式サイトの旅行者eSIMのページ。無料で10GB、24時間有効と表示](/images/articles/uae/du-free-tourist-esim-2026-12-13.webp)
 
-## 番号維持・海外送金の準備
+*du公式サイトの旅行者eSIMのページ（2026年12月13日撮影）*
 
-UAE駐在や長期滞在の場合は、日本の電話番号維持と送金手段も確保しておこう。
+### 表から分かること
 
-- **日本の電話番号維持** — 格安SIMに乗り換えて月額を抑えるのが定番。[海外で日本の電話番号を維持する方法](/compare/best-sim-number)を参照
-- **海外送金** — UAEから日本への送金はWiseが手数料最安。[海外送金サービス比較](/compare/overseas-remittance)を参照
+- **数日の旅行なら、トリファを日本で入れておくと到着してすぐ使える。** duは無料eSIMを入国審査のあとに受け取ると案内している。到着直後の機内や入国審査の列では使えないと考えておこう
+- **到着した日だけ大量に使うなら、duの無料eSIMが合う。** ただし24時間で終わる
+- **1週間を超える滞在で動画も見るなら、無制限プランか、duの有料プランを比べる**
 
-## 旅行者・出張者・駐在員別のポイント
+ほかのeSIM会社との比較は[海外おすすめeSIM比較](/compare/best-esim)に、UAEのeSIMのよくある質問は[UAE eSIMの知恵袋まとめ](/uae/esim-chiebukuro)にまとめている。
 
-### 旅行者（1〜2週間）
+## SNSへの投稿にも注意
 
-eSIMを1枚入れておけば十分だ。VoIP通話が使えなくてもテキストで連絡は取れる。日本への電話が必要なら国際通話プランか、VPN経由でLINE通話を使う手がある。
+在ドバイ日本国総領事館は2024年10月3日、UAEに滞在する人に注意を呼びかけた（[在ドバイ日本国総領事館の注意喚起](https://www.dubai.uae.emb-japan.go.jp/files/100733804.pdf)）。事実と異なる投稿は処罰の対象になりうる。事実に基づく内容でも、他人を誹謗中傷する投稿は処罰されうるという。同じ資料は、ウェブ広告から不正なソフトを入れてしまう被害にも注意を促している。
 
-### 出張者（数日〜1ヶ月）
+## 滞在の長さ別の準備
 
-eSIM＋VPNの組み合わせを推奨する。Zoom・Teamsは規制対象外なので仕事のWeb会議は問題ない。日本の拠点とLINE通話をする場合はVPNが必要になる。渡航前の準備は[海外赴任デジタル準備チェックリスト](/guide/expat-checklist)で確認しよう。
+| 滞在 | データ通信 | 日本との連絡 | VPN |
+|---|---|---|---|
+| 旅行（数日〜2週間） | トリファを日本で設定。到着日はduの無料eSIMも使える | メッセージ中心。急ぎはローミングの電話 | フリーWi-Fiを使うなら用意 |
+| 出張（数日〜1か月） | トリファの10GB・20GBか無制限 | 会議はTeams・Zoom | 会社が指定するVPNを使う |
+| 駐在（3か月以上） | 現地の通信会社と契約（在住者の手続きは各社で確認） | Teams・Zoomや、通信会社が案内する承認アプリ | 会社の方針に従う |
 
-### 駐在員（3ヶ月以上）
+赴任前の準備全体は[海外赴任デジタル準備チェックリスト](/guide/expat-checklist)、送金の手段は[海外送金サービス比較](/compare/overseas-remittance)を見てほしい。
 
-du・Etisalat（e&）の長期プランに加入するのがコスパ最良だ。VPN・番号維持・海外送金手段をあわせて準備しておこう。BOTIM（UAE公認VoIPアプリ）も導入しておくと、現地在住者との通話に役立つ。
+## 出典（いずれも2026年12月13日確認）
 
-## 渡航前チェックリスト（早見表）
-
-| 項目 | 推奨 | 関連記事 |
-|------|------|---------|
-| eSIM購入 | 短期はトリファ、長期はdu/Etisalat | [UAE eSIM知恵袋](/uae/esim-chiebukuro) |
-| VPN契約 | LINE/WhatsApp通話回避用 | [UAEのLINE通話知恵袋](/uae/line-call-chiebukuro) |
-| 日本の番号維持 | povo・番号保管 | [番号維持の方法](/compare/best-sim-number) |
-| BOTIMインストール | UAE公認VoIPアプリ | [WhatsApp・LINE方法](/uae/whatsapp-line) |
-| クレカ2枚以上 | Visa+Master | [旅行保険の知恵袋](/guide/travel-insurance-credit-card-chiebukuro) |
-| ホテルWi-Fi対策 | VPNで暗号化推奨 | [ホテルWi-Fiの安全な使い方](/guide/hotel-wifi-safety) |
+- [TDRA FAQ](https://tdra.gov.ae/en/FAQs)、[TDRA「遠隔学習のための追加アプリ」（2020年3月30日）](https://tdra.gov.ae/en/media/tdra-statements/additional-apps-for-distance-learning)、[TDRA VPNに関する声明（2016年7月31日）](https://tdra.gov.ae/en/media/press-release/2016/telecommunications-regulatory-authority-issues-statement-on-the-use-of-vpn-to-cl)
+- [連邦法令2021年第34号（デマ・サイバー犯罪対策）](https://uaelegislation.gov.ae/en/legislations/1526/download)
+- [トリファ UAEのプラン](https://www.trifa.co/ja/web/countries/ARE)、[du 旅行者eSIM](https://shop.du.ae/en/personal/prepaid/du-tourist-prepaid-plans)
+- [NordVPN料金ページ](https://nordvpn.com/pricing/)、[Surfshark料金ページ](https://surfshark.com/pricing)
+- [在ドバイ日本国総領事館の注意喚起（2024年10月3日）](https://www.dubai.uae.emb-japan.go.jp/files/100733804.pdf)
 
 ## まとめ
 
-- UAEで規制されているのはVoIP通話のみ。テキスト・SNS・検索は自由に使える
-- VPNでLINE通話やWhatsApp通話を回避できるが、法的にグレーゾーン
-- eSIMは短期ならトリファ、長期ならdu・Etisalat（e&）がおすすめ
-- 駐在の場合は番号維持・送金手段も忘れずに
-- 観光客はGrab/BOTIM/Googleマップだけ入れておけばドバイ観光は快適
+- UAEで気をつけるのは通話。許可のない通話アプリは使わず、メッセージとTeams・Zoomなどで連絡する
+- VPNは通話をつなぐためではなく、フリーWi-Fi対策や会社のネットワーク用
+- データ通信はトリファを日本で設定しておくのが手軽。到着日はduの無料eSIM（10GB・24時間）も使える
+- 料金や決まりは変わることがある。出発前に公式ページを確かめよう
 
-<CTA service="nordvpn" placement="bottom" />
+<CTA service="trifa" placement="bottom" text="トリファでUAEのeSIMを用意する" />
 
-※VPNの利用は渡航先の法律に従い、ご自身の責任で行ってください。当サイトは特定の国でのVPN利用を推奨するものではありません。UAEではVPNを用いた違法コンテンツへのアクセスが処罰対象となる場合があります。
+※VPNの利用は渡航先の法律に従い、ご自身の責任で行ってください。当サイトは、UAEで許可のない通話サービスを使う目的でのVPN利用をおすすめしません。
