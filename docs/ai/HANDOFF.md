@@ -18,8 +18,10 @@
 - 12/12 オーナー決定「インデックス後に統合」「Ok」：`/china/google-chiebukuro`・`/china/map-apps`・`/china/instagram-twitter-vpn`・`/china/youtube-chiebukuro` は、`/china/net-guide` がインデックスされたのを確かめてから net-guide へ301で統合する（承認済み。実行はインデックス確認後）。`/china/vpn-chiebukuro`・`/china/vpn-free-trial`（→ vpn-comparison へ301）と `/china/chatgpt-vpn`（noindex）は PR #353 で実施済み
 - 検証用に作った一時ブランチ2本の削除（`test/vercel-ignore-verify`、`seo-analysis/ignore-verify-tmp`）。この作業環境からはブランチ削除が許可されないため、GitHubの画面から削除する
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
+- ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/uae/esim-chiebukuro`（PR #368、12/13夕の全面書き直し。11/30は「送信して登録されました」）、あわせてリンク文を直した `/compare/best-vpn`・`/compare/best-esim`。無人の作業のため送っていない。通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/uae/line-call-chiebukuro`（PR #365、12/13昼の全面書き直し）、あわせて1文を足した `/uae/net-guide`。無人の作業のため送っていない。11/30は「検出 - インデックス未登録」。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/uae/net-guide`（PR #362、12/13朝の全面書き直し）。無人の作業のため送っていない。直近28日はGSCに表示なし。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/hotel-wifi-safety`（PR #359、12/12夕の全面書き直し）。無人の作業のため送っていない。11/30のカバレッジは未認識。サイトマップと通常のクロールに任せる
@@ -52,6 +54,7 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-13）
+- 夕：PR #368（Issue #367、S-37・S-24）：`/uae/esim-chiebukuro` を公式情報で全面書き直し（トリファ・du・e&を必要なデータ量でそろえた日数別の表と無制限の表、AEDは12/11のTTSで円換算、ahamo・楽天、公式画面2枚）。旧版の「VPNで通話」と出典のない声・料金を削除。best-vpn のUAEのリンクを line-call に差し替え、関連3記事のリンク文を新タイトルに。マージ直後の本番デプロイはVercel側で失敗し、記録のPRのマージで再ビルド（結果は WORKLOG と日次レポート）。7日判定はなし。`/china/net-guide` のインデックスはまだ確かめられず、統合4本は待つ
 - 昼：PR #365（Issue #364、S-37）：`/uae/line-call-chiebukuro` をTDRAの立場で全面書き直し（機能ごとの表、ドコモの通話料の表と画面1枚、ロコタビ32件の集計、承認アプリは12/13に一覧が開けず載せない）。net-guide から line-call へのリンクを戻した。本番確認・ブログ村ping成功。`/china/net-guide` のインデックスはまだ確かめられず、統合4本は待つ
 - 朝：PR #362（Issue #361、S-17・S-18）：`/uae/net-guide` を公式情報で全面書き直し（TDRAのFAQ・2020年の例外・2016年のVPN声明、連邦法令2021年第34号 第10条、トリファ・duの料金、VPN2社の料金、総領事館のSNS注意、画像2枚）。旧版の「VPNでLINE通話」を削除。本番確認・ブログ村ping成功
 - paypay-overseas の7日判定：続ける。最新データ（11/12〜12/9）は書き直し後3日分しかないので、12/16以降に再判定
@@ -135,8 +138,9 @@
 ## 次にやること（優先順）
 - 12/16以降：`/guide/paypay-overseas` の再判定（書き直し後7日分以上の日次データで、表示・「paypay 使える国」の順位・CTAクリックを判定前の値と比べる。`KPI.md`）
 - 12/20：`/uae/net-guide`（PR #362）の7日判定。インデックスと新しい内容のクロール、表示、CTA（トリファ上下・NordVPN中）の表示とクリック（`KPI.md`）
+- 12/20：`/uae/esim-chiebukuro`（PR #368）の7日判定。基準：11/30「送信して登録されました」（前回クロール9/26）、12/2のデータで表示2〜5。新しい内容がクロールされたか、表示・「ドバイ eSIM」系の順位、トリファCTA3つの表示とクリック（`KPI.md`）
 - 12/20：`/uae/line-call-chiebukuro`（PR #365）の7日判定。基準：11/30「検出 - インデックス未登録」、GSC表示なし。インデックスされたか、表示、トリファCTA3つの表示とクリック（`KPI.md`）
-- S-37の残り：(1) ヘッダーのUAEメニュー（`src/components/Header.tsx`）と `/compare/best-vpn` の165行目、`/uae/esim-chiebukuro`（本文とrelatedSlugs）が、VPNで通話という説明つきで `/uae/whatsapp-line` にリンクしている。line-call か net-guide に差し替える（ヘッダーはサイト全体のデザインに当たらないか確かめてから） (2) esim-chiebukuro の net-guide へのリンク文（旧タイトル）とトリファ料金 (3) net-guide のVPNの節を短くする（価値レビューの提案）
+- S-37の残り：(1) ヘッダーのUAEメニューはオーナー確認待ち（上の「オーナー承認待ち」） (2) `/uae/net-guide` のeSIM料金の節が esim-chiebukuro と重なるので、要点と esim-chiebukuro へのリンクに縮める（12/13夕のSEOレビュー）。あわせてVPNの節を短くする (3) TDRAのFAQの「使わないよう求めている」という言い方が、12/13夕のファクトチェックでは読めた範囲（8割強）に見つからなかった。net-guide・line-call の同じ表現をFAQ全文で確かめ、無ければ「違法の可能性が高いとしている」に弱める（S-38）
 - サイト全体の28日の表示・クリックが減っている（12/12のレポート：表示1,278・クリック25、前の期間 2,078・60）。12/14の7日判定（best-vpn ほか）とあわせて、どのページで減ったかを見る
 - 12/19：`/guide/hotel-wifi-safety`（PR #359）の7日判定。インデックスされたか（基準：11/30 未認識、GSC表示なし）、「ホテル wifi 危険」系の表示、CTA（NordVPN上部・下部、Surfshark中盤）。続き：S-35（nordvpn-setup の Step 4 の食い違い）、S-36（追記候補）
 - 12/19：`/china/short-trip`（PR #356）の7日判定。インデックスされたか（基準：INDEX-TRIAGE で未登録・表示5）、「中国 出張 ネット」系の表示、CTA（トリファ上部・下部、かべネコ中盤）の表示→クリック（`KPI.md`）
