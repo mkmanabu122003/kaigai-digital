@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-13 朝 時点、09:30 更新）
+# 引き継ぎ（2026-12-13 週次振り返り 時点、20:40 更新）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -18,6 +18,7 @@
 - 12/12 オーナー決定「インデックス後に統合」「Ok」：`/china/google-chiebukuro`・`/china/map-apps`・`/china/instagram-twitter-vpn`・`/china/youtube-chiebukuro` は、`/china/net-guide` がインデックスされたのを確かめてから net-guide へ301で統合する（承認済み。実行はインデックス確認後）。`/china/vpn-chiebukuro`・`/china/vpn-free-trial`（→ vpn-comparison へ301）と `/china/chatgpt-vpn`（noindex）は PR #353 で実施済み
 - 検証用に作った一時ブランチ2本の削除（`test/vercel-ignore-verify`、`seo-analysis/ignore-verify-tmp`）。この作業環境からはブランチ削除が許可されないため、GitHubの画面から削除する
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
+- 週次インデックス確認のワークフロー（`.github/workflows/coverage-check.yml`）の修正：12/7の実行で、結果のファイルをmainへpushするときにほかの更新と重なって拒否され、12/7のファイルが残らなかった。push前に `git pull --rebase origin main` を入れる案（BACKLOG D-7）。botの設定なのでオーナー確認。12/14 8:00の定期実行でも起きうる
 - ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
@@ -54,6 +55,7 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-13）
+- 週次振り返り（12/7〜12/13）：12/14期日の7日判定5件（#294・#297・#300・#303・#305）は変更後のデータが3日分しかなく「続ける（判定は保留）」、12/17のレポートで再判定。7日判定は変更日＋10日のレポートで行う。サイト全体の28日の表示・クリックは前期比−41%・−59%で、減ったのは登録済みの5ページ（数字は KPI.md「週ごとの推移」）。12/7の週次インデックス確認は保存に失敗していたので、実行ログから結果（18/68）を書き写した
 - 夕：PR #368（Issue #367、S-37・S-24）：`/uae/esim-chiebukuro` を公式情報で全面書き直し（トリファ・du・e&を必要なデータ量でそろえた日数別の表と無制限の表、AEDは12/11のTTSで円換算、ahamo・楽天、公式画面2枚）。旧版の「VPNで通話」と出典のない声・料金を削除。best-vpn のUAEのリンクを line-call に差し替え、関連3記事のリンク文を新タイトルに。マージ直後の本番デプロイはVercel側で失敗し、記録のPRのマージで再ビルド（結果は WORKLOG と日次レポート）。7日判定はなし。`/china/net-guide` のインデックスはまだ確かめられず、統合4本は待つ
 - 昼：PR #365（Issue #364、S-37）：`/uae/line-call-chiebukuro` をTDRAの立場で全面書き直し（機能ごとの表、ドコモの通話料の表と画面1枚、ロコタビ32件の集計、承認アプリは12/13に一覧が開けず載せない）。net-guide から line-call へのリンクを戻した。本番確認・ブログ村ping成功。`/china/net-guide` のインデックスはまだ確かめられず、統合4本は待つ
 - 朝：PR #362（Issue #361、S-17・S-18）：`/uae/net-guide` を公式情報で全面書き直し（TDRAのFAQ・2020年の例外・2016年のVPN声明、連邦法令2021年第34号 第10条、トリファ・duの料金、VPN2社の料金、総領事館のSNS注意、画像2枚）。旧版の「VPNでLINE通話」を削除。本番確認・ブログ村ping成功
@@ -141,7 +143,7 @@
 - 12/20：`/uae/esim-chiebukuro`（PR #368）の7日判定。基準：11/30「送信して登録されました」（前回クロール9/26）、12/2のデータで表示2〜5。新しい内容がクロールされたか、表示・「ドバイ eSIM」系の順位、トリファCTA3つの表示とクリック（`KPI.md`）
 - 12/20：`/uae/line-call-chiebukuro`（PR #365）の7日判定。基準：11/30「検出 - インデックス未登録」、GSC表示なし。インデックスされたか、表示、トリファCTA3つの表示とクリック（`KPI.md`）
 - S-37の残り：(1) ヘッダーのUAEメニューはオーナー確認待ち（上の「オーナー承認待ち」） (2) `/uae/net-guide` のeSIM料金の節が esim-chiebukuro と重なるので、要点と esim-chiebukuro へのリンクに縮める（12/13夕のSEOレビュー）。あわせてVPNの節を短くする (3) TDRAのFAQの「使わないよう求めている」という言い方が、12/13夕のファクトチェックでは読めた範囲（8割強）に見つからなかった。net-guide・line-call の同じ表現をFAQ全文で確かめ、無ければ「違法の可能性が高いとしている」に弱める（S-38）
-- サイト全体の28日の表示・クリックが減っている（12/12のレポート：表示1,278・クリック25、前の期間 2,078・60）。12/14の7日判定（best-vpn ほか）とあわせて、どのページで減ったかを見る
+- 来週の重点（12/13 週次振り返りで決定）：①12/14 8:00の週次インデックス確認が成功したか（`reports/data/coverage/2026-12-14.json` があるか）を朝の作業で確かめ、`/china/net-guide` が登録されていれば承認済みの4本の301統合を出す。失敗していればオーナー判断欄に再掲 ②12/17のレポートで12/7グループを再判定 ③書き直しは、表示が大きく減った登録済みページ（`/china/kabeneko-trouble` と `/guide/kabeneko-review` の「かべネコvpn」の割れ、`/guide/travel-insurance-credit-card-chiebukuro`、`/compare/best-esim`）を、7日判定が終わったものから優先する。表示ゼロの未登録ページの書き直しは1日1本まで
 - 12/19：`/guide/hotel-wifi-safety`（PR #359）の7日判定。インデックスされたか（基準：11/30 未認識、GSC表示なし）、「ホテル wifi 危険」系の表示、CTA（NordVPN上部・下部、Surfshark中盤）。続き：S-35（nordvpn-setup の Step 4 の食い違い）、S-36（追記候補）
 - 12/19：`/china/short-trip`（PR #356）の7日判定。インデックスされたか（基準：INDEX-TRIAGE で未登録・表示5）、「中国 出張 ネット」系の表示、CTA（トリファ上部・下部、かべネコ中盤）の表示→クリック（`KPI.md`）
 - short-trip の持ち越し：(1) タイトルの【2026年】を1月に更新 (2) サイドバーの見出し「おすすめVPN」の下にトリファ（eSIM）が出る（テンプレートの問題、サイト全体デザインに当たるかを確かめてから） (3) `/china/business-trip-chiebukuro` を統合するときは、つながらないときの対処と滞在日数の節を short-trip に移す (4) ビザの一次出典を外交部の公式サイトに差し替える（今は光明網に転載された外交部領事司の通知）
@@ -167,8 +169,7 @@
 - 12/15：`/china/nordvpn-trouble`（PR #314）の7日判定。GSCの表示が出始めるか、CTA（かべネコ上部・中盤）の表示とクリック（`KPI.md`）
 - 12/15：`/taiwan/esim-chiebukuro`（PR #311）の7日判定。上部CTAのクリックと「台湾 esim おすすめ 知恵袋」の順位を見る（`KPI.md`）
 - 12/15：S-19（PR #308、星評価の撤去）の7日判定。`KPI.md` の基準値と比べる
-- 12/14：`/compare/best-vpn`（PR #294）の7日判定
-- 12/14：`/china/kabeneko-vs-nordvpn`（PR #297）と `/china/vpn-comparison`（PR #300）の7日判定
+- 12/17：12/7グループの再判定（`/compare/best-vpn` #294、`/china/kabeneko-vs-nordvpn` #297、`/china/vpn-comparison` #300、8〜20位リフレッシュ #303、`/compare/rakuten-mobile-overseas` #305）。12/17のレポート（12/14まで）で変更前の基準値（`KPI.md`）と比べる。12/13は変更後3日分のデータで「続ける（判定は保留）」
 - S-18 の残り20本（`/china/vpn-free-trial`・`/china/vpn-chiebukuro` が先。直したら vpn-comparison からのリンクを戻す）
 - 12/13：`/guide/paypay-overseas`（PR #291）の7日判定。`KPI.md` の基準値と比べ、続けるか戻すかを判断ログに書く
 0. アフィリエイトCTR施策（12/3、オーナー「ネクストアクションを実施、運用、改善」）：`KPI.md` の「施策と効果測定の基準」の表に従う。測る日が来た施策の数字を取って表に書く（台湾eSIMの内部リンクは12/31に日次SEOレポートの数字で比べる。基準値は12/4に記録済み）。次の一手は R-2（かべネコ不具合記事のCTA）。GA4のページ表示回数はオーナーがいる作業で取る
