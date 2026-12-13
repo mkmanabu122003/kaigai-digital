@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-12 朝 時点、09:50 更新）
+# 引き継ぎ（2026-12-13 朝 時点、09:30 更新）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -20,6 +20,7 @@
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/uae/net-guide`（PR #362、12/13朝の全面書き直し）。無人の作業のため送っていない。直近28日はGSCに表示なし。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/hotel-wifi-safety`（PR #359、12/12夕の全面書き直し）。無人の作業のため送っていない。11/30のカバレッジは未認識。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/china/short-trip`（PR #356、12/12昼の全面書き直し）、あわせて4か所を直した `/china/net-guide`。無人の作業のため送っていない。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/china/vpn-comparison`（PR #353、統合先。12/12朝）。無人の作業のため送っていない。統合元の2本と noindex の chatgpt-vpn には送らない
@@ -48,6 +49,11 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-13）
+- 朝：PR #362（Issue #361、S-17・S-18）：`/uae/net-guide` を公式情報で全面書き直し（TDRAのFAQ・2020年の例外・2016年のVPN声明、連邦法令2021年第34号 第10条、トリファ・duの料金、VPN2社の料金、総領事館のSNS注意、画像2枚）。旧版の「VPNでLINE通話」を削除。本番確認・ブログ村ping成功
+- paypay-overseas の7日判定：続ける。最新データ（11/12〜12/9）は書き直し後3日分しかないので、12/16以降に再判定
+- `/china/net-guide` のインデックス：カバレッジのデータが11/30のままで、無人の作業ではSearch Consoleも開けず確認できない。統合4本は待つ
 
 ## 完了（2026-12-12）
 - 夕：PR #359（Issue #358、S-18・S-24）：`/guide/hotel-wifi-safety` を公式情報で全面書き直し（Wi-Fiの種類ごとの表、総務省の3つのポイントの画像、ログイン画面とVPNの順番のNordVPNヘルプ画像、iPhone・Androidの自動接続の止め方、公式料金の表）。旧料金・出典のない「知恵袋・接続直後の数十秒」の節・「ランキング」のリンク文を削除。本番確認・ブログ村ping成功。net-guide の統合4本は、カバレッジが11/30のままでインデックスを確かめられず見送り
@@ -125,6 +131,10 @@
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
+- 12/16以降：`/guide/paypay-overseas` の再判定（書き直し後7日分以上の日次データで、表示・「paypay 使える国」の順位・CTAクリックを判定前の値と比べる。`KPI.md`）
+- 12/20：`/uae/net-guide`（PR #362）の7日判定。インデックスと新しい内容のクロール、表示、CTA（トリファ上下・NordVPN中）の表示とクリック（`KPI.md`）
+- S-37：`/uae/line-call-chiebukuro` を net-guide と同じ立場（VPNで通話はおすすめしない）に書き直す
+- サイト全体の28日の表示・クリックが減っている（12/12のレポート：表示1,278・クリック25、前の期間 2,078・60）。12/14の7日判定（best-vpn ほか）とあわせて、どのページで減ったかを見る
 - 12/19：`/guide/hotel-wifi-safety`（PR #359）の7日判定。インデックスされたか（基準：11/30 未認識、GSC表示なし）、「ホテル wifi 危険」系の表示、CTA（NordVPN上部・下部、Surfshark中盤）。続き：S-35（nordvpn-setup の Step 4 の食い違い）、S-36（追記候補）
 - 12/19：`/china/short-trip`（PR #356）の7日判定。インデックスされたか（基準：INDEX-TRIAGE で未登録・表示5）、「中国 出張 ネット」系の表示、CTA（トリファ上部・下部、かべネコ中盤）の表示→クリック（`KPI.md`）
 - short-trip の持ち越し：(1) タイトルの【2026年】を1月に更新 (2) サイドバーの見出し「おすすめVPN」の下にトリファ（eSIM）が出る（テンプレートの問題、サイト全体デザインに当たるかを確かめてから） (3) `/china/business-trip-chiebukuro` を統合するときは、つながらないときの対処と滞在日数の節を short-trip に移す (4) ビザの一次出典を外交部の公式サイトに差し替える（今は光明網に転載された外交部領事司の通知）
