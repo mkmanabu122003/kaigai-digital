@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-13 週次振り返り 時点、20:40 更新）
+# 引き継ぎ（2026-12-14 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -22,6 +22,7 @@
 - ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/uae/net-guide`・`https://kaigai-digital.com/uae/esim-chiebukuro`（PR #373、12/14朝。eSIMの節の整理と入国条件の追加）。無人の作業のため送っていない
 - `https://kaigai-digital.com/uae/esim-chiebukuro`（PR #368、12/13夕の全面書き直し。11/30は「送信して登録されました」）、あわせてリンク文を直した `/compare/best-vpn`・`/compare/best-esim`。無人の作業のため送っていない。通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/uae/line-call-chiebukuro`（PR #365、12/13昼の全面書き直し）、あわせて1文を足した `/uae/net-guide`。無人の作業のため送っていない。11/30は「検出 - インデックス未登録」。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/uae/net-guide`（PR #362、12/13朝の全面書き直し）。無人の作業のため送っていない。直近28日はGSCに表示なし。サイトマップと通常のクロールに任せる
@@ -53,6 +54,10 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-14）
+- 朝：PR #373（Issue #372、S-37・S-38）：`/uae/net-guide` のeSIM料金の節を代表3行（トリファ7日・duの無料eSIM・duの有料プラン）の表と要点に縮め、日数別は `/uae/esim-chiebukuro` へ案内（食い合いの解消）。両記事に日本のパスポートでの入国条件を追加。TDRAの言い方はFAQ原文で確認し変更なし。本番確認・ブログ村ping成功。登録リクエストは未送信
+- 朝：週次インデックス確認（`coverage-check.yml`、日曜23:00 UTC）は、09:10の時点でGitHubがまだ実行を始めていない（過去も3〜5時間遅れ）。PR #371 の修正が効いたか、`reports/data/coverage/2026-12-14.json` ができたか、`/china/net-guide` が登録されたかは**昼の回で確かめる**。統合4本はそれまで待つ
 
 ## 完了（2026-12-13）
 - 週次振り返り（12/7〜12/13）：12/14期日の7日判定5件（#294・#297・#300・#303・#305）は変更後のデータが3日分しかなく「続ける（判定は保留）」、12/17のレポートで再判定。7日判定は変更日＋10日のレポートで行う。サイト全体の28日の表示・クリックは前期比−41%・−59%で、減ったのは登録済みの5ページ（数字は KPI.md「週ごとの推移」）。12/7の週次インデックス確認は保存に失敗していたので、実行ログから結果（18/68）を書き写した
