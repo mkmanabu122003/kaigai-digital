@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-15 昼 時点）
+# 引き継ぎ（2026-12-15 夕 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -24,6 +24,7 @@
 - ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- PR #388（12/15夕、中国のVPNの法的な扱いの訂正）：`https://kaigai-digital.com/china/line-vpn`・`/china/net-guide`・`/china/expat-net-chiebukuro`・`/china/vpn-legal-chiebukuro`・`/taiwan/vpn-chiebukuro`。無人の作業のため送っていない
 - `https://kaigai-digital.com/china/vpn-legal-chiebukuro`（PR #385、12/15昼の全面書き直し。12/14のカバレッジは「クロール済み - インデックス未登録」、最終クロール 2026-09-10）。無人の作業のため送っていない
 - `https://kaigai-digital.com/china/expat-net-chiebukuro`（PR #382、12/15朝の全面書き直し。12/14のカバレッジは「クロール済み - インデックス未登録」、最終クロール5/18）、あわせてリンク文を直した `/china/expat-digital-prep`・`/guide/expat-checklist`。無人の作業のため送っていない。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/nordvpn-setup`（PR #379、12/14夕。Step 4 にホテル・空港のログイン画面の公式手順を追加）。無人の作業のため送っていない
@@ -62,6 +63,7 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-15）
+- 夕：PR #388（Issue #387、S-40①②）：`/china/line-vpn` のFAQ・本文、`/china/net-guide`・`/china/expat-net-chiebukuro` の段落、`/taiwan/vpn-chiebukuro` の表と出典を、vpn-legal の結論（国務院の規定 第6条・第14条、警告と15,000元以下の罰金、外国人の処分の公式発表は見つからないが条文に除外はない）にそろえ、読者に判断を返す一文を入れた。vpn-legal のトリファの経路に公式の出典と確認日（12/15）。本番確認・ブログ村ping成功、登録リクエストは未送信。新しく見つけた問題：FAQの回答が初めのHTMLに出ない（BACKLOG S-41）、chatgpt-vpn の見出しの食い違い（S-40④）。次の候補：S-41（部品の変更でデザインに当たるかの判断から）、S-17 韓国の「30分以上並ぶ」、S-22。12/16は streaming-vpn #320・japan-radio #323・nordvpn-setup #326/#379 の7日判定と paypay-overseas の再判定
 - 朝：週次インデックス確認の12/14分は実行・保存できた（PR #371 の修正が効いた）。登録 18／検出-未登録 29／未認識 16／クロール済-未登録 3（計66）。`/china/net-guide` は「検出 - インデックス未登録」（クロールなし）のままで、統合4本は待つ。`/thailand/net-guide` は未認識、かべネコ2記事・travel-insurance・best-esim は登録のまま（7日判定は12/17・12/18）
 - 朝：PR #382（Issue #381、S-2・S-18）：`/china/expat-net-chiebukuro` を公式情報で全面書き直し（eSIMだけで1年過ごす費用の表とトリファ料金表の画像〈`public/images/articles/china/`、12/15撮影〉、北京・重慶市政府の現地SIMの手続き、VPN3社の台数・年額・中国での公式の案内〈NordVPNはWindowsもブロック〉、無料体験の違い、日本の番号と会社のパソコン、赴任前・到着後・帰任時のチェックリスト）。旧版の古い料金（$3.39）と出典のない「知恵袋の声」を削除。expat-digital-prep のリンク文を新しい内容に合わせ、expat-checklist の国別リストからリンク。経営判断エージェントの指摘（太字が閉じず記号が見える1か所）を直してマージ。本番確認・ブログ村ping成功、登録リクエストは未送信。7日判定12/25。見送った任意の改善：ローミング・レンタルWi-Fiの1行、2枚目の画像。新しく見つけた問題：`/china/vpn-legal-chiebukuro` の「個人利用は禁止・罰金」に一次情報がない（BACKLOG S-39）
 
