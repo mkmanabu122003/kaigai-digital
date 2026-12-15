@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-14 夕 時点）
+# 引き継ぎ（2026-12-15 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -18,11 +18,13 @@
 - 12/12 オーナー決定「インデックス後に統合」「Ok」：`/china/google-chiebukuro`・`/china/map-apps`・`/china/instagram-twitter-vpn`・`/china/youtube-chiebukuro` は、`/china/net-guide` がインデックスされたのを確かめてから net-guide へ301で統合する（承認済み。実行はインデックス確認後）。`/china/vpn-chiebukuro`・`/china/vpn-free-trial`（→ vpn-comparison へ301）と `/china/chatgpt-vpn`（noindex）は PR #353 で実施済み
 - 検証用に作った一時ブランチ2本の削除（`test/vercel-ignore-verify`、`seo-analysis/ignore-verify-tmp`）。この作業環境からはブランチ削除が許可されないため、GitHubの画面から削除する
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
-- （済）週次インデックス確認のワークフローの修正（BACKLOG D-7）：12/13 オーナー「修正して」で PR #371 をマージ（push前に `git pull --rebase origin main`）。12/14の定期実行は夕の回（18:10）でもGitHubに作られていない（日次SEO分析の12/14分も未実行）。手動実行はこの作業環境では権限がない（403）。**12/15朝の回で**、実行されたか・`reports/data/coverage/2026-12-14.json` ができたかを確かめる。もし12/14分が実行されないまま終わったら、オーナーに Actions の「Weekly Index Coverage Check」の手動実行（Run workflow）を頼む
+- （済）週次インデックス確認のワークフローの修正（BACKLOG D-7）：12/13 オーナー「修正して」で PR #371 をマージ。12/14分は実行され、`reports/data/coverage/2026-12-14.json` が main に保存された（12/15朝に確認）。手動実行の依頼は不要になった
+- `/china/expat-digital-prep` を `/china/expat-net-chiebukuro` へ301で統合する件（INDEX-TRIAGE）。12/15 PR #382 で統合先の記事を書き直したので、統合元の中身（WeChatの準備など）を取り込むかを含め、オーナーの承認後に別PRで行う
 - タイの統合候補 `/thailand/vpn-chiebukuro`（→ net-guide）と noindex 候補 `/thailand/netflix-vpn`（INDEX-TRIAGE）。12/14 PR #376 でハブからのリンクを外した（ページは残す）。netflix-vpn へのリンクは vpn-chiebukuro からの1本だけになった
 - ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/china/expat-net-chiebukuro`（PR #382、12/15朝の全面書き直し。12/14のカバレッジは「クロール済み - インデックス未登録」、最終クロール5/18）、あわせてリンク文を直した `/china/expat-digital-prep`・`/guide/expat-checklist`。無人の作業のため送っていない。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/nordvpn-setup`（PR #379、12/14夕。Step 4 にホテル・空港のログイン画面の公式手順を追加）。無人の作業のため送っていない
 - `https://kaigai-digital.com/thailand/net-guide`（PR #376、12/14昼の全面書き直し）。無人の作業のため送っていない。11/30は「検出 - インデックス未登録」。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/uae/net-guide`・`https://kaigai-digital.com/uae/esim-chiebukuro`（PR #373、12/14朝。eSIMの節の整理と入国条件の追加）。無人の作業のため送っていない
@@ -57,6 +59,10 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-15）
+- 朝：週次インデックス確認の12/14分は実行・保存できた（PR #371 の修正が効いた）。登録 18／検出-未登録 29／未認識 16／クロール済-未登録 3（計66）。`/china/net-guide` は「検出 - インデックス未登録」（クロールなし）のままで、統合4本は待つ。`/thailand/net-guide` は未認識、かべネコ2記事・travel-insurance・best-esim は登録のまま（7日判定は12/17・12/18）
+- 朝：PR #382（Issue #381、S-2・S-18）：`/china/expat-net-chiebukuro` を公式情報で全面書き直し（eSIMだけで1年過ごす費用の表とトリファ料金表の画像〈`public/images/articles/china/`、12/15撮影〉、北京・重慶市政府の現地SIMの手続き、VPN3社の台数・年額・中国での公式の案内〈NordVPNはWindowsもブロック〉、無料体験の違い、日本の番号と会社のパソコン、赴任前・到着後・帰任時のチェックリスト）。旧版の古い料金（$3.39）と出典のない「知恵袋の声」を削除。expat-digital-prep のリンク文を新しい内容に合わせ、expat-checklist の国別リストからリンク。経営判断エージェントの指摘（太字が閉じず記号が見える1か所）を直してマージ。本番確認・ブログ村ping成功、登録リクエストは未送信。7日判定12/25。見送った任意の改善：ローミング・レンタルWi-Fiの1行、2枚目の画像。新しく見つけた問題：`/china/vpn-legal-chiebukuro` の「個人利用は禁止・罰金」に一次情報がない（BACKLOG S-39）
 
 ## 完了（2026-12-14）
 - 夕：PR #379（Issue #378、S-35）：`/guide/nordvpn-setup` の Step 4 の「海外ではWi-Fiだけの自動接続が使いやすい」を中立の説明に直し、Kill Switchの節の後に「ホテルや空港では、ログインが済むまで自動接続を止める」（NordVPN公式ヘルプ〈キャプティブポータル〉、12/14確認）を追加。`/guide/hotel-wifi-safety` と案内がそろった。本番確認・ブログ村ping成功、登録リクエストは未送信。本文は6,999字（quality-check の7,000字の目安ぎりぎり。次に足すときは削る所を先に決める）。見送った任意の改善：http://example.com の例、つなぎの1文、まとめ・冒頭の表への追記、公式ヘルプの画像の再利用
@@ -185,7 +191,7 @@
 - S-18 の残り20本（`/china/vpn-free-trial`・`/china/vpn-chiebukuro` が先。直したら vpn-comparison からのリンクを戻す）
 - 12/13：`/guide/paypay-overseas`（PR #291）の7日判定。`KPI.md` の基準値と比べ、続けるか戻すかを判断ログに書く
 0. アフィリエイトCTR施策（12/3、オーナー「ネクストアクションを実施、運用、改善」）：`KPI.md` の「施策と効果測定の基準」の表に従う。測る日が来た施策の数字を取って表に書く（台湾eSIMの内部リンクは12/31に日次SEOレポートの数字で比べる。基準値は12/4に記録済み）。次の一手は R-2（かべネコ不具合記事のCTA）。GA4のページ表示回数はオーナーがいる作業で取る
-1. S-2 の実行：再登録4本の残り3本（`/china/short-trip`・`/china/vpn-legal-chiebukuro`・`/china/expat-net-chiebukuro`）→ 統合（トピック単位）→ S-8 を直してから noindex
+1. S-2 の実行：再登録4本の残り1本（`/china/vpn-legal-chiebukuro`、S-39。short-trip は12/12、expat-net-chiebukuro は12/15に完了）→ 統合（トピック単位）→ S-8 を直してから noindex
 2. S-13 は12/8に完了（PR #311）。続きは S-26（net-guide の整理と「中華電信は現金のみ」の確かめ直し）
 2b. Issue #279 の残り：`/korea/netflix-chiebukuro`・`/thailand/netflix-vpn`・`/korea/vpn-chiebukuro`・`/thailand/vpn-chiebukuro`（台湾の3記事と4か国の net-guide は12/4、`/compare/best-vpn` は12/7、`/compare/streaming-vpn` と `/guide/japan-radio-abroad` は12/9で完了）。韓国・タイの net-guide から直接リンクしている streaming-vpn・thailand/netflix-vpn・korea/netflix-chiebukuro が先。続いて S-17（出典のない数字）
 3. S-3 / S-4：低CTR記事のtitle/description改善PR（登録数が22以上になったら主軸にする）
