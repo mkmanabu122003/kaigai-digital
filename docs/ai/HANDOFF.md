@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-15 夕 時点）
+# 引き継ぎ（2026-12-16 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -61,6 +61,12 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-16）
+- 朝：PR #391（Issue #390、S-41）：記事下のFAQ部品を `<details>`／`<summary>` に変え、回答を最初からHTMLに入れた。閉じた状態で始まり、`name` 属性で1つだけ開く。見た目は同じ（古いSafari対策で flex は summary の中の div に）。経営判断エージェントがデザイン変更に当たらないと判断しマージ。本番 `/compare/best-vpn` で開閉・矢印・標準の三角が出ないことを確認。作業環境から本番のHTMLは取得できないので、次にHTMLを取れる回で回答文が入っているかを確かめるとよい。登録リクエストは送っていない（全記事に関わるため個別には送らず、通常のクロールに任せる）
+- 朝：7日判定。paypay-overseas は続ける（クリック・CTRは上がった）。streaming-vpn #320・japan-radio #323・nordvpn-setup #326 は変更日＋10日の12/19に判定（3本とも12/14時点で未登録・表示なし）、nordvpn-setup #379 は12/24。`/china/net-guide` は12/14も「検出 - インデックス未登録」で、統合4本は待つ（次のカバレッジは12/21の分）
+- 新しく分かったこと：FAQのリッチリザルトは2026年5月から検索に出ない（BACKLOG S-42、急がない）
+- 次の候補：S-17 韓国の「30分以上並ぶ」、S-22、週次で決めた重点（表示が減った登録済みページ：かべネコ2記事・travel-insurance・best-esim。7日判定は12/17・12/18なので、その後に手を入れる）
 
 ## 完了（2026-12-15）
 - 夕：PR #388（Issue #387、S-40①②）：`/china/line-vpn` のFAQ・本文、`/china/net-guide`・`/china/expat-net-chiebukuro` の段落、`/taiwan/vpn-chiebukuro` の表と出典を、vpn-legal の結論（国務院の規定 第6条・第14条、警告と15,000元以下の罰金、外国人の処分の公式発表は見つからないが条文に除外はない）にそろえ、読者に判断を返す一文を入れた。vpn-legal のトリファの経路に公式の出典と確認日（12/15）。本番確認・ブログ村ping成功、登録リクエストは未送信。新しく見つけた問題：FAQの回答が初めのHTMLに出ない（BACKLOG S-41）、chatgpt-vpn の見出しの食い違い（S-40④）。次の候補：S-41（部品の変更でデザインに当たるかの判断から）、S-17 韓国の「30分以上並ぶ」、S-22。12/16は streaming-vpn #320・japan-radio #323・nordvpn-setup #326/#379 の7日判定と paypay-overseas の再判定
