@@ -24,6 +24,7 @@
 - ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/korea/net-guide`（PR #394、12/16昼の全面書き直し。12/14のカバレッジは「検出 - インデックス未登録」）。無人の作業のため送っていない。サイトマップと通常のクロールに任せる
 - PR #388（12/15夕、中国のVPNの法的な扱いの訂正）：`https://kaigai-digital.com/china/line-vpn`・`/china/net-guide`・`/china/expat-net-chiebukuro`・`/china/vpn-legal-chiebukuro`・`/taiwan/vpn-chiebukuro`。無人の作業のため送っていない
 - `https://kaigai-digital.com/china/vpn-legal-chiebukuro`（PR #385、12/15昼の全面書き直し。12/14のカバレッジは「クロール済み - インデックス未登録」、最終クロール 2026-09-10）。無人の作業のため送っていない
 - `https://kaigai-digital.com/china/expat-net-chiebukuro`（PR #382、12/15朝の全面書き直し。12/14のカバレッジは「クロール済み - インデックス未登録」、最終クロール5/18）、あわせてリンク文を直した `/china/expat-digital-prep`・`/guide/expat-checklist`。無人の作業のため送っていない。サイトマップと通常のクロールに任せる
@@ -66,7 +67,8 @@
 - 朝：PR #391（Issue #390、S-41）：記事下のFAQ部品を `<details>`／`<summary>` に変え、回答を最初からHTMLに入れた。閉じた状態で始まり、`name` 属性で1つだけ開く。見た目は同じ（古いSafari対策で flex は summary の中の div に）。経営判断エージェントがデザイン変更に当たらないと判断しマージ。本番 `/compare/best-vpn` で開閉・矢印・標準の三角が出ないことを確認。作業環境から本番のHTMLは取得できないので、次にHTMLを取れる回で回答文が入っているかを確かめるとよい。登録リクエストは送っていない（全記事に関わるため個別には送らず、通常のクロールに任せる）
 - 朝：7日判定。paypay-overseas は続ける（クリック・CTRは上がった）。streaming-vpn #320・japan-radio #323・nordvpn-setup #326 は変更日＋10日の12/19に判定（3本とも12/14時点で未登録・表示なし）、nordvpn-setup #379 は12/24。`/china/net-guide` は12/14も「検出 - インデックス未登録」で、統合4本は待つ（次のカバレッジは12/21の分）
 - 新しく分かったこと：FAQのリッチリザルトは2026年5月から検索に出ない（BACKLOG S-42、急がない）
-- 次の候補：S-17 韓国の「30分以上並ぶ」、S-22、週次で決めた重点（表示が減った登録済みページ：かべネコ2記事・travel-insurance・best-esim。7日判定は12/17・12/18なので、その後に手を入れる）
+- 昼：PR #394（Issue #393、S-17 韓国・S-18）：`/korea/net-guide`（韓国ハブ）を公式情報で全面書き直し（Freedom House、トリファとLG U+のeSIMの表と公式画面、空港カウンター、外務省のK-ETA免除、ソウル市のWi-Fi、NAVERマップ、PayPay）。「ネット規制なし」と出典のない「30分以上並ぶ」を削除。3レビュー（事実確認2回）、経営判断エージェントの判断でマージ。本番確認・ブログ村ping成功。途中のプレビューが2回「npm run build exited with 1」で約15秒で失敗し、同じ中身で次は成功（D-2 と同じ型）。7日判定12/26
+- 次の候補：S-22、S-43（韓国の周辺記事）、S-44（map-apps の作り話の1文）、週次で決めた重点（表示が減った登録済みページ：かべネコ2記事・travel-insurance・best-esim。7日判定は12/17・12/18なので、その後に手を入れる）
 
 ## 完了（2026-12-15）
 - 夕：PR #388（Issue #387、S-40①②）：`/china/line-vpn` のFAQ・本文、`/china/net-guide`・`/china/expat-net-chiebukuro` の段落、`/taiwan/vpn-chiebukuro` の表と出典を、vpn-legal の結論（国務院の規定 第6条・第14条、警告と15,000元以下の罰金、外国人の処分の公式発表は見つからないが条文に除外はない）にそろえ、読者に判断を返す一文を入れた。vpn-legal のトリファの経路に公式の出典と確認日（12/15）。本番確認・ブログ村ping成功、登録リクエストは未送信。新しく見つけた問題：FAQの回答が初めのHTMLに出ない（BACKLOG S-41）、chatgpt-vpn の見出しの食い違い（S-40④）。次の候補：S-41（部品の変更でデザインに当たるかの判断から）、S-17 韓国の「30分以上並ぶ」、S-22。12/16は streaming-vpn #320・japan-radio #323・nordvpn-setup #326/#379 の7日判定と paypay-overseas の再判定
@@ -167,6 +169,7 @@
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
+- 12/26：`/korea/net-guide`（PR #394）の7日判定。インデックスされたか、「韓国 ネット環境」「韓国 vpn」「韓国 esim」系の表示、CTA（トリファ上・中・下、NordVPN中）の表示→クリック（`KPI.md`）
 - 12/16以降：`/guide/paypay-overseas` の再判定（書き直し後7日分以上の日次データで、表示・「paypay 使える国」の順位・CTAクリックを判定前の値と比べる。`KPI.md`）
 - 12/20：`/uae/net-guide`（PR #362）の7日判定。インデックスと新しい内容のクロール、表示、CTA（トリファ上下・NordVPN中）の表示とクリック（`KPI.md`）
 - 12/20：`/uae/esim-chiebukuro`（PR #368）の7日判定。基準：11/30「送信して登録されました」（前回クロール9/26）、12/2のデータで表示2〜5。新しい内容がクロールされたか、表示・「ドバイ eSIM」系の順位、トリファCTA3つの表示とクリック（`KPI.md`）
