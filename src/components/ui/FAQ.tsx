@@ -1,7 +1,3 @@
-"use client";
-
-import { useState } from "react";
-
 type FaqItem = {
   question: string;
   answer: string;
@@ -11,32 +7,30 @@ type Props = {
   items: FaqItem[];
 };
 
+// 回答は最初からHTMLに入れ、<details> で閉じた状態にしておく。
+// 構造化データ（FaqJsonLd）と同じ内容がページ上で読めるようにするため（BACKLOG S-41）。
+// name を揃えると、ブラウザが「1つ開くと他が閉じる」動きにしてくれる（以前の useState と同じ動き）。
 export default function FAQ({ items }: Props) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
   return (
     <div className="my-6 space-y-3">
       {items.map((item, i) => (
-        <div
+        <details
           key={i}
-          className="rounded-xl border border-neutral-200 bg-white"
+          name="article-faq"
+          className="group rounded-xl border border-neutral-200 bg-white"
         >
-          <button
-            onClick={() => setOpenIndex(openIndex === i ? null : i)}
-            className="flex w-full items-center justify-between px-5 py-4 text-left"
-          >
+          <summary className="flex w-full list-none items-center justify-between px-5 py-4 text-left [&::-webkit-details-marker]:hidden">
             <span className="flex items-center gap-2 text-sm font-bold text-neutral-900">
               <span className="text-primary-700">Q.</span>
               {item.question}
             </span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className={`h-4 w-4 shrink-0 text-neutral-400 transition-transform ${
-                openIndex === i ? "rotate-180" : ""
-              }`}
+              className="h-4 w-4 shrink-0 text-neutral-400 transition-transform group-open:rotate-180"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
+              aria-hidden="true"
             >
               <path
                 strokeLinecap="round"
@@ -45,16 +39,14 @@ export default function FAQ({ items }: Props) {
                 d="M19 9l-7 7-7-7"
               />
             </svg>
-          </button>
-          {openIndex === i && (
-            <div className="border-t border-neutral-200 px-5 py-4">
-              <p className="flex gap-2 text-sm leading-relaxed text-neutral-700">
-                <span className="font-bold text-accent-500">A.</span>
-                {item.answer}
-              </p>
-            </div>
-          )}
-        </div>
+          </summary>
+          <div className="border-t border-neutral-200 px-5 py-4">
+            <p className="flex gap-2 text-sm leading-relaxed text-neutral-700">
+              <span className="font-bold text-accent-500">A.</span>
+              {item.answer}
+            </p>
+          </div>
+        </details>
       ))}
     </div>
   );
