@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-16 朝 時点）
+# 引き継ぎ（2026-12-16 夕 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -24,6 +24,7 @@
 - ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/korea/sim-chiebukuro`（PR #397、12/16夕の全面書き直し）。あわせてリンク文を直した `/korea/net-guide`・`/compare/best-esim`・`/compare/airalo-vs-trifa`・`/compare/rakuten-mobile-overseas`・`/korea/netflix-chiebukuro`・`/korea/vpn-chiebukuro`。無人の作業のため送っていない
 - `https://kaigai-digital.com/korea/net-guide`（PR #394、12/16昼の全面書き直し。12/14のカバレッジは「検出 - インデックス未登録」）。無人の作業のため送っていない。サイトマップと通常のクロールに任せる
 - PR #388（12/15夕、中国のVPNの法的な扱いの訂正）：`https://kaigai-digital.com/china/line-vpn`・`/china/net-guide`・`/china/expat-net-chiebukuro`・`/china/vpn-legal-chiebukuro`・`/taiwan/vpn-chiebukuro`。無人の作業のため送っていない
 - `https://kaigai-digital.com/china/vpn-legal-chiebukuro`（PR #385、12/15昼の全面書き直し。12/14のカバレッジは「クロール済み - インデックス未登録」、最終クロール 2026-09-10）。無人の作業のため送っていない
@@ -70,6 +71,8 @@
 - 昼：PR #394（Issue #393、S-17 韓国・S-18）：`/korea/net-guide`（韓国ハブ）を公式情報で全面書き直し（Freedom House、トリファとLG U+のeSIMの表と公式画面、空港カウンター、外務省のK-ETA免除、ソウル市のWi-Fi、NAVERマップ、PayPay）。「ネット規制なし」と出典のない「30分以上並ぶ」を削除。3レビュー（事実確認2回）、経営判断エージェントの判断でマージ。本番確認・ブログ村ping成功。途中のプレビューが2回「npm run build exited with 1」で約15秒で失敗し、同じ中身で次は成功（D-2 と同じ型）。7日判定12/26
 - 次の候補：S-22、S-43（韓国の周辺記事）、S-44（map-apps の作り話の1文）、週次で決めた重点（表示が減った登録済みページ：かべネコ2記事・travel-insurance・best-esim。7日判定は12/17・12/18なので、その後に手を入れる）
 
+- 夕：PR #397（Issue #396、S-43①③・S-18）：`/korea/sim-chiebukuro` を公式情報で全面書き直し（トリファ・KT・LG U+の日数別の表、日本の5社のローミング、SMS、仁川空港のKT・LG U+のカウンター、トリファ公式画面1枚、知恵袋の疑問3件）。net-guide のFAQ4を選び方の基準に変えて食い合いを解消し、データ通信の節からリンク。7日判定12/26。残し：LG U+の6日以上の料金（net-guide は7日35,000ウォンを確認済みとしている）、net-guide のLG U+保証金の文がポケットWi-Fiの話かどうか、SKテレコムの料金（公式サイトが読めない）、korea/vpn-chiebukuro の「KT 7日約2,800円」（S-22、統合候補でオーナー判断待ち）
+- 次の候補：S-22、S-44（map-apps の作り話の1文）、週次の重点（かべネコ2記事・travel-insurance・best-esim。7日判定12/17・12/18の後）
 ## 完了（2026-12-15）
 - 夕：PR #388（Issue #387、S-40①②）：`/china/line-vpn` のFAQ・本文、`/china/net-guide`・`/china/expat-net-chiebukuro` の段落、`/taiwan/vpn-chiebukuro` の表と出典を、vpn-legal の結論（国務院の規定 第6条・第14条、警告と15,000元以下の罰金、外国人の処分の公式発表は見つからないが条文に除外はない）にそろえ、読者に判断を返す一文を入れた。vpn-legal のトリファの経路に公式の出典と確認日（12/15）。本番確認・ブログ村ping成功、登録リクエストは未送信。新しく見つけた問題：FAQの回答が初めのHTMLに出ない（BACKLOG S-41）、chatgpt-vpn の見出しの食い違い（S-40④）。次の候補：S-41（部品の変更でデザインに当たるかの判断から）、S-17 韓国の「30分以上並ぶ」、S-22。12/16は streaming-vpn #320・japan-radio #323・nordvpn-setup #326/#379 の7日判定と paypay-overseas の再判定
 - 朝：週次インデックス確認の12/14分は実行・保存できた（PR #371 の修正が効いた）。登録 18／検出-未登録 29／未認識 16／クロール済-未登録 3（計66）。`/china/net-guide` は「検出 - インデックス未登録」（クロールなし）のままで、統合4本は待つ。`/thailand/net-guide` は未認識、かべネコ2記事・travel-insurance・best-esim は登録のまま（7日判定は12/17・12/18）
