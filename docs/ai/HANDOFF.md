@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-17 朝 時点）
+# 引き継ぎ（2026-12-17 夕 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -16,6 +16,7 @@
 
 - 振り分けのうち統合（301＝URL変更）とnoindexの実行（`docs/ai/INDEX-TRIAGE.md`）。「再登録を狙う」記事の加筆はエージェントが判断して進める
 - 12/12 オーナー決定「インデックス後に統合」「Ok」：`/china/google-chiebukuro`・`/china/map-apps`・`/china/instagram-twitter-vpn`・`/china/youtube-chiebukuro` は、`/china/net-guide` がインデックスされたのを確かめてから net-guide へ301で統合する（承認済み。実行はインデックス確認後）。`/china/vpn-chiebukuro`・`/china/vpn-free-trial`（→ vpn-comparison へ301）と `/china/chatgpt-vpn`（noindex）は PR #353 で実施済み
+- 12/17夕に誤って作ったブランチ `travel-insurance-rewrite-1217`（PR #406 と同じ中身、未マージのまま不要）の削除。この作業環境から削除できなかったため、GitHubの画面から削除する
 - 検証用に作った一時ブランチ2本の削除（`test/vercel-ignore-verify`、`seo-analysis/ignore-verify-tmp`）。この作業環境からはブランチ削除が許可されないため、GitHubの画面から削除する
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 - （済）週次インデックス確認のワークフローの修正（BACKLOG D-7）：12/13 オーナー「修正して」で PR #371 をマージ。12/14分は実行され、`reports/data/coverage/2026-12-14.json` が main に保存された（12/15朝に確認）。手動実行の依頼は不要になった
@@ -24,6 +25,7 @@
 - ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/guide/travel-insurance-credit-card-chiebukuro`（PR #406、12/17夕の全面書き直し）。無人の作業のため送っていない
 - `https://kaigai-digital.com/china/banking-access`（PR #403、12/17昼の全面書き直し。INDEX-TRIAGE で未認識）。あわせてリンク文を直した `/china/short-trip`・`/china/credit-card-chiebukuro`・`/china/expat-net-chiebukuro`。無人の作業のため送っていない
 - `https://kaigai-digital.com/compare/best-sim-number`（PR #400、12/17朝の全面書き直し。12/14のカバレッジは「検出 - インデックス未登録」）と `/china/map-apps`（1文の削除）。無人の作業のため送っていない
 - `https://kaigai-digital.com/korea/sim-chiebukuro`（PR #397、12/16夕の全面書き直し）。あわせてリンク文を直した `/korea/net-guide`・`/compare/best-esim`・`/compare/airalo-vs-trifa`・`/compare/rakuten-mobile-overseas`・`/korea/netflix-chiebukuro`・`/korea/vpn-chiebukuro`。無人の作業のため送っていない
@@ -67,6 +69,9 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-17）
+- 夕：7日判定（12/17のレポート、11/17〜12/14）。#294 best-vpn・#297・#300・#305、#303 の kabeneko-trouble・overseas-remittance・kabeneko-review は続ける。「かべネコvpn」はまだ2記事に割れている（trouble 16.6位・review 16.7位）。travel-insurance は表示151→89・29.5位と下がり続けた
+- 夕：PR #406（Issue #405、S-4・S-21）：`/guide/travel-insurance-credit-card-chiebukuro` を公式情報で全面書き直し（海外療養費の計算例、ジェイアイの2025年度の高額事故例、損保ジャパンの中国の医療費の例、3枚の補償額と付帯条件の表、合算の表、損保 off! の申込み期限と保険料の例、エポス公式画面2枚〈`public/images/articles/travel-insurance/`、12/17撮影〉）。7日判定12/24（12/27のレポート）。持ち越し：ジェイアイと中国の表の下に出典と確認日を1行ずつ足す
+- 次の候補：週次の重点の残り（かべネコ2記事の割れ、best-esim）、S-21 の overseas-remittance（Wise公式「0.23%〜」）、S-45①
 - 昼：PR #403（Issue #402、S-18・S-2）：`/china/banking-access` を公式情報で全面書き直し（主要8行の出張時の海外利用と赴任時の扱いの表、財務省の外為法通達、みずほ公式FAQの画面1枚〈`public/images/articles/china/`、12/17撮影〉、認証の準備、VPNは8行の公式ページに記載なし、チェックリスト）。旧版の$3.39・出典のない記述・EPOSのCTAを削除。ファクトチェックの指摘を2回直してマージ。本番確認・ブログ村ping成功、登録リクエストは未送信。7日判定は12/24（12/27のレポート）。S-18の残りは7本（すべて INDEX-TRIAGE の候補でオーナー待ち）。新しく見つけた問題：S-45（credit-card-chiebukuro の「VPNは必須」、expat-digital-prep の「ネットバンキングにはVPNが必要」）
 - 朝：PR #400（Issue #399、S-22の一部・S-44）：`/compare/best-sim-number` を公式情報で全面書き直し（povo・楽天・日本通信SIM・LIBMO・ドコモ・au・ソフトバンクの1年の費用表、番号保管中はSMSが届かないこと、povoの180日条件の細部、ドコモ公式画面1枚〈`public/images/articles/sim-number/`、12/17撮影〉）。`/china/map-apps` の作り話の1文を削除。経営判断エージェントの1回目は「マージしない」（日本通信SIMのSMS料金の断定）→ 直してマージ。本番・ブログ村ping確認。7日判定は12/24（12/27のレポート）
 - 朝：7日判定。12/7の変更（#294・#297・#300・#303・#305）は12/17のレポート（12/14まで、夕方着）で判定するので **12/17夕か12/18朝の回で**。#332・#335 は変更日＋10日の12/20（週次振り返り）。12/16のレポート（11/16〜12/13）の値は KPI.md に書いた判定前の値と大きく変わらない
