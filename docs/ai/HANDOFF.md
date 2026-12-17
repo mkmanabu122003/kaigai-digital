@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-16 夕 時点）
+# 引き継ぎ（2026-12-17 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -24,6 +24,7 @@
 - ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/compare/best-sim-number`（PR #400、12/17朝の全面書き直し。12/14のカバレッジは「検出 - インデックス未登録」）と `/china/map-apps`（1文の削除）。無人の作業のため送っていない
 - `https://kaigai-digital.com/korea/sim-chiebukuro`（PR #397、12/16夕の全面書き直し）。あわせてリンク文を直した `/korea/net-guide`・`/compare/best-esim`・`/compare/airalo-vs-trifa`・`/compare/rakuten-mobile-overseas`・`/korea/netflix-chiebukuro`・`/korea/vpn-chiebukuro`。無人の作業のため送っていない
 - `https://kaigai-digital.com/korea/net-guide`（PR #394、12/16昼の全面書き直し。12/14のカバレッジは「検出 - インデックス未登録」）。無人の作業のため送っていない。サイトマップと通常のクロールに任せる
 - PR #388（12/15夕、中国のVPNの法的な扱いの訂正）：`https://kaigai-digital.com/china/line-vpn`・`/china/net-guide`・`/china/expat-net-chiebukuro`・`/china/vpn-legal-chiebukuro`・`/taiwan/vpn-chiebukuro`。無人の作業のため送っていない
@@ -63,6 +64,12 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-17）
+- 朝：PR #400（Issue #399、S-22の一部・S-44）：`/compare/best-sim-number` を公式情報で全面書き直し（povo・楽天・日本通信SIM・LIBMO・ドコモ・au・ソフトバンクの1年の費用表、番号保管中はSMSが届かないこと、povoの180日条件の細部、ドコモ公式画面1枚〈`public/images/articles/sim-number/`、12/17撮影〉）。`/china/map-apps` の作り話の1文を削除。経営判断エージェントの1回目は「マージしない」（日本通信SIMのSMS料金の断定）→ 直してマージ。本番・ブログ村ping確認。7日判定は12/24（12/27のレポート）
+- 朝：7日判定。12/7の変更（#294・#297・#300・#303・#305）は12/17のレポート（12/14まで、夕方着）で判定するので **12/17夕か12/18朝の回で**。#332・#335 は変更日＋10日の12/20（週次振り返り）。12/16のレポート（11/16〜12/13）の値は KPI.md に書いた判定前の値と大きく変わらない
+- 残り：S-22 の korea/vpn-chiebukuro の分（INDEX-TRIAGE の候補なのでオーナー待ち）。トップページのカード（`src/app/page.tsx` 191〜195行）の説明「海外出張｜短期間で確実に繋がる通信手段と、日本の番号を維持する方法」が best-sim-number の中身（赴任・長期）と合わない（サイトデザインのため触っていない。急がない）
+- 次の候補：12/17夕〜12/18の7日判定のあと、週次の重点（かべネコ2記事・travel-insurance・best-esim）
 
 ## 完了（2026-12-16）
 - 朝：PR #391（Issue #390、S-41）：記事下のFAQ部品を `<details>`／`<summary>` に変え、回答を最初からHTMLに入れた。閉じた状態で始まり、`name` 属性で1つだけ開く。見た目は同じ（古いSafari対策で flex は summary の中の div に）。経営判断エージェントがデザイン変更に当たらないと判断しマージ。本番 `/compare/best-vpn` で開閉・矢印・標準の三角が出ないことを確認。作業環境から本番のHTMLは取得できないので、次にHTMLを取れる回で回答文が入っているかを確かめるとよい。登録リクエストは送っていない（全記事に関わるため個別には送らず、通常のクロールに任せる）
