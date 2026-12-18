@@ -136,6 +136,21 @@ export function getPriceForCountry(service: AffiliateService, country?: string):
   return service.price;
 }
 
+// 記事の右側の枠などに出す見出し。ボタンのサービスの種類に合わせる（VPN以外のボタンに「おすすめVPN」と出さない）
+const recommendHeadingByCategory: Record<AffiliateCategory, string> = {
+  vpn: "おすすめVPN",
+  esim: "おすすめeSIM",
+  "credit-card": "おすすめクレジットカード",
+  remittance: "おすすめ海外送金サービス",
+  insurance: "おすすめ海外旅行保険",
+  sim: "おすすめSIM",
+  wifi: "おすすめWi-Fi",
+};
+
+export function getRecommendHeading(service: AffiliateService): string {
+  return recommendHeadingByCategory[service.category] ?? "おすすめサービス";
+}
+
 export function getServiceById(id: string): AffiliateService | undefined {
   return affiliateLinks[id];
 }
