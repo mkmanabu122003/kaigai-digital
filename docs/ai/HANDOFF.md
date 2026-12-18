@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-17 夕 時点）
+# 引き継ぎ（2026-12-18 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -25,6 +25,7 @@
 - ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/china/credit-card-chiebukuro`（PR #410、12/18朝の全面書き直し。12/14のカバレッジは登録済み、前回のクロール12/11）。無人の作業のため送っていない
 - `https://kaigai-digital.com/guide/travel-insurance-credit-card-chiebukuro`（PR #406、12/17夕の全面書き直し）。無人の作業のため送っていない
 - `https://kaigai-digital.com/china/banking-access`（PR #403、12/17昼の全面書き直し。INDEX-TRIAGE で未認識）。あわせてリンク文を直した `/china/short-trip`・`/china/credit-card-chiebukuro`・`/china/expat-net-chiebukuro`。無人の作業のため送っていない
 - `https://kaigai-digital.com/compare/best-sim-number`（PR #400、12/17朝の全面書き直し。12/14のカバレッジは「検出 - インデックス未登録」）と `/china/map-apps`（1文の削除）。無人の作業のため送っていない
@@ -67,6 +68,12 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-18）
+- 朝：PR #410（Issue #409、S-45①）：`/china/credit-card-chiebukuro` を公式情報で全面書き直し（払い方3つの比較表と費用の列、エポスの海外キャッシングの公式画面〈`public/images/articles/china/epos-oversea-cashing-fee-2026-12-18.webp`〉と試算表、出発前のチェックリスト）。7日判定12/25（12/28のレポートで判定）
+- 朝：7日判定。#338・#341・#344・#347 は12/21のレポートで判定（続ける・保留）。#308・#311・#314・#317 は12/18のレポート（夕方着）で、12/18夕の回に判定
+- 朝：S-21 の overseas-remittance はWiseの公式ページをこの作業環境から開けず見送り。Issue #408 は開いたまま
+- 次の候補：12/18夕の7日判定（#308〜#317）、週次の重点（かべネコ2記事の割れ、best-esim は12/21の判定後）、credit-card-chiebukuro への net-guide からのリンク（任意）
 
 ## 完了（2026-12-17）
 - 夕：7日判定（12/17のレポート、11/17〜12/14）。#294 best-vpn・#297・#300・#305、#303 の kabeneko-trouble・overseas-remittance・kabeneko-review は続ける。「かべネコvpn」はまだ2記事に割れている（trouble 16.6位・review 16.7位）。travel-insurance は表示151→89・29.5位と下がり続けた
