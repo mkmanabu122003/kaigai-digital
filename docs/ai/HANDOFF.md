@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-18 朝 時点）
+# 引き継ぎ（2026-12-18 昼 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -70,10 +70,12 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-18）
+- 昼：PR #413（Issue #412）：中国の主要5記事（net-guide・vpn-comparison・line-vpn・short-trip・expat-net-chiebukuro）から `/guide/kabeneko-review` へ「かべネコVPNの評判・料金」のリンクを1本ずつ追加（かべネコ2記事の割れの整理。SEOだけの修正で updatedAt 据え置き）。7日判定12/25（12/28のレポート）。次に review へリンクを足すときは「かべネコVPNの料金と注意点」など言い換えを混ぜる（完全一致が10本中7本）
+- 昼：12/18のレポートが10時に届いていたので、#308〜#317 の7日判定を昼に実施（すべて続ける）。台湾eSIMは12/31に再判定、12/21のレポートで主な検索語が10位より下がれば title を見直す。nordvpn-trouble・kabeneko-setup は未認識のまま、1/5ごろ再判定。12/18夕の回で判定するものは残っていない
 - 朝：PR #410（Issue #409、S-45①）：`/china/credit-card-chiebukuro` を公式情報で全面書き直し（払い方3つの比較表と費用の列、エポスの海外キャッシングの公式画面〈`public/images/articles/china/epos-oversea-cashing-fee-2026-12-18.webp`〉と試算表、出発前のチェックリスト）。7日判定12/25（12/28のレポートで判定）
 - 朝：7日判定。#338・#341・#344・#347 は12/21のレポートで判定（続ける・保留）。#308・#311・#314・#317 は12/18のレポート（夕方着）で、12/18夕の回に判定
 - 朝：S-21 の overseas-remittance はWiseの公式ページをこの作業環境から開けず見送り。Issue #408 は開いたまま
-- 次の候補：12/18夕の7日判定（#308〜#317）、週次の重点（かべネコ2記事の割れ、best-esim は12/21の判定後）、credit-card-chiebukuro への net-guide からのリンク（任意）
+- 次の候補：週次の重点（best-esim は12/21の判定後）、S-45④ expat-checklist・best-sim-number から banking-access へのリンク、credit-card-chiebukuro への net-guide からのリンク（任意。net-guide の段落はリンクが多いので箇条書きにしてから）、S-22 korea/vpn-chiebukuro はオーナー判断待ち
 
 ## 完了（2026-12-17）
 - 夕：7日判定（12/17のレポート、11/17〜12/14）。#294 best-vpn・#297・#300・#305、#303 の kabeneko-trouble・overseas-remittance・kabeneko-review は続ける。「かべネコvpn」はまだ2記事に割れている（trouble 16.6位・review 16.7位）。travel-insurance は表示151→89・29.5位と下がり続けた
