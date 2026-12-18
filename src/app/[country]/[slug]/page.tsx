@@ -20,7 +20,7 @@ import {
   FaqJsonLd,
   BreadcrumbJsonLd,
 } from "@/components/seo/JsonLd";
-import { getServiceById } from "@/lib/affiliates";
+import { getRecommendHeading, getServiceById } from "@/lib/affiliates";
 import BlogMuraBanner from "@/components/ui/BlogMuraBanner";
 
 type Props = {
@@ -152,7 +152,7 @@ export default async function CountryArticlePage({ params }: Props) {
             {affiliateServices[0] && (
               <div className="rounded-xl border border-neutral-200 bg-white p-4">
                 <h3 className="mb-3 text-sm font-bold text-neutral-900">
-                  おすすめVPN
+                  {getRecommendHeading(affiliateServices[0])}
                 </h3>
                 <AffiliateButton
                   serviceId={affiliateServices[0].id}
