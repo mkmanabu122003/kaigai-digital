@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-18 昼 時点）
+# 引き継ぎ（2026-12-18 夕 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -70,6 +70,10 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-18）
+- 夕：PR #416（Issue #415、S-27・S-16）：国別記事の右側の枠（PCだけ）の見出しを、ボタンのサービスの種類から出すようにした（トリファ→おすすめeSIM、エポス→おすすめクレジットカード、VPNは今までどおり）。国別41本中18本で食い違っていた。SEOレビュー問題なし、経営判断エージェントの判断でマージ。本番の `/taiwan/esim-chiebukuro`・`/china/line-vpn`・`/china/credit-card-chiebukuro` で確認、ブログ村ping成功。本文は変えていないので登録リクエストは不要。新しく S-46（右枠のCTAが placement="middle" で計測され、本文のCTAと区別できない。分けるには SEOレポートのスクリプトも変わるのでオーナー確認）
+- 夕：7日判定は無し。12/19朝の回で #350 china net-guide・#356 short-trip・#359 hotel-wifi-safety を12/19のレポートで判定する（レポートが届いていなければ昼か夕へ）
+- 夕：作業用ブランチ `claude/project-thread-bpdhac` は PR #416 のマージ後に強制pushできないため、docs は別ブランチで出した。`claude/project-thread-bpdhac` はマージ済みの中身だけで不要
+- 次の候補：S-45④（expat-checklist・best-sim-number から banking-access へのリンク。2本とも7日判定の途中なので、判定の後に）、best-esim（12/21の判定後）、overseas-remittance（Wise公式ページがこの作業環境から開けない。Issue #408）
 - 昼：PR #413（Issue #412）：中国の主要5記事（net-guide・vpn-comparison・line-vpn・short-trip・expat-net-chiebukuro）から `/guide/kabeneko-review` へ「かべネコVPNの評判・料金」のリンクを1本ずつ追加（かべネコ2記事の割れの整理。SEOだけの修正で updatedAt 据え置き）。7日判定12/25（12/28のレポート）。次に review へリンクを足すときは「かべネコVPNの料金と注意点」など言い換えを混ぜる（完全一致が10本中7本）
 - 昼：12/18のレポートが10時に届いていたので、#308〜#317 の7日判定を昼に実施（すべて続ける）。台湾eSIMは12/31に再判定、12/21のレポートで主な検索語が10位より下がれば title を見直す。nordvpn-trouble・kabeneko-setup は未認識のまま、1/5ごろ再判定。12/18夕の回で判定するものは残っていない
 - 朝：PR #410（Issue #409、S-45①）：`/china/credit-card-chiebukuro` を公式情報で全面書き直し（払い方3つの比較表と費用の列、エポスの海外キャッシングの公式画面〈`public/images/articles/china/epos-oversea-cashing-fee-2026-12-18.webp`〉と試算表、出発前のチェックリスト）。7日判定12/25（12/28のレポートで判定）
