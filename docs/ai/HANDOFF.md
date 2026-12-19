@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-19 昼 時点）
+# 引き継ぎ（2026-12-19 夕 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -17,6 +17,7 @@
 - 振り分けのうち統合（301＝URL変更）とnoindexの実行（`docs/ai/INDEX-TRIAGE.md`）。「再登録を狙う」記事の加筆はエージェントが判断して進める
 - 12/12 オーナー決定「インデックス後に統合」「Ok」：`/china/google-chiebukuro`・`/china/map-apps`・`/china/instagram-twitter-vpn`・`/china/youtube-chiebukuro` は、`/china/net-guide` がインデックスされたのを確かめてから net-guide へ301で統合する（承認済み。実行はインデックス確認後）。`/china/vpn-chiebukuro`・`/china/vpn-free-trial`（→ vpn-comparison へ301）と `/china/chatgpt-vpn`（noindex）は PR #353 で実施済み
 - 12/17夕に誤って作ったブランチ `travel-insurance-rewrite-1217`（PR #406 と同じ中身、未マージのまま不要）の削除。この作業環境から削除できなかったため、GitHubの画面から削除する
+- 12/19夕に誤って作ったブランチ `guide-wifi-rental-1219`（PR #425 の1回目のコミットと同じ中身、不要）と、マージ済みの中身だけの作業用ブランチ `claude/project-thread-wo8bkx` の削除。この作業環境から削除できなかったため、GitHubの画面から削除する
 - 検証用に作った一時ブランチ2本の削除（`test/vercel-ignore-verify`、`seo-analysis/ignore-verify-tmp`）。この作業環境からはブランチ削除が許可されないため、GitHubの画面から削除する
 - 古い Wave 2 中国記事のPR（#17〜#116、同じ内容で9本Open）の扱い。新規コンテンツ公開にあたるため手を付けていない
 - （済）週次インデックス確認のワークフローの修正（BACKLOG D-7）：12/13 オーナー「修正して」で PR #371 をマージ。12/14分は実行され、`reports/data/coverage/2026-12-14.json` が main に保存された（12/15朝に確認）。手動実行の依頼は不要になった
@@ -25,6 +26,7 @@
 - ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/guide/wifi-rental-chiebukuro`（PR #425、12/19夕の全面書き直し。INDEX-TRIAGE で「検出 - 未登録」）。あわせてリンク文を直した `/compare/best-esim`・`/taiwan/esim-chiebukuro`・`/guide/hotel-wifi-safety`。無人の作業のため送っていない
 - `https://kaigai-digital.com/vietnam/sim-chiebukuro`（PR #422、12/19昼の全面書き直し。INDEX-TRIAGE で「検出 - 未登録」）、あわせて段落とリンクを直した `/vietnam/net-guide`・リンク文を直した `/compare/best-esim`。無人の作業のため送っていない
 - `https://kaigai-digital.com/vietnam/net-guide`（PR #419、12/19朝の全面書き直し。12/14のカバレッジは「検出 - インデックス未登録」）、あわせてリンクを直した `/vietnam/sim-chiebukuro`・`/vietnam/esim-comparison`。無人の作業のため送っていない
 - `https://kaigai-digital.com/china/credit-card-chiebukuro`（PR #410、12/18朝の全面書き直し。12/14のカバレッジは登録済み、前回のクロール12/11）。無人の作業のため送っていない
@@ -72,6 +74,11 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-19）
+- 夕：S-21 の overseas-remittance を再度試したが、Wiseの公式ページはこの作業環境のブラウザで「ブロック対象のサイト」として開けず、WebFetch も古い保存版しか返らない。Issue #408 は開いたまま（Wiseの公式で数字を確かめられるまで書き直さない）
+- 夕：PR #425（Issue #424、S-6 の1本目）：`/guide/wifi-rental-chiebukuro`（4/11から未更新、INDEX-TRIAGE「残して強化」）を公式料金で全面書き直し。グローバルWiFi・イモトのWiFi（WEB割）・トリファの韓国5日間の料金表と、人数別の1人あたり費用（無制限は2人で共有するとイモトのWiFiが1人3,975円でトリファ4,280円より安い。補償を付けると逆転）、料金以外の違いの表、受取・返却・延長料金（グローバルWiFiは1日1,970円か契約料金×超過日数＋オプション、イモトは実際に返した日までの料金）、補償の料金、公式画面3枚（`public/images/articles/wifi-rental/`、12/19撮影）。旧版の「4人以上ならレンタルが得」はグローバルWiFiの推奨（1台1〜2名）に合わないので直した。リンク元3本のアンカー文を更新。3レビュー（SEO問題なし／FC 中2・低4を修正／価値 合格・読みやすさ 合格）、経営判断エージェントの判断でマージ（18:11ごろ）。本番確認・ブログ村ping成功。7日判定12/26（12/29のレポート）
+- 夕の残り：`/korea/sim-chiebukuro` からこの記事へのリンク（SEOレビュー、12/26の7日判定の後に別PR）。グローバルWiFiの画像に無制限プランが写っていない（キャプションで補足、次に撮り直す）。WiFiBOXの料金とイモトの補償なしの弁償額は公式で確かめられず載せていない。本文は表を含めて約4,800字（目安4,500字を少し超える。quality-check はWARNの範囲）
+- 夕：作業用ブランチ `claude/project-thread-wo8bkx` は強制pushが許可されず、docs は別ブランチで出した。誤って `guide-wifi-rental-1219` にも同じコミットをpushした（削除できず、オーナーに削除を依頼）
+- 次の候補：S-6 の続き（4月から未更新の記事のうち INDEX-TRIAGE の候補でないもの：`/guide/epos-overseas-cashing`〈8/6更新〉）、S-45④（12/20・12/24の判定の後）、best-esim（12/21の判定後）
 - 昼：7日判定（12/19のレポート、11/19〜12/16）。#320 streaming-vpn・#323 japan-radio・#326 nordvpn-setup は3本ともGSCの表示なし（CTAは streaming-vpn・nordvpn-setup が中盤1表示・0クリック）で続ける。12/21のカバレッジを見て **12/23のレポートで再判定**
 - 昼：PR #422（Issue #421、S-17・S-18 のベトナム分の続き）：`/vietnam/sim-chiebukuro` を公式料金で全面書き直し。ahamo・楽天・ドコモ（ベトナムは国・地域限定割）・au（予約割）・ソフトバンク（3/31にベトナム追加）・トリファの3日・7日・15日の料金表と差の分析、auの対象プランは予約割でベトナム最大22日無料、2027年2月1日から一律1日980円の予定、日本版iPhone 17・AirはeSIM専用、現地SIMの本人確認（通達08/2026/TT-BKHCN）。公式画面3枚（`public/images/articles/vietnam/` のドコモ・au2枚、12/19撮影）。`/vietnam/net-guide` の現地SIMの段落を要約にしてこの記事へリンク、統合元 `/vietnam/esim-comparison` へのリンクを net-guide・sim-chiebukuro から外し、best-esim のリンク文を更新。経営判断エージェントの判断でマージ（13:13）、本番確認・ブログ村ping成功。7日判定12/26（12/29のレポート）
 - 昼の残り：`/vietnam/vpn-chiebukuro`（統合候補）の relatedSlugs と本文108行目が esim-comparison を指したまま（INDEX-TRIAGE の候補どうしなのでオーナー判断のあとで）。ソフトバンクのベトナムの容量（「3GBなど」と「使い放題」の表記が混在）は公式の国別ページがスクリプトで開けず未確認
