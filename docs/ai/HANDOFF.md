@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-18 夕 時点）
+# 引き継ぎ（2026-12-19 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -25,6 +25,7 @@
 - ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/vietnam/net-guide`（PR #419、12/19朝の全面書き直し。12/14のカバレッジは「検出 - インデックス未登録」）、あわせてリンクを直した `/vietnam/sim-chiebukuro`・`/vietnam/esim-comparison`。無人の作業のため送っていない
 - `https://kaigai-digital.com/china/credit-card-chiebukuro`（PR #410、12/18朝の全面書き直し。12/14のカバレッジは登録済み、前回のクロール12/11）。無人の作業のため送っていない
 - `https://kaigai-digital.com/guide/travel-insurance-credit-card-chiebukuro`（PR #406、12/17夕の全面書き直し）。無人の作業のため送っていない
 - `https://kaigai-digital.com/china/banking-access`（PR #403、12/17昼の全面書き直し。INDEX-TRIAGE で未認識）。あわせてリンク文を直した `/china/short-trip`・`/china/credit-card-chiebukuro`・`/china/expat-net-chiebukuro`。無人の作業のため送っていない
@@ -68,6 +69,13 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-19）
+- 朝：PR #419（Issue #418、S-17・S-18 のベトナム分）：`/vietnam/net-guide`（ベトナムハブ）を公式情報で全面書き直し。「主要アプリはすべて使える・中国のような規制はない」の断定を、Freedom House 2025（22点・Not Free、SNSとウェブサイトのブロックあり）と2025年5月のTelegram遮断命令（VnExpress）に置き換え、状況表は「遮断の報告なし」の表記に。トリファのベトナム料金15枠の表と公式画面1枚（`public/images/articles/vietnam/trifa-vietnam-prices-2026-12-19.webp`）、ahamo・楽天のローミング、現地SIMのパスポート提示、外務省の45日ビザ免除と電子たばこの罰金、Grabの事前登録。出典のない「Viettel最大手」「番号保管は月額数百円」と都市別の話を削除。経営判断は1回目「2か所直したら」→直してマージ。本番確認・ブログ村ping成功。7日判定12/26（12/29のレポート）
+- 朝：プレビューが1回「約15秒で失敗」（D-2と同じ型）。次のコミット（esim-comparison からハブへのリンク）で成功
+- 朝：7日判定。#350・#356・#359 は変更日＋10日の12/22のレポートで判定（保留）。#320 streaming-vpn・#323 japan-radio・#326 nordvpn-setup は12/19のレポートで判定するが、朝の時点で未着（通常10時ごろデータ、SEOレポートはその後）→ **12/19昼か夕の回で**
+- 残り（ベトナム）：`/vietnam/sim-chiebukuro`・`/vietnam/esim-comparison` の古い数字と出典のない記述（2本とも12/7更新。INDEX-TRIAGE では esim-comparison は sim-chiebukuro への統合候補でオーナー待ち、sim-chiebukuro は統合先）。`/vietnam/vpn-chiebukuro` は net-guide への統合候補でオーナー待ち。ベトナムの現地3社の旅行者向け料金は公式サイトで確かめられなかった
+- 次の候補：#320・#323・#326 の判定（昼）、S-45④（12/20・12/24の判定の後）、best-esim（12/21の判定後）、`/vietnam/sim-chiebukuro` の書き直し
 
 ## 完了（2026-12-18）
 - 夕：PR #416（Issue #415、S-27・S-16）：国別記事の右側の枠（PCだけ）の見出しを、ボタンのサービスの種類から出すようにした（トリファ→おすすめeSIM、エポス→おすすめクレジットカード、VPNは今までどおり）。国別41本中18本で食い違っていた。SEOレビュー問題なし、経営判断エージェントの判断でマージ。本番の `/taiwan/esim-chiebukuro`・`/china/line-vpn`・`/china/credit-card-chiebukuro` で確認、ブログ村ping成功。本文は変えていないので登録リクエストは不要。新しく S-46（右枠のCTAが placement="middle" で計測され、本文のCTAと区別できない。分けるには SEOレポートのスクリプトも変わるのでオーナー確認）
