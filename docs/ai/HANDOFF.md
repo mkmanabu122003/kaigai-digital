@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-19 夕 時点）
+# 引き継ぎ（2026-12-21 夕 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -26,6 +26,7 @@
 - ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/guide/epos-overseas-cashing`（PR #428、12/21の全面書き直し。12/21のカバレッジは「URL が Google に認識されていません」）、あわせてリンク文を直した `/guide/paypay-overseas`・`/compare/overseas-remittance`。無人の作業のため送っていない
 - `https://kaigai-digital.com/guide/wifi-rental-chiebukuro`（PR #425、12/19夕の全面書き直し。INDEX-TRIAGE で「検出 - 未登録」）。あわせてリンク文を直した `/compare/best-esim`・`/taiwan/esim-chiebukuro`・`/guide/hotel-wifi-safety`。無人の作業のため送っていない
 - `https://kaigai-digital.com/vietnam/sim-chiebukuro`（PR #422、12/19昼の全面書き直し。INDEX-TRIAGE で「検出 - 未登録」）、あわせて段落とリンクを直した `/vietnam/net-guide`・リンク文を直した `/compare/best-esim`。無人の作業のため送っていない
 - `https://kaigai-digital.com/vietnam/net-guide`（PR #419、12/19朝の全面書き直し。12/14のカバレッジは「検出 - インデックス未登録」）、あわせてリンクを直した `/vietnam/sim-chiebukuro`・`/vietnam/esim-comparison`。無人の作業のため送っていない
@@ -72,6 +73,14 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-20〜21）
+- 12/20朝の回は、作業の途中で利用上限に達して12/21夕まで止まった。12/20昼・夕、12/21朝・昼の回と12/20の週次振り返りは動いていない（週次の判定 #332 expat-checklist・#335 thailand/sim-chiebukuro は次の週次振り返りか日次の回で行う）
+- 7日判定：#362 `/uae/net-guide`・#365 `/uae/line-call-chiebukuro`・#368 `/uae/esim-chiebukuro` は変更日＋10日の **12/23のレポート** で判定（保留）。12/21のカバレッジで net-guide・line-call は「検出 - インデックス未登録」、esim は登録済み（最終クロール9/26、書き直し前）
+- PR #428（Issue #427、S-6・S-24）：`/guide/epos-overseas-cashing`（8/6更新）を公式情報で全面書き直し。旧版の「返済はリボ払い」を公式どおり「1回払い」に訂正、繰り上げ返済＝リボ変更→リボ増額払い（リボ変更は1回払いに戻せない、増額払いをしないとリボの利息が続く）、5万円を返す日数別の費用（3日293円〜61日1,724円）、引き出す額とATM手数料の割合（1万5千円は約1.47%と割高）、両替との比較（エポスの例、2024/7/15の率）、ATM操作の表（エポス・VisaのPDF）、公式画面2枚（`public/images/articles/epos/`、12/20撮影）。リンク元2本（paypay-overseas・overseas-remittance）のアンカー文を更新。3レビュー（SEO 中1・FC 中2低5・読みやすさ 要改善）→反映→再レビュー合格→経営判断エージェント→マージ（12/21 19:12ごろ）。本番確認・ブログ村ping成功。7日判定12/28（12/31のレポート）
+- 本番で冒頭の太字（`**…）**の`）が表示崩れしていたので、docs と同じPRで文を分けて直した。ほかの記事にも同じ型（全角の閉じかっこの直後で `**` を閉じる）がないか、次に記事を直すときに見る
+- 残り：1回払いの返済期間が28〜61日になる理由（締め日と支払日）は公式ページで確かめられず書いていない。リボ変更・増額払いの公式ページの図は未掲載
+- 次の候補：S-45④（12/24の判定の後）、best-esim（12/21のレポートで #338・#341・#344・#347 を判定してから）、S-6 の続き、週次の判定（#332・#335）
 
 ## 完了（2026-12-19）
 - 夕：S-21 の overseas-remittance を再度試したが、Wiseの公式ページはこの作業環境のブラウザで「ブロック対象のサイト」として開けず、WebFetch も古い保存版しか返らない。Issue #408 は開いたまま（Wiseの公式で数字を確かめられるまで書き直さない）
