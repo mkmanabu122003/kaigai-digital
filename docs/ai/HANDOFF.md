@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-22 朝 時点）
+# 引き継ぎ（2026-12-22 昼 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -26,6 +26,7 @@
 - ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- 優先：`https://kaigai-digital.com/china/short-trip`・`https://kaigai-digital.com/guide/hotel-wifi-safety`（PR #434 で登録済みページからのリンクを足した。リンク元5本には送らなくてよい）
 - `https://kaigai-digital.com/guide/esim-setup-chiebukuro`（PR #431、12/22朝の全面書き直し。12/21のカバレッジは「検出 - インデックス未登録」）。無人の作業のため送っていない
 - `https://kaigai-digital.com/guide/epos-overseas-cashing`（PR #428、12/21の全面書き直し。12/21のカバレッジは「URL が Google に認識されていません」）、あわせてリンク文を直した `/guide/paypay-overseas`・`/compare/overseas-remittance`。無人の作業のため送っていない
 - `https://kaigai-digital.com/guide/wifi-rental-chiebukuro`（PR #425、12/19夕の全面書き直し。INDEX-TRIAGE で「検出 - 未登録」）。あわせてリンク文を直した `/compare/best-esim`・`/taiwan/esim-chiebukuro`・`/guide/hotel-wifi-safety`。無人の作業のため送っていない
@@ -76,6 +77,10 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-22）
+- 昼：7日判定（12/22のレポート、11/22〜12/19）。#350 china/net-guide・#356 short-trip・#359 hotel-wifi-safety は3本ともGSCの表示なし・未登録で続ける（判定は保留）。**12/28のカバレッジで再判定**。中国の統合4本は net-guide の登録待ちのまま
+- 昼：PR #434（Issue #433）：登録済み5記事から `/china/short-trip`（登録済みページからのリンク0→3本）と `/guide/hotel-wifi-safety`（2→4本）へ本文リンク。`/china/credit-card-chiebukuro` の出張のリンクは統合候補 `/china/business-trip-chiebukuro` から short-trip に付け替えた（business-trip への本文リンクは0本に。**オーナーが統合を見送ったら戻す**）。updatedAt は据え置き。マージ13:03、本番確認・ブログ村ping成功。7日判定12/29（2027-01-01のレポート）
+- 昼：BACKLOG S-12 は済（kabeneko-review が「14日分・有効期限21日」と公式どおり説明し、画像の「2週間0円」は公式の料金表の文字）
+- 次の候補：12/23のレポートで #320・#323・#326 と UAE 3本の再判定、S-45④（12/24の判定の後）、ほかの未登録の書き直し済みページ（vietnam・korea・uae のハブなど）への登録済みページからのリンクの数を同じ方法で数えて足す
 - 朝：12/22のレポート（データ）は朝の時点で未着。#350 china/net-guide・#356 short-trip・#359 hotel-wifi-safety の判定は **12/22昼か夕の回で**（12/21のカバレッジ：net-guide 未認識、short-trip クロール済-未登録〈最終クロール9/10〉、hotel-wifi-safety 検出-未登録）
 - 朝：7日判定。#332 expat-checklist・#335 thailand/sim-chiebukuro（12/20週次の分）、#338 line-vpn・#341・#344 airalo-vs-trifa・#347 best-esim（12/21のレポートの分）はすべて続ける。書き直した登録済みページ（thailand/sim・best-esim）は最終クロールが書き直し前（11/18・11/26）で、Googleが新しい版をまだ読んでいない。line-vpn の上部CTAで書き直し後初のクリック1
 - 朝：PR #431（Issue #430、S-6）：`/guide/esim-setup-chiebukuro` を公式情報で全面書き直し。旧版の「日本で電源を入れたまま放置するとデータが減る」（トリファ公式は現地でデータ通信をオンにしたときから数える）と「削除しても7日以内なら再インストール」（トリファ公式は同じコードでは入れ直せない）を訂正。出発前・到着後・帰国後の表、日本の回線をオフ／データだけeSIMの比較表（ドコモの韓国の着信1分70円）、つながらないときの表、日本版iPhone 17・Air・18 Pro などのeSIM専用、総務省のSIMロックのガイドライン（令和4年12月23日最終改正）、トリファ公式画面2枚（`public/images/articles/esim-setup/`、12/22撮影）。リンク元3本（best-esim・airalo-vs-trifa・rakuten-mobile-overseas）のアンカー文を更新。マージ09:12、本番確認・ブログ村ping成功。7日判定12/29（2027-01-01のレポート）
