@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-22 昼 時点）
+# 引き継ぎ（2026-12-22 夕 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -14,6 +14,7 @@
 
 ## オーナー承認待ち
 
+- テスト `npm run test:indexable`・`test:affiliates`・`test:heading-ids` は CI（GitHub Actions）で動いていない。ワークフローに足すかはオーナー判断（botの設定ファイル）。12/22夕 PR #437 のSEOレビューで指摘
 - 振り分けのうち統合（301＝URL変更）とnoindexの実行（`docs/ai/INDEX-TRIAGE.md`）。「再登録を狙う」記事の加筆はエージェントが判断して進める
 - 12/12 オーナー決定「インデックス後に統合」「Ok」：`/china/google-chiebukuro`・`/china/map-apps`・`/china/instagram-twitter-vpn`・`/china/youtube-chiebukuro` は、`/china/net-guide` がインデックスされたのを確かめてから net-guide へ301で統合する（承認済み。実行はインデックス確認後）。`/china/vpn-chiebukuro`・`/china/vpn-free-trial`（→ vpn-comparison へ301）と `/china/chatgpt-vpn`（noindex）は PR #353 で実施済み
 - 12/17夕に誤って作ったブランチ `travel-insurance-rewrite-1217`（PR #406 と同じ中身、未マージのまま不要）の削除。この作業環境から削除できなかったため、GitHubの画面から削除する
@@ -80,6 +81,8 @@
 - 昼：7日判定（12/22のレポート、11/22〜12/19）。#350 china/net-guide・#356 short-trip・#359 hotel-wifi-safety は3本ともGSCの表示なし・未登録で続ける（判定は保留）。**12/28のカバレッジで再判定**。中国の統合4本は net-guide の登録待ちのまま
 - 昼：PR #434（Issue #433）：登録済み5記事から `/china/short-trip`（登録済みページからのリンク0→3本）と `/guide/hotel-wifi-safety`（2→4本）へ本文リンク。`/china/credit-card-chiebukuro` の出張のリンクは統合候補 `/china/business-trip-chiebukuro` から short-trip に付け替えた（business-trip への本文リンクは0本に。**オーナーが統合を見送ったら戻す**）。updatedAt は据え置き。マージ13:03、本番確認・ブログ村ping成功。7日判定12/29（2027-01-01のレポート）
 - 昼：BACKLOG S-12 は済（kabeneko-review が「14日分・有効期限21日」と公式どおり説明し、画像の「2週間0円」は公式の料金表の文字）
+- 夕：PR #437（Issue #436）：RSS と記事下の関連記事から noindex の記事を外した（S-8 の残り、`src/lib/indexable.ts`）。今は表示が変わるページはなく、INDEX-TRIAGE の noindex 候補を実行するときの予防。マージ18:02、本番で `/feed`（20本・chatgpt-vpn なし）・関連記事・chatgpt-vpn の noindex, follow を確認。トップの「新着」一覧は見た目に関わるので触っていない
+- 夕：判定期日の来たものはなし（12/23のレポートで #320・#323・#326 と UAE 3本）
 - 次の候補：12/23のレポートで #320・#323・#326 と UAE 3本の再判定、S-45④（12/24の判定の後）、ほかの未登録の書き直し済みページ（vietnam・korea・uae のハブなど）への登録済みページからのリンクの数を同じ方法で数えて足す
 - 朝：12/22のレポート（データ）は朝の時点で未着。#350 china/net-guide・#356 short-trip・#359 hotel-wifi-safety の判定は **12/22昼か夕の回で**（12/21のカバレッジ：net-guide 未認識、short-trip クロール済-未登録〈最終クロール9/10〉、hotel-wifi-safety 検出-未登録）
 - 朝：7日判定。#332 expat-checklist・#335 thailand/sim-chiebukuro（12/20週次の分）、#338 line-vpn・#341・#344 airalo-vs-trifa・#347 best-esim（12/21のレポートの分）はすべて続ける。書き直した登録済みページ（thailand/sim・best-esim）は最終クロールが書き直し前（11/18・11/26）で、Googleが新しい版をまだ読んでいない。line-vpn の上部CTAで書き直し後初のクリック1
