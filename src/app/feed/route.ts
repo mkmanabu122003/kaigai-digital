@@ -1,5 +1,6 @@
 import { getAllArticles } from "@/lib/mdx";
 import { siteConfig } from "@/lib/config";
+import { filterIndexable } from "@/lib/indexable";
 
 function escapeXml(str: string): string {
   return str
@@ -19,7 +20,8 @@ function articleUrl(article: { slug: string; frontmatter: { category: string } }
 }
 
 export async function GET() {
-  const articles = getAllArticles().slice(0, 20);
+  // noindex の記事は RSS に載せない（除いてから新しい20本）
+  const articles = filterIndexable(getAllArticles()).slice(0, 20);
 
   const items = articles
     .map((article) => {

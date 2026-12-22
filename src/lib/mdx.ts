@@ -5,6 +5,7 @@ import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import remarkHtml from "remark-html";
 import { addHeadingIds } from "./heading-ids";
+import { filterIndexable } from "./indexable";
 
 export type ArticleFrontmatter = {
   title: string;
@@ -183,7 +184,8 @@ export function getAllSlugs(): {
 }
 
 export function getRelatedArticles(current: Article, limit = 4): Article[] {
-  const all = getAllArticles();
+  // noindex の記事は関連記事に出さない（relatedSlugs で指定されていても外す）
+  const all = filterIndexable(getAllArticles());
   const currentFullSlug =
     current.frontmatter.category === "country"
       ? current.slug
