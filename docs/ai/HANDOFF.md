@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-23 朝 時点）
+# 引き継ぎ（2026-12-23 昼 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -27,6 +27,7 @@
 - ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- 優先：`https://kaigai-digital.com/vietnam/net-guide`・`https://kaigai-digital.com/uae/net-guide`・`https://kaigai-digital.com/korea/net-guide`（PR #444、12/23昼に登録済みページからのリンクを足した。リンク元3本には送らなくてよい）
 - `https://kaigai-digital.com/taiwan/net-guide`（PR #441、12/23朝。中華電信の支払いの誤りを削除、子記事との重複を整理しtitle変更。12/21のカバレッジは「検出 - インデックス未登録」）、あわせて身分証の行を直した `/taiwan/esim-chiebukuro`。無人の作業のため送っていない
 - 優先：`https://kaigai-digital.com/china/short-trip`・`https://kaigai-digital.com/guide/hotel-wifi-safety`（PR #434 で登録済みページからのリンクを足した。リンク元5本には送らなくてよい）
 - `https://kaigai-digital.com/guide/esim-setup-chiebukuro`（PR #431、12/22朝の全面書き直し。12/21のカバレッジは「検出 - インデックス未登録」）。無人の作業のため送っていない
@@ -79,6 +80,8 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-23）
+- 昼：PR #444（Issue #443）：登録済みの `/compare/best-vpn`（赴任先別の国別リンクに3本）・`/compare/best-esim`（行き先別の表のベトナム・UAEの行）・`/compare/rakuten-mobile-overseas`（ベトナムの行に1文）から、未登録の `/vietnam/net-guide`（登録済みページからのリンク0→3本）・`/uae/net-guide`（1→3）・`/korea/net-guide`（2→3）へ本文リンク。updatedAt は据え置き。マージ13:02、本番の3ページでリンクを確認、ブログ村ping成功。**判定12/30（2027-01-02のレポート）と12/28・1/4の週次カバレッジ**。12/23のデータ（`reports/data/2026-12-23.json`）は昼の時点で着いていたが、朝の判定はやり直していない
+- 昼の残り：タイのハブ（12/24判定）は今回リンクを足していない。判定後に同じ方法で数える。ヘッダーのメニューにベトナムのハブがない（`/vietnam/esim-comparison` へのリンク）点も、UAEのメニューとあわせてオーナー判断（サイトデザイン）
 - 朝：7日判定（12/23のレポートは夕方着のため、12/22のレポートと12/21のカバレッジで判定）。#320 streaming-vpn・#323 japan-radio・#326/#379 nordvpn-setup・#362 uae/net-guide・#365 uae/line-call-chiebukuro は未登録・GSCの表示なし、#368 uae/esim-chiebukuro は登録済みだが最終クロール9/26（書き直し前）。6本とも続ける。**12/28のカバレッジで再判定**
 - 朝：PR #441（Issue #440、S-26の一部）：`/taiwan/net-guide` の「中華電信は台湾ドルの現金のみ」を削除（中華電信の公式ページに支払い方法の記載なし、12/23確認）。身分証は3社とも2種類、台湾大哥大は2つ目にビザ・居留証などを挙げ日本の証明書でよいとは書いていない、支払いは台湾ドル・クレカ・銀聯・Alipay（公式、12/23）。子記事 `/taiwan/esim-chiebukuro` と重なる日数別の表・FAQを子記事に寄せ、titleから「おすすめeSIMと現地SIM比較」を外した。判定12/30（2027-01-02のレポート）。マージ09:06、本番で title・身分証と支払いの行・FAQ・広告表記を確認、子記事の身分証の行も反映。ブログ村pingの自動送信は成功
 - 次の候補：S-26 の残り（遠傳電信の支払い方法、ハブのFAQ「楽天モバイル」に端末の設定の一言＝楽天の公式で確かめてから）、S-45④（12/24の判定の後）、未登録の書き直し済みハブ（vietnam・korea・uae）への登録済みページからのリンク
