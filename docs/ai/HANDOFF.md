@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-23 昼 時点）
+# 引き継ぎ（2026-12-23 夕 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -27,6 +27,7 @@
 - ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- 優先：`https://kaigai-digital.com/thailand/net-guide`・`https://kaigai-digital.com/china/banking-access`（PR #447、12/23夕に登録済みページからのリンクを足した。リンク元4本には送らなくてよい）
 - 優先：`https://kaigai-digital.com/vietnam/net-guide`・`https://kaigai-digital.com/uae/net-guide`・`https://kaigai-digital.com/korea/net-guide`（PR #444、12/23昼に登録済みページからのリンクを足した。リンク元3本には送らなくてよい）
 - `https://kaigai-digital.com/taiwan/net-guide`（PR #441、12/23朝。中華電信の支払いの誤りを削除、子記事との重複を整理しtitle変更。12/21のカバレッジは「検出 - インデックス未登録」）、あわせて身分証の行を直した `/taiwan/esim-chiebukuro`。無人の作業のため送っていない
 - 優先：`https://kaigai-digital.com/china/short-trip`・`https://kaigai-digital.com/guide/hotel-wifi-safety`（PR #434 で登録済みページからのリンクを足した。リンク元5本には送らなくてよい）
@@ -80,6 +81,9 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-23）
+- 夕：7日判定を前倒し（12/23のレポート、11/23〜12/20）。#376 `/thailand/net-guide` と #400 `/compare/best-sim-number` は2本ともGSCの表示なし・未登録（12/21のカバレッジでタイは「検出 - 未登録」、best-sim-number は「未認識」）で続ける。**12/28のカバレッジで再判定**。12/24朝の回はこの2本の判定を繰り返さなくてよい（banking-access #403 も未登録のまま）
+- 夕：PR #447（Issue #446）：登録済みの `/compare/best-vpn`（赴任先別の国別リンクと銀行の段落）・`/compare/best-esim`（行き先別の表のタイの行）・`/compare/rakuten-mobile-overseas`（タイの行に1文）・`/compare/overseas-remittance`（中国→日本の節に1文）から、未登録の `/thailand/net-guide`（2→5本）と `/china/banking-access`（1→3本）へ本文リンク。updatedAt は据え置き。マージ18:02、本番の4ページでリンクを確認（WebFetch）、ブログ村ping成功。**判定12/30（2027-01-02のレポート）と12/28・1/4の週次カバレッジ**。best-vpn のタイの行は thailand/vpn-chiebukuro と並ぶ（統合が決まったら後者を外す）
+- 夕の残り：`/compare/overseas-remittance` の中国からの送金の節に、出典・確認日のない「年間5万ドル相当の上限」「Wise は UnionPay・Alipay から入金できる」が残る（Issue #408 と同じ記事。Wise公式が読めれば S-22 などで直す）
 - 昼：PR #444（Issue #443）：登録済みの `/compare/best-vpn`（赴任先別の国別リンクに3本）・`/compare/best-esim`（行き先別の表のベトナム・UAEの行）・`/compare/rakuten-mobile-overseas`（ベトナムの行に1文）から、未登録の `/vietnam/net-guide`（登録済みページからのリンク0→3本）・`/uae/net-guide`（1→3）・`/korea/net-guide`（2→3）へ本文リンク。updatedAt は据え置き。マージ13:02、本番の3ページでリンクを確認、ブログ村ping成功。**判定12/30（2027-01-02のレポート）と12/28・1/4の週次カバレッジ**。12/23のデータ（`reports/data/2026-12-23.json`）は昼の時点で着いていたが、朝の判定はやり直していない
 - 昼の残り：タイのハブ（12/24判定）は今回リンクを足していない。判定後に同じ方法で数える。ヘッダーのメニューにベトナムのハブがない（`/vietnam/esim-comparison` へのリンク）点も、UAEのメニューとあわせてオーナー判断（サイトデザイン）
 - 朝：7日判定（12/23のレポートは夕方着のため、12/22のレポートと12/21のカバレッジで判定）。#320 streaming-vpn・#323 japan-radio・#326/#379 nordvpn-setup・#362 uae/net-guide・#365 uae/line-call-chiebukuro は未登録・GSCの表示なし、#368 uae/esim-chiebukuro は登録済みだが最終クロール9/26（書き直し前）。6本とも続ける。**12/28のカバレッジで再判定**
