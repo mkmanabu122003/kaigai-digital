@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-24 朝 時点）
+# 引き継ぎ（2026-12-24 昼 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -30,6 +30,7 @@
 - ヘッダー（`Header.tsx`）の「Wise・PayPal・銀行送金を比較」とトップのカード「Wise vs PayPal vs 銀行」が、12/24に書き直した海外送金の記事と少しずれる。サイト共通の文言なので変えていない（変えるなら「銀行5行の手数料とWise・PayPalの比べ方」）
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- 優先：`https://kaigai-digital.com/taiwan/vpn-chiebukuro`（PR #452、12/24昼の書き直し。登録済みのページ。無人の作業のため送っていない）
 - 優先：`https://kaigai-digital.com/compare/overseas-remittance`（PR #449、12/24朝の全面書き直し。登録済みのページ。無人の作業のため送っていない）
 - 優先：`https://kaigai-digital.com/thailand/net-guide`・`https://kaigai-digital.com/china/banking-access`（PR #447、12/23夕に登録済みページからのリンクを足した。リンク元4本には送らなくてよい）
 - 優先：`https://kaigai-digital.com/vietnam/net-guide`・`https://kaigai-digital.com/uae/net-guide`・`https://kaigai-digital.com/korea/net-guide`（PR #444、12/23昼に登録済みページからのリンクを足した。リンク元3本には送らなくてよい）
@@ -85,6 +86,9 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-24）
+- 昼：12/24のデータ（11/24〜12/21）は到着済み。期限の来た7日判定はなし（#403・#406 は12/27のレポート、#376・#400 は12/28のカバレッジ）。サイト全体は表示1,271・クリック23（12/20のレポートは1,214・20）
+- 昼：PR #452（Issue #451）：`/taiwan/vpn-chiebukuro` を書き直し（基本いらない→つなぎ方別の早見表→日数別のVPN費用）。トリファのVPN機能（公式：eSIMも買う人は1日200円〜、VPNだけは300円〜、買い切り、同時1台、接続先は日本だけ）をサイトで初めて扱った。マージ13:13、本番確認、ブログ村ping成功。**判定12/31（2027-01-03のレポート）**
+- 昼の残り：(1) `wallcats.net`（かべネコの料金表・無料お試しの条件）は12/24に接続できず12/1の確認分のまま。つながったら確認日を更新 (2) `/taiwan/net-guide` の description「ネット規制がなく」が、この記事の「一部のブロックはある」と少しずれる (3) `/guide/kabeneko-setup` はお試しの申し込みを「1〜2週間前」、この記事は「1週間ほど前」と案内している。次に触るときにそろえる (4) トリファのVPN機能は `/compare/best-vpn`・`/guide/hotel-wifi-safety`・韓国やタイの記事でも役に立つ見込み（7日判定の途中の記事は避ける）
 - 朝：期限の来た7日判定はなし（#403 `/china/banking-access`・#406 travel-insurance は12/27のレポート、#376・#400 は12/28のカバレッジ）
 - 朝：PR #449（Issue #408、S-21）：`/compare/overseas-remittance` を銀行5行の公式料金（12/24確認）で全面書き直し。費用の計算（1,000ドル・5,000ドル、中継銀行の手数料を自分で払う場合）、楽天銀行の夜間・休日、非居住者の制限、Wise・PayPalと同じ受取額で比べる手順、楽天銀行のシミュレーターの画面1枚（`public/images/articles/remittance/`）。`wise.com`・`revolut.com`・`paypal.com` はこの作業環境のブラウザで開けないので料金は載せていない（ほかの手段でも取りに行かない）。affiliateServices を空にして上部の自動比較表を外した。マージ09:20、本番確認、ブログ村ping成功。**判定12/31（2027-01-03のレポート）**
 - 次の候補：S-26 の残り（遠傳電信の支払い方法、ハブのFAQ「楽天モバイル」）、S-45④（expat-checklist・best-sim-number から banking-access へのリンク。12/23夕の PR #447 の4本とは別の記事なので重ならない。best-sim-number は12/28の再判定のあと）
