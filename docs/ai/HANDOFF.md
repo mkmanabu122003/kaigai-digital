@@ -87,7 +87,7 @@
 ## 完了（2026-12-24）
 - 朝：期限の来た7日判定はなし（#403 `/china/banking-access`・#406 travel-insurance は12/27のレポート、#376・#400 は12/28のカバレッジ）
 - 朝：PR #449（Issue #408、S-21）：`/compare/overseas-remittance` を銀行5行の公式料金（12/24確認）で全面書き直し。費用の計算（1,000ドル・5,000ドル、中継銀行の手数料を自分で払う場合）、楽天銀行の夜間・休日、非居住者の制限、Wise・PayPalと同じ受取額で比べる手順、楽天銀行のシミュレーターの画面1枚（`public/images/articles/remittance/`）。`wise.com`・`revolut.com`・`paypal.com` はこの作業環境のブラウザで開けないので料金は載せていない（ほかの手段でも取りに行かない）。affiliateServices を空にして上部の自動比較表を外した。マージ09:20、本番確認、ブログ村ping成功。**判定12/31（2027-01-03のレポート）**
-- 次の候補：S-26 の残り（遠傳電信の支払い方法、ハブのFAQ「楽天モバイル」）、S-45④（expat-checklist・best-sim-number から banking-access へのリンク。12/23夕の PR #447 の4本とは別の記事なので重ならない。best-sim-number は12/28の再判定のあと）、S-17 のタイ net-guide の「銀行の海外送金 1回3,000〜5,000円」が残っていれば今回の公式料金に合わせる
+- 次の候補：S-26 の残り（遠傳電信の支払い方法、ハブのFAQ「楽天モバイル」）、S-45④（expat-checklist・best-sim-number から banking-access へのリンク。12/23夕の PR #447 の4本とは別の記事なので重ならない。best-sim-number は12/28の再判定のあと）
 
 ## 完了（2026-12-23）
 - 夕：7日判定を前倒し（12/23のレポート、11/23〜12/20）。#376 `/thailand/net-guide` と #400 `/compare/best-sim-number` は2本ともGSCの表示なし・未登録（12/21のカバレッジでタイは「検出 - 未登録」、best-sim-number は「未認識」）で続ける。**12/28のカバレッジで再判定**。12/24朝の回はこの2本の判定を繰り返さなくてよい（banking-access #403 も未登録のまま）
