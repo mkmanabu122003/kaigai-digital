@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-23 夕 時点）
+# 引き継ぎ（2026-12-24 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -26,7 +26,11 @@
 - タイの統合候補 `/thailand/vpn-chiebukuro`（→ net-guide）と noindex 候補 `/thailand/netflix-vpn`（INDEX-TRIAGE）。12/14 PR #376 でハブからのリンクを外した（ページは残す）。netflix-vpn へのリンクは vpn-chiebukuro からの1本だけになった
 - ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
+- `/guide/overseas-remittance-chiebukuro`（INDEX-TRIAGE の統合候補、未認識）を `/compare/overseas-remittance` へ301で統合するか。12/24 PR #449 で統合先を公式料金に書き直したので、この記事に残る「Wise約600円」「銀行の1/10以下」などの出典のない数字と食い違う。おすすめは統合
+- ヘッダー（`Header.tsx`）の「Wise・PayPal・銀行送金を比較」とトップのカード「Wise vs PayPal vs 銀行」が、12/24に書き直した海外送金の記事と少しずれる。サイト共通の文言なので変えていない（変えるなら「銀行5行の手数料とWise・PayPalの比べ方」）
+
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- 優先：`https://kaigai-digital.com/compare/overseas-remittance`（PR #449、12/24朝の全面書き直し。登録済みのページ。無人の作業のため送っていない）
 - 優先：`https://kaigai-digital.com/thailand/net-guide`・`https://kaigai-digital.com/china/banking-access`（PR #447、12/23夕に登録済みページからのリンクを足した。リンク元4本には送らなくてよい）
 - 優先：`https://kaigai-digital.com/vietnam/net-guide`・`https://kaigai-digital.com/uae/net-guide`・`https://kaigai-digital.com/korea/net-guide`（PR #444、12/23昼に登録済みページからのリンクを足した。リンク元3本には送らなくてよい）
 - `https://kaigai-digital.com/taiwan/net-guide`（PR #441、12/23朝。中華電信の支払いの誤りを削除、子記事との重複を整理しtitle変更。12/21のカバレッジは「検出 - インデックス未登録」）、あわせて身分証の行を直した `/taiwan/esim-chiebukuro`。無人の作業のため送っていない
@@ -79,6 +83,11 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-24）
+- 朝：期限の来た7日判定はなし（#403 `/china/banking-access`・#406 travel-insurance は12/27のレポート、#376・#400 は12/28のカバレッジ）
+- 朝：PR #449（Issue #408、S-21）：`/compare/overseas-remittance` を銀行5行の公式料金（12/24確認）で全面書き直し。費用の計算（1,000ドル・5,000ドル、中継銀行の手数料を自分で払う場合）、楽天銀行の夜間・休日、非居住者の制限、Wise・PayPalと同じ受取額で比べる手順、楽天銀行のシミュレーターの画面1枚（`public/images/articles/remittance/`）。`wise.com`・`revolut.com`・`paypal.com` はこの作業環境のブラウザで開けないので料金は載せていない（ほかの手段でも取りに行かない）。affiliateServices を空にして上部の自動比較表を外した。マージ09:20、本番確認、ブログ村ping成功。**判定12/31（2027-01-03のレポート）**
+- 次の候補：S-26 の残り（遠傳電信の支払い方法、ハブのFAQ「楽天モバイル」）、S-45④（expat-checklist・best-sim-number から banking-access へのリンク。12/23夕の PR #447 の4本とは別の記事なので重ならない。best-sim-number は12/28の再判定のあと）
 
 ## 完了（2026-12-23）
 - 夕：7日判定を前倒し（12/23のレポート、11/23〜12/20）。#376 `/thailand/net-guide` と #400 `/compare/best-sim-number` は2本ともGSCの表示なし・未登録（12/21のカバレッジでタイは「検出 - 未登録」、best-sim-number は「未認識」）で続ける。**12/28のカバレッジで再判定**。12/24朝の回はこの2本の判定を繰り返さなくてよい（banking-access #403 も未登録のまま）
