@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-24 夕 時点）
+# 引き継ぎ（2026-12-25 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -30,6 +30,7 @@
 - ヘッダー（`Header.tsx`）の「Wise・PayPal・銀行送金を比較」とトップのカード「Wise vs PayPal vs 銀行」が、12/24に書き直した海外送金の記事と少しずれる。サイト共通の文言なので変えていない（変えるなら「銀行5行の手数料とWise・PayPalの比べ方」）
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- 優先：`https://kaigai-digital.com/thailand/sim-chiebukuro`・`https://kaigai-digital.com/thailand/net-guide`（PR #458、12/25朝の書き直しと料金の行の修正。sim-chiebukuro は登録済みで、最終クロールは11/18＝12/10の版もまだ読まれていない。無人の作業のため送っていない）
 - 優先：`https://kaigai-digital.com/compare/best-esim`・`https://kaigai-digital.com/compare/airalo-vs-trifa`（PR #455、12/24夕の書き直しと料金の更新。best-esim は登録済みで、最終クロールは11/26＝12/11の版もまだ読まれていない。無人の作業のため送っていない）
 - 優先：`https://kaigai-digital.com/taiwan/vpn-chiebukuro`（PR #452、12/24昼の書き直し。登録済みのページ。無人の作業のため送っていない）
 - 優先：`https://kaigai-digital.com/compare/overseas-remittance`（PR #449、12/24朝の全面書き直し。登録済みのページ。無人の作業のため送っていない）
@@ -85,6 +86,13 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-25）
+- 朝：期限の来た7日判定はなし。最新のデータは12/24のレポート（11/24〜12/21）で、12/25分はまだ届いていない。次は12/27のレポートで #403・#406（12/26の #394・#397 は変更日＋10日のレポート）
+- 朝：PR #458（Issue #457、S-48②）：`/thailand/sim-chiebukuro` を6社の公式料金の日数別比較に書き直し、`/thailand/net-guide` の料金の行を合わせた。マージ09:22、本番確認、ブログ村ping成功。**判定2027-01-01（01-04のレポート）、クロール前なら保留して1/8**。#335（12/10の版）の判定はこれにまとめる（クロールされないまま上書きした）
+- 朝の残り（期限つき）：(1) **1/1以降**：sim-chiebukuro の料金表の「（12月31日までは2,426円）」と、FAQ 1問目の「12月31日までは、Nomadの15日・通話付きが半額の…」を消す (2) **1月上旬以降**：同じ記事の「15%引きのコードを使えば、…Ubigiが最安になる」の項目を消す（best-esim の1段落と一緒に） (3) best-esim の判定のあと、Nomadを比較に足すか決める（タイは3GB 809円でUbigiより安い。韓国・台湾・アメリカも公式で確かめる）。そのとき best-esim の「タイSIMの知恵袋まとめ」のリンク文も新しい題名に合わせる (4) 画像 `trifa-thailand-7days-2026-12-10.webp` は使われていない（残してある）
+- 朝のメモ：Nomadの公式サイトは画面で通貨を円に変えられる（WebFetch はドル表示）。#376・#447 の判定では、タイのハブの料金の行が12/25に変わったことを頭に入れる（title と構成は変えていない）
+- 12/24夕の記録PR #456 の本番ビルドは成功（12/25朝に確認）
 
 ## 完了（2026-12-24）
 - 夕：期限の来た7日判定はなし（次は12/27のレポートで #403・#406。12/26の #394・#397 は変更日＋10日のレポート）
