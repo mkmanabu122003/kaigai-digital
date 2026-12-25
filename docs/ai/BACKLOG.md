@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|---|---|
 | S-1 | P2 | og-default.png が404、トップにcanonical無し | 中 | 低 | 中 | 低 | 高 | #259 / PR #262（マージ済み） |
 | S-2 | P1 | 68URL中17しかインデックスされていない。未登録51URLの棚卸しと対処案 | 高 | 中 | 高 | 中 | 中 | #266（振り分け一覧 `docs/ai/INDEX-TRIAGE.md`。統合・noindexの実行はオーナー確認後に別PR。再登録を狙う記事の加筆は経営判断エージェントが判断） |
-| S-3 | P1 | `/guide/paypay-overseas` CTR 1.1%（9.5位・282表示）のtitle/description改善 | 中 | 低 | 中 | 低 | 中 | 未 |
+| S-3 | P1 | `/guide/paypay-overseas` CTR 1.1%（9.5位・282表示）のtitle/description改善 | 中 | 低 | 中 | 低 | 中 | 済（12/6 PR #291 で全面書き直し、12/25 PR #461 で検索語〈送金・カード・国別〉に合わせて更新。判定2027-01-01） |
 | S-4 | P1 | `/guide/travel-insurance-credit-card-chiebukuro` 2.0%（294表示）のtitle改善と加筆 | 中 | 低 | 中 | 低 | 中 | 済（12/17 PR #406で全面書き直し、7日判定12/24） |
 | S-5 | P2 | `/compare/best-esim` 39位・0クリック。ビッグKW依存からの切り替え | 中 | 中 | 中 | 低 | 低 | 進行中（12/11 PR #347、12/24 PR #455 で行き先別の料金比較に。判定12/31。次の候補：国内の会社〈Glocal eSIM・World eSIM など〉を公式料金で1〜2社足す、3日・5日の料金） |
 | S-6 | P2 | 4月から未更新の記事 約40本の鮮度更新（事実確認つき） | 中 | 高 | 中 | 低 | 中 | 進行中（12/22 `/guide/esim-setup-chiebukuro` 完了・PR #431。12/21 `/guide/epos-overseas-cashing` 完了・PR #428。12/19 `/guide/wifi-rental-chiebukuro` 完了・PR #425。4/11のままの13本のうち12本は INDEX-TRIAGE の統合・noindex 候補でオーナー待ち。次は 4月から未更新の記事のうち INDEX-TRIAGE の候補でないもの） |
