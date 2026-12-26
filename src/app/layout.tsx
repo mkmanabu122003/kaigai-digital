@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import { Noto_Sans_JP } from "next/font/google";
 import Script from "next/script";
+// next/font/google はビルドのたびに Google Fonts へ取りに行き、失敗するとビルドごと落ちるため、npm パッケージの同じフォントを使う
+import "@fontsource/noto-sans-jp/400.css";
+import "@fontsource/noto-sans-jp/500.css";
+import "@fontsource/noto-sans-jp/700.css";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -8,13 +11,6 @@ import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/config";
 import { homeTitle } from "@/lib/seo";
-
-const notoSansJP = Noto_Sans_JP({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-  variable: "--font-noto-sans-jp",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -39,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ja" className={notoSansJP.variable}>
+    <html lang="ja">
       <head>
         <link
           rel="alternate"
@@ -49,7 +45,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${notoSansJP.className} flex min-h-screen flex-col pt-14 lg:pt-16`}
+        className="flex min-h-screen flex-col pt-14 lg:pt-16"
       >
         <Script id="clarity" strategy="afterInteractive">
           {`
