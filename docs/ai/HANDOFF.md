@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-26 昼 時点）
+# 引き継ぎ（2026-12-26 夕 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -31,6 +31,7 @@
 - ヘッダー（`Header.tsx`）の「Wise・PayPal・銀行送金を比較」とトップのカード「Wise vs PayPal vs 銀行」が、12/24に書き直した海外送金の記事と少しずれる。サイト共通の文言なので変えていない（変えるなら「銀行5行の手数料とWise・PayPalの比べ方」）
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/guide/surfshark-setup`（PR #474、12/26夕の書き直し。12/21のカバレッジは「URL が Google に認識されていません」。無人の作業のため送っていない）
 - 優先：`https://kaigai-digital.com/compare/best-vpn`（PR #471、12/26昼の更新。登録済みで、最終クロールは12/10。無人の作業のため送っていない）。リンク文だけ直した11本には送らなくてよい
 - 優先：`https://kaigai-digital.com/china/vpn-comparison`（PR #467、12/26朝の更新。登録済みで、最終クロールは11/23＝12/7・12/12の版もまだ読まれていない。無人の作業のため送っていない）
 - 優先：`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #464、12/25夕の更新。登録済みで、最終クロールは11/24＝12/7の版もまだ読まれていない。無人の作業のため送っていない）
@@ -93,6 +94,10 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-26）
+- 夕：期限の来た7日判定はなし（次は12/27のレポートで #403・#406）。最新のデータは昼と同じ12/26のレポート
+- 夕：PR #474（Issue #473、S-52）：`/guide/surfshark-setup` を12/26の公式情報で書き直し。昼に更新した `/compare/best-vpn` がこの記事へ案内しているのに、古い料金と「日本のNetflixが見られる」という誤りが残っていたため。URL・canonical・noindex は変えていない（noindex の可否は INDEX-TRIAGE のオーナー待ちのまま）。title・description変更、CTAは3か所のまま。マージ18:12、本番のビルド・表示・ブログ村ping成功。**判定2027-01-02（01-05のレポート）と12/28・1/4のカバレッジ**
+- 夕の残り：(1) 登録済み記事からのリンクは best-vpn と china/vpn-comparison の2本だけ。`/guide/hotel-wifi-safety`（149行付近、Surfsharkを勧めながらNordVPNの設定手順だけにリンク）と `/guide/nordvpn-setup` から1本ずつ足す案は、2本の判定（12/28）のあと (2) `articles-data/batch-2.csv` 12行に旧titleと旧い狙いが残る（記事生成のデータなので触っていない。S-31 と同じ扱い） (3) Surfsharkの料金はセール価格。鮮度チェックのたびに best-vpn・china/vpn-comparison・hotel-wifi-safety と一緒に見る (4) 本文は表込みで約5,700字。次に触るときは足さずに削る (5) 中盤CTA（「合計額を見る」）はホテルWi-Fiの節の直後にある。クリックのデータを見てから位置を考える
+- 夕のメモ：surfshark.com の料金・更新料金の表は、WebFetch だと10月の古い写しか空になる。作業用ブラウザで見る。ヘルプの iOS 設定のページに日本語版はない
 - 昼：**#394・#397 を12/26のレポート（12/23まで、変更後7日分）で確認**。2本とも表示0、12/21のカバレッジは「検出 - インデックス未登録」。元に戻さず、12/28のカバレッジで最終判定する
 - 昼：PR #471（Issue #470）：`/compare/best-vpn` を12/26の公式情報で更新（1週間〜2年の税込の合計、更新料金、VPNがいらない人、MillenVPNの買い切り、公式画面1枚）。title・description変更、URLは同じ、CTAは5か所のまま（上・下をSurfsharkに）。#434・#444・#447 で測定中のリンクはすべて残した。ほかの記事11本のリンク文「3選」を直し（updatedAt は据え置き）、`/china/vpn-comparison` には更新料金と税抜の注記だけ足した（#467 の判定はそのまま1/2）。マージ13:19、本番のビルド・表示・ブログ村ping成功。**判定2027-01-02（01-05のレポート）、クロール前なら1/9**
 - 昼の残り：(1) かべネコの料金表（wallcats.net）は今日も開けず12/1の確認分 (2) 日本から買うときの円の料金は、公式で確かめられる環境がない（ドルを1ドル161.93円で換算し、消費税10%を足した目安） (3) `/compare/best-vpn` は約5,600字。次に触るときは足さずに削る (4) トリファのVPN機能は S-47（12/31の判定のあと） (5) 次の改善は S-52（surfshark-setup の古い料金）か S-50①（kabeneko-vs-nordvpn のサーバー数、#413 の判定12/28のあと）
@@ -328,7 +333,7 @@
 - 12/18：`/china/line-vpn`（PR #338）の7日判定。インデックスされたか、「中国 LINE」系の表示、CTA（トリファ上部、かべネコ中盤・下部）の表示→クリック（`KPI.md`）
 - line-vpn の続き：(1) 日本のキャリアの国際ローミング（ahamo など）の行を、キャリア公式の中国の料金・条件を確かめてから比較表に足す (2) ~~記事下の共通比較表のトリファ料金~~ → 12/11 PR #341 で国別に出し分け済み（オーナーOK）。新しい国を足すときは `src/lib/affiliates.ts` の `priceByCountry` に公式料金を足す （本番で中国・韓国・台湾・比較LPを確認済み。気づいた点：`/korea/net-guide` 本文の「韓国プランは1GB / 7日〜」と、`/compare/airalo-vs-trifa` の料金比較表（2026年4月時点、韓国7日1GB ¥790 など）は、公式の今の料金表（3日1GB ¥790 など）と合わないので、次にどちらかの記事を直すときに公式で確かめて直す） (3) トップページの「LINEを使うVPN →」のリンク文（サイトデザイン）
 - S-18 の残り14本は多くが INDEX-TRIAGE の統合・noindex 候補。統合・noindex 候補でないのは「強化」の `/china/net-guide`・`/uae/net-guide`・`/china/banking-access`・`/guide/hotel-wifi-safety` と、「再登録を狙う」の `/china/short-trip`・`/china/expat-net-chiebukuro`。次はこの6本から、リンクの多い `/china/net-guide`（S-26 と合わせて）か、クロール済みの `/china/short-trip` を選ぶ
-- S-30 の残り（`/uae/whatsapp-line`・`/korea/vpn-chiebukuro` は統合候補、`/guide/surfshark-setup` は noindex 候補）は、INDEX-TRIAGE のオーナー判断が出るまで触らない（12/10夕に確認）。それまでは、登録済みで出典のない数字が残る記事を公式情報で直す（候補：BACKLOG S-17 の UAE・タイ・韓国 net-guide、S-18 の旧価格、S-21 の残り）
+- S-30 の残り（`/uae/whatsapp-line`・`/korea/vpn-chiebukuro` は統合候補）は、INDEX-TRIAGE のオーナー判断が出るまで触らない（12/10夕に確認）。`/guide/surfshark-setup` は12/26 PR #474 で書き直し済み（noindex の可否はオーナー待ちのまま）。それまでは、登録済みで出典のない数字が残る記事を公式情報で直す（候補：BACKLOG S-17 の UAE・タイ・韓国 net-guide、S-18 の旧価格、S-21 の残り）
 - 12/17：`/thailand/sim-chiebukuro`（PR #335）の7日判定。表示・平均順位（基準 表示28・27.4位、「タイ esim 現地」16位・「タイ sim おすすめ」65位）、CTA表示→クリック（`KPI.md`）
 - 12/17：`/guide/expat-checklist`（PR #332）の7日判定。インデックスされたか、「海外赴任 準備 チェックリスト」などの表示、CTA表示→クリック（`KPI.md`）
 - S-30（P1）：`/compare/streaming-vpn` にリンクしている約16記事の「VPNで日本の動画・radikoが見られる」趣旨と古いリンク文を直す。`/guide/japan-radio-abroad` は12/9昼に完了（PR #323）。次は `/thailand/netflix-vpn`・`/korea/netflix-chiebukuro`（#279 の残りで、韓国・タイの net-guide から直接リンクされている）、続いて `/guide/nordvpn-setup`・korea/thailand の vpn-chiebukuro
