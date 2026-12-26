@@ -79,7 +79,7 @@ VPNだけを使うなら、一番安いStarterで足りる。円は税込の目�
 
 ### 買う前に知っておきたい3つのこと
 
-- **日本のカードなら円で請求される：** 公式は、カードの発行国を優先して請求通貨を決め、日本は日本円だと[説明している](https://surfshark.com/terms-of-service/pricing)。Apple PayやPayPalは決まり方が違う。円での金額は、購入画面で確かめよう
+- **日本のカードなら円で請求される：** 公式は、カードの発行国を優先して請求通貨を決め、日本は日本円だと[説明している](https://surfshark.com/terms-of-service/pricing)。Apple PayはApple Payに設定した国、ほかの多くの支払い方法は買う時にいる場所で決まる。円での金額は、購入画面で確かめよう
 - **OneとOne+はVPN以外の機能が増えるだけ：** Oneはウイルス対策などが付き、更新後は年$99。One+の補償は米国在住者向けだ
 - **無料体験は、初めての人の1年・2年プランだけ：** 7日間で3台まで。支払い方法の登録がいる。使わないなら7日以内に自動更新を止める（[公式の説明](https://surfshark.com/vpn-free-trial)）
 
@@ -128,7 +128,7 @@ iPhoneの場合は、次の順番で進む。
 |---|---|---|
 | Auto connect（自動接続） | オン | ネットにつながるとVPNも自動で入る。iPhoneは最後に使った接続先につながる |
 | Trusted networks（信頼できるネットワーク） | 自宅だけ登録 | 登録したWi-FiではVPNが入らない。ホテルや空港は登録しない |
-| Kill Switch | オン | VPNが切れたら通信を止める。iPhone版は「再接続して接続を保つ」という説明。Androidは端末側の「VPN以外の接続をブロック」も使える |
+| Kill Switch | オン | VPNが切れたら通信を止める。iPhone版は「再接続して接続を保つ」という説明。Androidは端末側の「常時接続VPN」と「VPN以外の接続をブロック」も使える |
 | Protocol（接続の方式） | Automatic（自動） | 繋がらない時だけ変える |
 | CleanWeb | 好みで | 広告や危険なサイトを防ぐ。VPN接続中だけ働く |
 
@@ -138,7 +138,7 @@ iPhoneの場合は、次の順番で進む。
 
 ホテルのWi-Fiは、部屋番号などを入れるログイン画面が出ることが多い。VPNが先につながると、この画面が出ない場合がある。
 
-1. 自動接続とKill Switchをいったんオフにする。Androidで「VPN以外の接続をブロック」をオンにした人は、それもオフにする
+1. 自動接続とKill Switchをいったんオフにする。Androidの端末側で「常時接続VPN」と「VPN以外の接続をブロック」をオンにした人は、それもオフにする
 2. Wi-Fiにつなぎ、ログイン画面の手続きを済ませる
 3. Surfsharkをつなぎ、オフにした設定を戻す
 
@@ -172,7 +172,7 @@ Surfsharkは、家族にアカウントの情報を伝えて使ってもらう�
 
 プロトコルは、速さならWireGuard、不安定な回線ならOpenVPNが[公式の案内](https://support.surfshark.com/hc/en-us/articles/39725236582418-How-to-customize-your-Surfshark-settings-on-iOS)だ。制限のある公共Wi-Fiなどでは、「Advanced settings」の「No Borders」もオンにしてみよう。
 
-VPN中に日本のサイトだけ開けない時は、「Bypasser」にそのサイトを登録すると、VPNを通さずにつながる。
+VPN中に日本のサイトだけ開けない時は、「VPN settings」の「Bypasser」にそのサイトを登録すると、VPNを通さずにつながる。Androidで「VPN以外の接続をブロック」をオンにしていると、この機能は働かない。
 
 **中国に行く人は、別の準備がいる。** 公式は、アプリで繋がらない場合に手動のWireGuard接続を勧めている。設定ファイルは日本で作っておこう。手順と他社との違いは[中国で使えるVPN3社の比較](/china/vpn-comparison)で解説している。
 
