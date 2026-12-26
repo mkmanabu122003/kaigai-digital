@@ -1,6 +1,6 @@
 ---
-title: Surfsharkの使い方｜登録から接続まで初心者ガイド【図解あり】
-description: Surfsharkの登録・プラン選択・アプリインストール・接続方法を初心者向けに図解で解説。無制限台数接続や家族共有のやり方、30日返金保証の手順まで網羅。
+title: Surfsharkの使い方｜登録・アプリ設定から自動更新の止め方まで【2026年】
+description: Surfsharkの使い方を公式情報（2026年12月確認）で整理。期間別の料金と更新額、アプリの入れ方、出発前の設定、家族での共有、繋がらない時の順番、自動更新の止め方と返金の条件まで。
 category: guide
 tags:
   - Surfshark
@@ -9,194 +9,214 @@ tags:
   - VPN
   - 無制限台数
 publishedAt: '2026-03-22'
-updatedAt: '2026-04-11'
+updatedAt: '2026-12-26'
 author: Kaigai Digital 編集部
 relatedSlugs:
   - compare/best-vpn
-  - compare/streaming-vpn
+  - guide/hotel-wifi-safety
   - guide/nordvpn-setup
   - guide/expat-checklist
 affiliateServices:
   - surfshark
 faq:
-  - question: Surfsharkは何台まで同時接続できますか？
-    answer: 台数制限なし。1つのアカウントでスマホ、PC、タブレット、スマートTVなど何台でも同時接続できる。家族全員で共有しても追加料金はかからない。
-  - question: SurfsharkとNordVPNはどちらがおすすめですか？
+  - question: Surfsharkは何台まで同時に使えますか？
     answer: >-
-      コスパと台数を重視するならSurfshark、速度と安定性を重視するならNordVPN。Surfsharkは$1.99/月で台数無制限、NordVPNは$3.39/月で最大10台。家族で使うならSurfsharkが有利だ。
-  - question: Surfsharkで日本のNetflixは見られますか？
-    answer: 日本サーバーに接続すれば視聴可能だ。Surfsharkは主要な動画配信サービスのブロック解除に対応している。
-  - question: Surfsharkの30日返金保証はどうやって申請しますか？
+      Starter・One・One+のどのプランも、VPNは台数無制限です。例外は2つあります。7日間の無料体験中は3台まで、One以上に付くウイルス対策（Antivirus）は5台までです（公式ヘルプ・利用規約、2026年12月26日確認）。
+  - question: Surfsharkは無料で試せますか？
     answer: >-
-      公式サイトのライブチャットまたはメールで返金を申請する。理由を聞かれるが「サービスが合わなかった」で問題ない。申請から5〜10営業日で返金される。
+      公式サイトの1年・2年プランに、7日間の無料体験があります。支払い方法の登録が必要で、期間中に自動更新を止めないと、選んだプランの料金がかかります。1か月プランは対象外です（公式サイト、2026年12月26日確認）。
+  - question: Surfsharkの自動更新はどこで止めますか？
+    answer: >-
+      公式サイトで買った場合は、Surfsharkのマイアカウントにログインし、サブスクリプションの「Payments（支払い）」の画面で自動更新を止めます。App StoreやGoogle Playで買った場合は、それぞれのストアの設定で止めます。止めても、支払い済みの期間は使えます（公式ヘルプ、2026年12月26日確認）。
+  - question: Surfsharkで日本のサーバーにつなげば、海外でTVerやNetflixは見られますか？
+    answer: >-
+      見られるとは言えません。TVerはVPNでの視聴をサポート対象外とし、NetflixはVPN利用中に見られる作品が限られることがあると案内しています（各社の公式ヘルプ、2026年12月確認）。海外でのVPNは、ホテルや空港のWi-Fiの安全対策として使うのが確実です。
 seo:
   canonical: ''
   noindex: false
 ---
 
-## 結論：Surfsharkは「台数無制限」で家族利用に最強
+## 結論：Surfsharkは「買う→ログイン→Connect」。出発前に決めるのは更新と設定
 
-Surfsharkの最大の強みは、**1アカウントで接続台数が無制限**という点だ。月額$1.99からという価格で、家族全員のデバイスをカバーできる。公式仕様を整理すると、4人家族で計8台のデバイスを1契約でまかなえるコスパは他社を圧倒している。
+Surfsharkは、アプリを入れてログインし、「Connect（接続）」を押せば使える。迷いやすいのは操作よりも、**プランの期間・自動更新・返金の条件**だ。公式の料金ページとヘルプ（2026年12月26日確認）をもとに、出発前にやることを順番に並べた。
 
-この記事では、Surfsharkの登録から接続、家族との共有方法までをステップバイステップで解説する。
+| やること | 要点 | この記事の節 |
+|---|---|---|
+| プランを選ぶ | VPNだけならStarter。3か月以上使うなら1年か2年 | 料金 |
+| アプリを入れる | 持っていく端末すべてに、日本で入れてログイン | Step 1 |
+| 出発前の設定 | 自動接続とKill Switch。初期の画面例ではどちらもオフ | Step 2 |
+| 家族の端末に入れる | 台数無制限。コードでログインできる | Step 3 |
+| 繋がらない時 | 接続先を変える → プロトコルを変える | Step 4 |
+| 更新を止める・返金 | 返金は初回だけ、購入から30日以内 | Step 5 |
 
-<CTA service="surfshark" placement="top" />
+この記事は公式情報を整理したもので、**編集部はアプリの操作や速度の測定をしていない。** 設定の名前は英語版の公式ヘルプの表記で、日本語表示のアプリでは言葉が違うことがある。
 
-## Step 1：Surfsharkに登録する
+<CTA service="surfshark" placement="top" text="Surfsharkを30日返金保証で試す" />
 
-公式サイトから登録を進める。
+## Surfsharkの料金：最初に払う額と、更新後の額
 
-1. [Surfshark公式サイト](https://surfshark.com/)にアクセス
-2. 「Surfsharkを入手する」をクリック
-3. メールアドレスを入力
-4. パスワードを設定
+VPNだけを使うなら、一番安いStarterで足りる。円は税込の目安だ。
 
-[IMAGE: Surfshark公式サイトのトップページ。「Surfsharkを入手する」ボタンの位置を示す]
+| Starterの期間 | 表示の月額 | 最初に払う額 | 使える期間 | 更新後 |
+|---|---|---|---|---|
+| 1か月 | $18.95 | $18.95（約3,380円） | 1か月 | 毎月$18.95 |
+| 1年 | $2.99 | $44.85（約7,990円） | 15か月 | 年$79（約14,070円） |
+| 2年 | $2.09 | $56.43（約10,050円） | 27か月 | 年$79（約14,070円） |
 
-## Step 2：プランを選択して支払う
+出典：[料金ページ](https://surfshark.com/pricing)・[更新料金のページ](https://surfshark.com/terms-of-service/pricing)（2026年12月26日確認）。円は1ドル161.93円（12月25日の相場）で換算し、消費税10%を足して10円単位に丸めた。
 
-Surfsharkには3つの料金プランがある。
+![Surfshark公式の更新料金の表。Starterは1か月18.95ドル、1年79ドル、2年79ドル（更新後は1年ごと）](/images/articles/surfshark/surfshark-starter-renewal-2026-12-26.webp)
 
-| プラン | 月額料金 | 特徴 |
-|--------|----------|------|
-| 2年プラン | **$1.99/月** | 最安。台数無制限でこの価格は破格 |
-| 1年プラン | $3.99/月 | 中期利用向け |
-| 1ヶ月プラン | $15.45/月 | 短期のお試し向け |
+*Starterの更新料金（税抜）。2年プランも、更新後は1年ごとの契約になる。出典：[Surfshark公式](https://surfshark.com/terms-of-service/pricing)（2026年12月26日撮影）*
 
-**2年プランの$1.99/月が圧倒的にお得だ。** NordVPNの$3.39/月と比べても約40%安い。しかも台数無制限。コスパでは他社を寄せ付けない。
+### どの期間を選ぶか（編集部の試算）
 
-[IMAGE: Surfsharkのプラン選択画面。2年プランに「最もお得」のラベルが表示されている]
+| 使う長さ | 選ぶプラン | 理由 |
+|---|---|---|
+| 2か月まで | 1か月 | 2回払っても$37.90。1年プランの$44.85より安い |
+| 3〜15か月 | 1年 | 1か月プランは3回で$56.85になり、1年プランを超える |
+| 16か月以上 | 2年 | 1年プランを更新すると合計$123.85。2年プランなら$56.43 |
 
-支払い方法はクレジットカード、PayPal、Google Pay、暗号通貨に対応。
+**1〜2週間の旅行だけなら、Surfsharkは割高だ。** ほかの会社の短期プランや無料お試しのほうが安い。[海外で使うVPN4社の期間別の費用](/compare/best-vpn)で比べてほしい。
 
-1. 2年プランを選択（推奨）
-2. 支払い方法を選ぶ
-3. 支払い情報を入力して完了
+### 買う前に知っておきたい3つのこと
 
-30日返金保証が付いているため、試して合わなければ返金できる。他サービスとの比較は[海外で使うVPNの料金比較](/compare/best-vpn)を参照してほしい。
+- **日本のカードなら円で請求される：** 公式は、カードの発行国を優先して請求通貨を決め、日本は日本円だと説明している。円での金額は、購入画面で確かめよう
+- **OneとOne+はVPN以外の機能が増えるだけ：** Oneはウイルス対策や情報漏えいの通知が付く。更新後は年$99で、Starterより$20高い。One+の補償は米国在住者向けだ
+- **無料体験は1年・2年プランだけ：** 7日間で3台まで。支払い方法の登録がいる。使わないなら7日以内に自動更新を止める（[公式の説明](https://surfshark.com/vpn-free-trial)）
 
-## Step 3：アプリをインストールする
+## Step 1：アプリを入れてログインする
 
-Surfsharkは主要なOS・デバイスすべてに対応している。
+[公式の料金ページ](https://surfshark.com/pricing)でプランを選び、メールアドレスと支払い方法を登録する。返金を考えるなら、アプリのストアではなく公式サイトで買うと、窓口がSurfsharkにまとまる。
 
-### iPhone
+次に、端末ごとにアプリを入れる。
 
-1. App Storeで「Surfshark」を検索
-2. 「入手」をタップ
-3. インストール後、アカウントでログイン
+| 端末 | 入手先 | 必要なOS | 公式の手順 |
+|---|---|---|---|
+| iPhone | App Store | iOS 17以降 | [iOS](https://support.surfshark.com/hc/en-us/articles/360010801220-How-to-set-up-Surfshark-VPN-on-iOS) |
+| Android | Google Play | Android 7.0以降 | [Android](https://support.surfshark.com/hc/en-us/articles/360010921959-How-to-set-up-Surfshark-VPN-on-Android) |
+| Windows | 公式サイト | Windows 7以降（7・8は旧版アプリ） | [Windows](https://support.surfshark.com/hc/en-us/articles/360009416914-How-to-set-up-Surfshark-VPN-on-Windows) |
+| Mac | App Store | macOS 12以降 | [macOS](https://support.surfshark.com/hc/en-us/articles/360022825034-How-to-set-up-Surfshark-VPN-on-macOS) |
 
-[IMAGE: App StoreのSurfsharkアプリページ]
+iPhoneの場合は、次の順番で進む。
 
-### Android
+1. アプリを開き「Log in（ログイン）」を押す
+2. メールアドレスとパスワードを入れる
+3. VPNの構成を追加する確認が出たら「許可」を押す
+4. 「Connect」を押す。おすすめの一番速い接続先につながる
+5. 画面が「Connected（接続済み）」に変わったことを確かめる
 
-1. Google Playで「Surfshark」を検索
-2. 「インストール」をタップ
-3. アプリを起動してログイン
+国を選ぶときは、接続先の欄を押し、一覧から国や都市を選ぶ。公共Wi-Fiの安全のために使うだけなら、国を選ぶ必要はない。
 
-### PC（Windows / Mac）
+**スマホもパソコンも、日本にいるうちにログインまで済ませよう。** 国によっては、VPN会社のサイトを開けないことがある。
 
-1. Surfshark公式サイトから「アプリ」ページへ移動
-2. OSに合ったバージョンをダウンロード
-3. インストーラーを実行
-4. アカウントでログイン
+## Step 2：出発前に自動接続とKill Switchを設定する
 
-[IMAGE: Surfsharkダウンロードページ。対応OS一覧が表示されている]
+公式ヘルプのiPhoneの画面例では、自動接続もKill Switchも**オフ**になっている。入れただけでは、つなぎ忘れを防げない。
 
-## Step 4：初期設定を行う
+![Surfshark公式ヘルプに載っているiPhoneアプリのVPN settings画面。Auto connectはOff、Kill Switchもオフ、ProtocolはAutomatic](/images/articles/surfshark/surfshark-ios-vpn-settings-help-2026-12-26.webp)
 
-インストール後、以下の設定を済ませておこう。
+*iPhone版の「VPN settings」。出典：[Surfshark公式ヘルプ](https://support.surfshark.com/hc/en-us/articles/39725236582418-How-to-customize-your-Surfshark-settings-on-iOS)（英語、2026年12月26日撮影）*
 
-### 自動接続の設定
+どの端末も「Settings（設定）」→「VPN settings」の中にある。
 
-1. アプリ内の「設定」→「VPN設定」を開く
-2. 「自動接続」をONにする
-3. 接続先を「最速のロケーション」または「日本」に設定
+| 設定 | すすめる状態 | 公式の説明と注意 |
+|---|---|---|
+| Auto connect（自動接続） | オン | ネットにつながるとVPNも自動で入る。iPhoneは最後に使った接続先につながる |
+| Trusted networks（信頼するWi-Fi） | 自宅だけ登録 | 登録したWi-FiではVPNが入らない。ホテルや空港は登録しない |
+| Kill Switch | オン | VPNが切れたら通信を止める。iPhone版は「再接続して接続を保つ」という説明 |
+| Protocol（接続の方式） | Automatic（自動） | 繋がらない時だけ変える |
+| CleanWeb | 好みで | 広告や危険なサイトを防ぐ。VPN接続中だけ働く |
 
-[IMAGE: Surfsharkの自動接続設定画面]
+出典：[iOSの設定](https://support.surfshark.com/hc/en-us/articles/39725236582418-How-to-customize-your-Surfshark-settings-on-iOS)・[Androidの設定](https://support.surfshark.com/hc/en-us/articles/40576738905746-How-to-customize-your-Surfshark-settings-on-Android)・[Kill Switch](https://support.surfshark.com/hc/en-us/articles/360016978413-How-to-use-Kill-Switch)（いずれも英語、2026年12月26日確認）
 
-### キルスイッチの設定
+Androidには、端末側にも「常時接続VPN」と「VPN以外の接続をブロック」がある。より確実に止めたい人は、こちらも使える。
 
-1. 「設定」→「VPN設定」→「キルスイッチ」
-2. トグルをONにする
+### ホテルや空港では、ログイン画面を先に済ませる
 
-VPN接続が途切れた際に通信を遮断する安全機能だ。海外のフリーWi-Fiを使う場面では必ずONにしておこう。
+ホテルのWi-Fiは、部屋番号などを入れるログイン画面が出ることが多い。VPNが先につながると、この画面が出ない場合がある。
 
-### CleanWeb（広告ブロック）の設定
+1. 自動接続とKill Switchをいったんオフにする
+2. Wi-Fiにつなぎ、ログイン画面の手続きを済ませる
+3. Surfsharkをつなぎ、2つの設定を戻す
 
-Surfsharkには広告・トラッカーをブロックする「CleanWeb」機能が標準搭載されている。
+これはNordVPNの公式ヘルプの順番を、Surfsharkの設定に当てはめた編集部の整理だ。詳しくは[ホテルWi-Fiのログイン画面とVPNの順番](/guide/hotel-wifi-safety)にまとめた。
 
-1. 「設定」→「VPN設定」→「CleanWeb」
-2. トグルをONにする
+<CTA service="surfshark" placement="middle" text="Surfsharkの公式サイトで合計額を見る" />
 
-追加アプリ不要で広告ブロックができるのはSurfsharkならではの利点だ。
+## Step 3：家族の端末で共有する
 
-[IMAGE: CleanWebの設定画面。トグルがONの状態]
+Surfsharkは、家族にアカウントの情報を伝えて使ってもらうことを[公式ヘルプ](https://support.surfshark.com/hc/en-us/articles/360003069434-How-many-devices-can-I-use-with-Surfshark-simultaneously)で認めている。追加の料金はない。アカウントを売ったり、他人に譲ったりするのは規約違反だ。
 
-<CTA service="surfshark" placement="middle" />
+家族の端末には、[ログインコード](https://support.surfshark.com/hc/en-us/articles/4407687786386-How-to-log-in-with-code)を使うと、パスワードを打たずに済む。
 
-## Step 5：VPNに接続する
+1. 家族の端末でアプリを開き「Logged in on another device?」を選ぶ
+2. 6文字のコードかQRコードが出る。画面は閉じない
+3. 自分の端末で「Settings」→「My account」→「Enter login code」を開く
+4. コードを入れて「Log in」を押す。QRコードならカメラで読み取る
 
-### クイック接続
+コードは数分で切り替わる。**離れて暮らす家族とは、出発前に一緒にいるうちに済ませると楽だ。**
 
-1. アプリを開く
-2. 「クイック接続」をタップ
-3. 最適なサーバーに自動接続される
+## Step 4：Surfsharkが繋がらない時に試す順番
 
-[IMAGE: Surfsharkアプリのメイン画面。「クイック接続」ボタンが中央に表示されている]
+[公式ヘルプ](https://support.surfshark.com/hc/en-us/articles/27220981921554-How-to-troubleshoot-no-internet-after-connecting-to-SurfsharkVPN)の順番に沿って、上から試す。
 
-### 国を指定して接続
+1. **接続先を変える：** 別の国や都市をいくつか試す
+2. **プロトコルを変える：** 「VPN settings」→「Protocol」で別の方式を選ぶ
+3. **ほかのアプリを止める：** 別のVPN、ウイルス対策、広告ブロックのアプリ
+4. **IPv6を切る：** iPhoneは端末側で切れず、Wi-Fiルーターでの設定になる
+5. **アプリを更新するか、入れ直す**
+6. **端末を再起動する**
 
-日本のサーバーに接続すれば、海外から日本の動画配信サービスを視聴可能だ。
+プロトコルは、速さならWireGuard、不安定な回線ならOpenVPNが公式の案内だ。職場や学校など制限のあるWi-Fiでは、「Advanced settings」の「No Borders」をオンにする方法もある。
 
-1. 画面下部の「ロケーション」をタップ
-2. サーバー一覧から「Japan」を選択
-3. タップして接続
+**中国に行く人は、別の準備がいる。** 公式は、アプリで繋がらない場合に手動のWireGuard接続を勧めている。設定ファイルは日本で作っておこう。手順と他社との違いは[中国で使えるVPN3社の比較](/china/vpn-comparison)で解説している。
 
-動画配信に最適なVPNの比較は[動画配信向けVPN比較](/compare/streaming-vpn)で確認できる。
+日本の動画を見る目的なら、VPNで見られる保証はない。先に[海外から日本の動画を見る方法（サービス別の公式の案内）](/compare/streaming-vpn)を確かめてほしい。
 
-## Step 6：家族でアカウントを共有する
+## Step 5：自動更新を止める・返金を申請する
 
-Surfsharkの台数無制限を最大限活用する方法を紹介する。
+自動更新を止めることと返金は、**別の手続き**だ。更新を止めただけでは、払ったお金は戻らない。
 
-### 共有の手順
+### 自動更新の止め方（公式サイトで買った場合）
 
-1. 家族にSurfsharkのログイン情報（メールアドレスとパスワード）を共有
-2. 家族のデバイスにSurfsharkアプリをインストール
-3. 共有したアカウントでログイン
+1. Surfsharkのサイトで「My account」にログインする
+2. 右上のアカウントの表示から、サブスクリプションの画面を開く
+3. 「Payments（支払い）」を開く
+4. 自動更新のキャンセルを選び、確定する
 
-これだけで完了だ。追加料金は一切かからない。
+止めたあとも、支払い済みの期間は使える。App StoreやGoogle Playで買った人は、ストアのサブスクリプションの設定で止める（[公式ヘルプ](https://support.surfshark.com/hc/en-us/articles/360003069694-How-to-cancel-auto-renewal-for-your-Surfshark-subscription)）。1年・2年プランは、更新の30日前にメールで知らせが来る。
 
-### 共有時の注意点
+### 返金の条件は、買った場所で変わる
 
-- **パスワードは家族専用のものに変更しておく**と安全だ
-- 全員が同時に同じ国のサーバーに接続しても問題ない
-- 各デバイスで異なる国に接続することも可能
+| 買った場所 | 返金の窓口 | 期限 |
+|---|---|---|
+| 公式サイト | Surfsharkのライブチャット | 初回の購入から30日以内 |
+| Google Play | 48時間以内はGoogle、その後はSurfshark | 初回の購入から30日以内 |
+| App Store | Apple | Appleの判断による |
 
-たとえば4人家族がそれぞれ別の国サーバーに同時接続しても、料金は月$1.99のまま。1人あたり約$0.50という計算は、家族利用で圧倒的なコスパになる。
+出典：[公式の返金ポリシー](https://support.surfshark.com/hc/en-us/articles/360003103653-What-is-Surfshark-s-refund-policy)（2026年12月26日確認）
 
-NordVPNと迷っている場合は、[NordVPNの使い方ガイド](/guide/nordvpn-setup)も参考にしてほしい。台数を気にせず使いたいならSurfshark、速度と安定性を重視するならNordVPNという選び方で問題ない。
+返金されないのは、次のような場合だ。
 
-## 30日返金保証の使い方
+- 更新で払った分
+- 以前に返金を受けたことがある人
+- プリペイドカードやギフトカードで払った分（[利用規約](https://surfshark.com/terms-of-service)）
+- 専用IPなど、返金の対象外のオプションを付けた場合
 
-Surfsharkも30日間の返金保証を提供している。
+**プリペイド型のカードで払うと返金保証が使えない。** 返金の可能性を残すなら、クレジットカードかPayPalで払おう。
 
-1. Surfshark公式サイトの右下「チャット」アイコンをクリック
-2. ライブチャットで「返金をお願いしたい」と伝える
-3. 簡単な理由を聞かれるので回答
-4. 5〜10営業日で返金完了
+## 出発前のチェックリスト
 
-ライブチャットは24時間対応。英語だが、「I'd like a refund」と送れば手続きが始まる。
+- □ 使う長さに合うプランを、公式サイトで買った
+- □ 更新日と、返金の期限（購入から30日）をカレンダーに入れた
+- □ 持っていく端末すべてで、ログインと接続を確かめた
+- □ 自動接続とKill Switchをオンにし、自宅のWi-Fiだけを登録した
+- □ 家族の端末にも、コードでログインした
+- □ 続けて使わないなら、自動更新を止めた
 
-## まとめ
-
-Surfsharkの導入手順を整理する。
-
-1. 公式サイトで登録（2年プラン$1.99/月が最安）
-2. アプリをインストール
-3. 自動接続・キルスイッチ・CleanWebをON
-4. クイック接続または国を選んで接続
-5. 家族にはログイン情報を共有するだけ
-
-**台数無制限・月額$1.99**という条件は、家族利用や複数デバイス持ちには最適解だ。海外赴任の準備を包括的に進めたい場合は[海外赴任デジタル準備チェックリスト](/guide/expat-checklist)も活用してほしい。
+NordVPNと迷っているなら、[NordVPNの使い方と設定](/guide/nordvpn-setup)も見ておこう。NordVPNは同時10台までで、サーバーのある国が多い。SIMや送金など、VPN以外の準備は[海外赴任デジタル準備チェックリスト](/guide/expat-checklist)で確認できる。
 
 <CTA service="surfshark" placement="bottom" />
+
+※VPNの利用は渡航先の法律に従い、ご自身の責任で行ってください。当サイトは特定の国でのVPN利用を推奨するものではありません。
