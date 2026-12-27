@@ -81,7 +81,7 @@ export default async function CountryPage({ params }: Props) {
           <p className="mt-3 text-sm">
             <Link
               href={`/${country.id}/net-guide`}
-              className="font-medium text-primary-700 underline"
+              className="inline-block py-1 font-medium text-primary-700 underline"
             >
               {country.name}のネット環境と出発前の準備をくわしく見る
             </Link>
