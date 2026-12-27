@@ -50,3 +50,4 @@
 | compare/best-vpn | 海外おすすめVPN 3選 | ✅ |
 | china/line-vpn | 中国でLINEを使う方法 | ✅ |
 | guide/expat-checklist | 海外赴任デジタル準備チェックリスト | ✅ |
+| guide/travel-data-usage | 海外旅行に必要なギガ数（日数・使い方別） | ✅ |
