@@ -7,7 +7,7 @@ export const siteConfig = {
   author: {
     name: "編集部",
     role: "Kaigai Digital 編集部",
-    bio: "海外渡航のデジタル環境に精通した編集チーム。VPN・eSIM・送金・保険などを実地検証し、最新情報をお届けします。",
+    bio: "海外渡航者向けのデジタル情報を扱う編集チーム。VPN・eSIM・送金・保険などの公式情報を確かめ、整理してお届けします。",
   },
   ga4Id: process.env.NEXT_PUBLIC_GA4_ID || "G-XXXXXXXXXX",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://kaigai-digital.com",

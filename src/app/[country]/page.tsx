@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCountryById, countries } from "@/lib/countries";
 import { getArticlesByCountry } from "@/lib/mdx";
@@ -59,6 +60,23 @@ export default async function CountryPage({ params }: Props) {
           <p className="mt-4 text-base leading-relaxed text-neutral-700">
             {country.description}
           </p>
+          <p className="mt-2 text-xs leading-relaxed text-neutral-700">
+            出典：
+            {country.sources.map((source, i) => (
+              <span key={source.href}>
+                {i > 0 && "、"}
+                <a
+                  href={source.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-primary-700"
+                >
+                  {source.label}
+                </a>
+              </span>
+            ))}
+            （{country.sourcesCheckedAt}確認）
+          </p>
         </div>
 
         {/* VPN recommendation for high-restriction countries */}
@@ -70,12 +88,29 @@ export default async function CountryPage({ params }: Props) {
             <p className="mt-2 text-sm leading-relaxed text-neutral-700">
               {country.vpnNotice.body}
             </p>
+            {country.vpnNotice.links && (
+              <ul className="mt-3 space-y-1 text-sm">
+                {country.vpnNotice.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="font-medium text-primary-700 underline"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
             <AffiliateButton
               serviceId={country.vpnNotice.serviceId}
               placement="top"
               text={country.vpnNotice.ctaText}
               articleSlug={countryId}
             />
+            <p className="text-xs text-neutral-700">
+              ※このボタンは広告（アフィリエイトリンク）です
+            </p>
           </section>
         )}
 
