@@ -147,10 +147,10 @@ export default function HomePage() {
               <span className="text-3xl" aria-hidden="true">🇨🇳</span>
               <div>
                 <h2 className="text-lg font-bold text-neutral-900 lg:text-xl">
-                  中国渡航の方へ — LINE・Google・Instagramはそのままでは繋がりません
+                  中国渡航の方へ — 中国本土では、LINE・Google・Instagramがそのままでは繋がりません
                 </h2>
                 <p className="mt-1 text-sm text-neutral-700">
-                  使う方法は、VPN不要タイプのeSIMか中国向けの方式を持つVPN。どちらも日本で準備してから出発しましょう。
+                  使う方法は2つ。VPN不要タイプのeSIMか、中国向けの方式を持つVPNです。どちらも日本で準備してから出発しましょう。
                 </p>
               </div>
             </div>

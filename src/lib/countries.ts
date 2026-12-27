@@ -6,12 +6,15 @@ export type Country = {
   region: string;
   internetRestriction: number; // 1-5 (5=最も厳しい)
   description: string;
-  // description と vpnNotice の根拠。国別トップ（/[country]）に確認日つきで出す
+  // description と notice の根拠。国別トップ（/[country]）に確認日つきで出す
   sources: { label: string; href: string }[];
   sourcesCheckedAt: string; // 出典を確かめた日（例：2026年12月27日）
-  vpnNotice?: {
+  updatedAt: string; // 説明を直した日（YYYY-MM-DD）。サイトマップの lastmod に使う
+  // 国別トップの注意書きの枠（通信の規制が強い国だけ）。ボタンは広告
+  notice?: {
     heading: string;
-    body: string;
+    points: { label: string; text: string }[];
+    note?: string;
     links?: { label: string; href: string }[]; // サイト内の詳しい記事
     serviceId: string;
     ctaText?: string;
@@ -27,22 +30,32 @@ export const countries: Country[] = [
     region: "アジア",
     internetRestriction: 5,
     description:
-      "中国本土の回線では、LINE・Google・YouTubeなどがそのままでは使えない。VPN不要タイプのeSIMか、中国向けの方式を持つVPNを、日本にいるうちに準備する。",
+      "LINEやGoogleは、中国本土の回線ではそのままでは使えない。VPN不要タイプのeSIMか、中国向けの方式を持つVPNを、日本にいるうちに準備する。香港・マカオは規制の対象外。",
     sources: [
       { label: "トリファ「中国のeSIM」", href: "https://www.trifa.co/ja/countries/china" },
       { label: "中国国務院の国際接続の規定（第6条・第14条）", href: "https://www.cac.gov.cn/1996-02/02/c_126468621.htm" },
-      { label: "かべネコVPN公式", href: "https://kabeneko.biz/" },
     ],
     sourcesCheckedAt: "2026年12月27日",
-    vpnNotice: {
+    updatedAt: "2026-12-27",
+    notice: {
       heading: "中国でLINE・Googleを使う方法は2つ",
-      body: "1つは、インターネットの出口が中国本土の外にあるeSIM。トリファは、規制を避けるためのVPNを別に契約する必要はないと案内している。もう1つは、中国向けの方式を持つVPN。ただし中国の規定は、国が認めた回線以外で海外につなぐことを個人にも禁じ、警告や罰金を定めている。条文と処分の例を読んでから、使うかどうかを決めてほしい。どの方法も、中国での接続は保証されていない。VPNを選ぶなら、かべネコVPNは最長21日間、無料で試せる（クレカ不要・自動課金なし）。",
+      points: [
+        {
+          label: "VPN不要タイプのeSIM",
+          text: "インターネットの出口が中国本土の外にある。トリファは、規制を避けるためのVPNを別に契約する必要はないと案内している。",
+        },
+        {
+          label: "中国向けの方式を持つVPN",
+          text: "ホテルのWi-Fiでも使える。ただし中国の規定は、国が認めた回線以外で海外につなぐことを個人にも禁じ、警告や罰金を定めている。使うかどうかは、下の「条文と処分の例」を読んでから決めてほしい。",
+        },
+      ],
+      note: "どちらも日本にいるうちに準備する。中国での接続は、どの方法も保証されていない。",
       links: [
         { label: "中国でLINEを使う方法（eSIMとVPNの違い）", href: "/china/line-vpn" },
         { label: "中国でVPNは違法？条文と処分の例", href: "/china/vpn-legal-chiebukuro" },
       ],
-      serviceId: "kabeneko",
-      ctaText: "かべネコVPNを21日間無料で試す（クレカ不要）",
+      serviceId: "trifa",
+      ctaText: "トリファで中国のeSIM料金を見る（日本語サポート）",
     },
   },
   {
@@ -58,6 +71,7 @@ export const countries: Country[] = [
       { label: "Freedom House「Freedom on the Net 2025」タイ", href: "https://freedomhouse.org/country/thailand/freedom-net/2025" },
     ],
     sourcesCheckedAt: "2026年12月27日",
+    updatedAt: "2026-12-27",
   },
   {
     id: "vietnam",
@@ -67,11 +81,12 @@ export const countries: Country[] = [
     region: "アジア",
     internetRestriction: 3,
     description:
-      "LINEやGoogleが遮断されたという報告は見つかっていない。一方で、2025年5月に政府がTelegramの遮断を命じた。データ通信は、eSIMか日本の携帯のローミングで用意する。",
+      "LINEやGoogleは、遮断の報告が見つからず、VPNなしで使える前提でよい。ただし一部のサイトのブロックはあり、2025年5月には政府がTelegramの遮断を命じた。データ通信は、eSIMか日本の携帯のローミングで用意する。",
     sources: [
       { label: "Freedom House「Freedom on the Net 2025」ベトナム", href: "https://freedomhouse.org/country/vietnam/freedom-net/2025" },
     ],
     sourcesCheckedAt: "2026年12月27日",
+    updatedAt: "2026-12-27",
   },
   {
     id: "korea",
@@ -81,11 +96,12 @@ export const countries: Country[] = [
     region: "アジア",
     internetRestriction: 1,
     description:
-      "LINE・Google・InstagramなどはVPNなしで使える。ブロックされているサイトは一部ある。データ通信はeSIMなどで用意し、地図はNAVERマップを入れておく。",
+      "LINE・Google・InstagramなどはVPNなしで使える。地図はNAVERマップを入れておく。データ通信はeSIMなどで用意する。一部のサイトはブロックされている。",
     sources: [
       { label: "Freedom House「Freedom on the Net 2025」韓国", href: "https://freedomhouse.org/country/south-korea/freedom-net/2025" },
     ],
     sourcesCheckedAt: "2026年12月27日",
+    updatedAt: "2026-12-27",
   },
   {
     id: "taiwan",
@@ -95,11 +111,12 @@ export const countries: Country[] = [
     region: "アジア",
     internetRestriction: 1,
     description:
-      "LINE・Google・YouTubeなどはVPNなしで使える。中国のSNS「小紅書」のブロックを政府が命じた例はある。データ通信は、eSIMか空港の現地SIMで用意する。",
+      "LINE・Google・YouTubeなどはVPNなしで使える。データ通信は、eSIMか空港の現地SIMで用意する。中国のSNS「小紅書」のブロックを、政府が命じた例はある。",
     sources: [
       { label: "Freedom House「Freedom on the Net 2026」台湾", href: "https://freedomhouse.org/country/taiwan/freedom-net/2026" },
     ],
     sourcesCheckedAt: "2026年12月27日",
+    updatedAt: "2026-12-27",
   },
   {
     id: "uae",
@@ -109,15 +126,34 @@ export const countries: Country[] = [
     region: "中東",
     internetRestriction: 4,
     description:
-      "許可のないアプリでの音声・ビデオ通話は、違法の可能性が高いと規制当局が案内している。日本との連絡は、メッセージやTeams・Zoomを中心に考える。",
+      "LINEなどの通話アプリに頼らない準備をする。規制当局は、許可のないアプリでの通話は違法の可能性が高いと案内している。日本との連絡は、メッセージを中心に考える。",
     sources: [
       { label: "UAEの規制当局TDRAのFAQ", href: "https://tdra.gov.ae/en/FAQs" },
       { label: "TDRA「遠隔学習のための追加アプリ」（2020年3月）", href: "https://tdra.gov.ae/en/media/tdra-statements/additional-apps-for-distance-learning" },
+      { label: "トリファ「UAEのeSIM」", href: "https://www.trifa.co/ja/web/countries/ARE" },
     ],
     sourcesCheckedAt: "2026年12月27日",
-    vpnNotice: {
-      heading: "UAEでは通話アプリに注意",
-      body: "UAEの規制当局TDRAは、許可や承認のないアプリで音声・ビデオ通話をすることは違法の可能性が高いとし、使わないよう求めている。2020年に例外として認めたTeams・Zoomなどに、LINE・WhatsApp・FaceTimeの通話は入っていない。VPNを通して通話する方法も、当サイトはおすすめしない。データ通信は、日本で設定できるeSIMで用意できる。",
+    updatedAt: "2026-12-27",
+    notice: {
+      heading: "UAEではLINE・WhatsAppの通話に頼らない",
+      points: [
+        {
+          label: "使わない",
+          text: "LINE・WhatsApp・FaceTimeなどの通話。規制当局TDRAは、許可のないアプリでの通話は違法の可能性が高いとし、使わないよう求めている。",
+        },
+        {
+          label: "代わりに使う",
+          text: "メッセージと、TDRAが2020年に例外として認めたTeams・Zoomなど。例外が今も続いているかの新しい発表は見つかっていない。",
+        },
+        {
+          label: "VPN経由の通話",
+          text: "当サイトはおすすめしない。",
+        },
+        {
+          label: "データ通信",
+          text: "日本で設定できるeSIMで用意できる。eSIMを使っても、通話の決まりは変わらない。",
+        },
+      ],
       links: [
         { label: "ドバイでLINE電話ができない理由と日本への連絡方法", href: "/uae/line-call-chiebukuro" },
       ],
