@@ -55,7 +55,7 @@ export const countries: Country[] = [
         { label: "中国でVPNは違法？条文と処分の例", href: "/china/vpn-legal-chiebukuro" },
       ],
       serviceId: "trifa",
-      ctaText: "トリファで中国のeSIM料金を見る（日本語サポート）",
+      ctaText: "トリファで中国のeSIM料金を見る",
     },
   },
   {
