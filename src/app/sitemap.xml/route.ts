@@ -20,14 +20,14 @@ export async function GET() {
   ];
 
   const countryPages = countries.map((c) => {
-    // Use the latest updatedAt from articles in this country
+    // 国の説明を直した日と、その国の記事の updatedAt のうち、いちばん新しい日
     const countryArticles = slugs.filter(
       (s) => s.category === "country" && s.slug.startsWith(`${c.id}/`)
     );
     const latestDate = countryArticles.reduce((latest, article) => {
       const date = article.updatedAt || article.publishedAt || sitePublishedAt;
       return date > latest ? date : latest;
-    }, sitePublishedAt);
+    }, c.updatedAt);
 
     return {
       url: `/${c.id}`,

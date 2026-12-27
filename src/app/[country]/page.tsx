@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCountryById, countries } from "@/lib/countries";
 import { getArticlesByCountry } from "@/lib/mdx";
@@ -23,7 +24,8 @@ export async function generateMetadata({ params }: Props) {
   if (!country) return {};
   return generateSeoMetadata({
     title: `${country.name}のネット・デジタル環境ガイド`,
-    description: country.description,
+    // 検索結果では見出しが見えないので、国名を先頭に付ける
+    description: `${country.name}：${country.description}`,
     path: `/${country.id}`,
   });
 }
@@ -59,21 +61,72 @@ export default async function CountryPage({ params }: Props) {
           <p className="mt-4 text-base leading-relaxed text-neutral-700">
             {country.description}
           </p>
+          <p className="mt-2 text-xs leading-relaxed text-neutral-700">
+            出典（ネット規制など）：
+            {country.sources.map((source, i) => (
+              <span key={source.href}>
+                {i > 0 && "、"}
+                <a
+                  href={source.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-primary-700"
+                >
+                  {source.label}
+                </a>
+              </span>
+            ))}
+            （{country.sourcesCheckedAt}確認）
+          </p>
+          <p className="mt-3 text-sm">
+            <Link
+              href={`/${country.id}/net-guide`}
+              className="inline-block py-1 font-medium text-primary-700 underline"
+            >
+              {country.name}のネット環境と出発前の準備をくわしく見る
+            </Link>
+          </p>
         </div>
 
-        {/* VPN recommendation for high-restriction countries */}
-        {country.vpnNotice && (
+        {/* 通信の規制が強い国の注意書き（広告ボタンつき） */}
+        {country.notice && (
           <section className="mb-8 rounded-xl border border-accent-200 bg-accent-50 p-6">
             <h2 className="text-lg font-bold text-primary-700">
-              {country.vpnNotice.heading}
+              {country.notice.heading}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-700">
-              {country.vpnNotice.body}
+            <p className="mt-1 text-xs text-neutral-700">
+              ※この枠には広告（アフィリエイトリンク）が含まれます
             </p>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-neutral-700">
+              {country.notice.points.map((point) => (
+                <li key={point.label}>
+                  <strong>{point.label}</strong>：{point.text}
+                </li>
+              ))}
+            </ul>
+            {country.notice.note && (
+              <p className="mt-3 text-sm leading-relaxed text-neutral-700">
+                {country.notice.note}
+              </p>
+            )}
+            {country.notice.links && (
+              <ul className="mt-3 text-sm">
+                {country.notice.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="inline-block py-1 font-medium text-primary-700 underline"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
             <AffiliateButton
-              serviceId={country.vpnNotice.serviceId}
+              serviceId={country.notice.serviceId}
               placement="top"
-              text={country.vpnNotice.ctaText}
+              text={country.notice.ctaText}
               articleSlug={countryId}
             />
           </section>
