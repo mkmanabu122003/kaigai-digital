@@ -12,6 +12,7 @@
 | D-5 | P3 | `tsx` が devDependencies に無く、CIが毎回 npx で取得 | 低 | 低 | 低 | 低 | 高 | 未 |
 | D-6 | P3 | seo-analysis ワークフローが GITHUB_TOKEN で main に直接push | 低 | 中 | 低 | 中 | 中 | 未 |
 | D-7 | P1 | 週次インデックス確認（coverage-check.yml）が12/7に失敗：URL検査は完了したが、結果のpushがほかの更新と重なって拒否され、12/7のファイルが残らなかった。push前に `git pull --rebase` を入れる（botの設定なのでオーナー確認、12/13週次で依頼） | 中 | 低 | 高 | 低 | 高 | オーナー承認（12/13「修正して」）。push前に `git pull --rebase origin main` を追加 |
+| D-8 | P2 | 日次SEOレポートに、ページ別・検索語別の「直近7日」と「その前の7日」の集計を足す。いまは28日集計だけなので、「変更前後の7日どうしを比べる」判定に使える数字が無い（12/27週次は、28日集計どうしの差で「4週間前の同じ週との差」だけ出した） | 中 | 低 | 中 | 低 | 高 | 未（`scripts/seo-analysis.ts`・`scripts/lib/seo-report.ts` はbotの設定に当たるのでオーナー確認が必要。急ぎではない） |
 
 ## SEO
 | ID | 優先 | 課題 | インパクト | 工数 | 緊急度 | リスク | 確度 | Issue/PR |
@@ -83,3 +84,4 @@
 | S-19 | P2 | 比較ページ・記事の比較表とサービスカードが `affiliates.ts` の rating（4.8・4.6・4.3）を星で、bestFor（「総合力No.1」「コスパ最強」）を表示している。根拠のない自作の評価（PR #294 のSEOレビュー、中）。出さない・公式の事実に置き換えるかは、サイト全体の表示の変更なのでオーナー確認 | 中 | 低 | 中 | 低 | 高 | 未 |
 | S-20 | P1 | NordVPN公式ヘルプ（12/6〜7確認）は「中国では iOS・macOS・Android アプリが完全にブロック、手動IKEv2/IPsecで接続」「Windowsはアプリと手動接続の設定がブロック」と案内している。`/china/nordvpn-trouble`（「難読化サーバーとプロトコル変更で大半は復旧」）と `/china/vpn-comparison`（「111カ国・7,000台以上」「難読化で安定」、自作の productReview 評価）がこれと食い違う。`/guide/kabeneko-review` からのリンクの文言（「中国での安定性・速度・使い分け」）も新しい `/china/kabeneko-vs-nordvpn` に合わない（PR #297 のレビュー）。12/7夕：`/china/vpn-comparison` を完了（PR #300）。残りは `/china/nordvpn-trouble` と kabeneko-review のリンク文言。PR #300 では古い記述が残る `/china/nordvpn-trouble`・`/china/vpn-free-trial`・`/china/vpn-chiebukuro` への内部リンクを外したので、それぞれを直したら vpn-comparison から戻す（nordvpn-trouble → NordVPNの節、vpn-free-trial → 出発前の準備3、vpn-chiebukuro → 無料VPNのFAQ付近） | 中 | 中 | 高 | 低 | 高 | 後半はPR #314（12/8）で完了。残りは vpn-free-trial・vpn-chiebukuro を直したら vpn-comparison からリンクを戻すこと（S-18） |
 | S-56 | P3 | `/china/kabeneko-trouble` の続き（12/27夕 PR #486 の判断で出た件）：①本文7,509字を7,000字未満に。削る候補は年表・4〜6月の説明・切り分けの節 ②iPhoneの項目は「iPhone対応サーバーを勧めている」と「全サーバーで対応済み」が並び迷う。いまはどのサーバーでもよいのかを公式で確かめて1つにする ③端末の再起動を早見表に足す | 低 | 低 | 低 | 低 | 高 | 未（判定2027-01-03のあと） |
+| S-57 | P2 | 公開中の50本の title に「2026年」が入っている。年明けに一斉に「2027年」へ変えると、中身を確かめていない記事まで新しく見えてしまい、判定待ちの記事の測定も混ざる。予告されている1月のコアアップデートは、新しさ（freshness）の評価の改善を含む。2027年に公式情報を確かめ直した記事から、判定の終わった順に変える | 中 | 低 | 中 | 低 | 中 | 未（12/27 週次振り返りで追加） |
