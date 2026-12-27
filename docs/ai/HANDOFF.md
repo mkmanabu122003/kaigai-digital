@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-26 夕 時点）
+# 引き継ぎ（2026-12-27 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -31,6 +31,7 @@
 - ヘッダー（`Header.tsx`）の「Wise・PayPal・銀行送金を比較」とトップのカード「Wise vs PayPal vs 銀行」が、12/24に書き直した海外送金の記事と少しずれる。サイト共通の文言なので変えていない（変えるなら「銀行5行の手数料とWise・PayPalの比べ方」）
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- 優先：`https://kaigai-digital.com/guide/travel-data-usage`（PR #478、12/27朝の新記事。無人の作業のため送っていない）。リンクを1本足した `/compare/airalo-vs-trifa`・`/taiwan/netflix-chiebukuro` には送らなくてよい
 - `https://kaigai-digital.com/guide/surfshark-setup`（PR #474、12/26夕の書き直し。12/21のカバレッジは「URL が Google に認識されていません」。無人の作業のため送っていない）
 - 優先：`https://kaigai-digital.com/compare/best-vpn`（PR #471、12/26昼の更新。登録済みで、最終クロールは12/10。無人の作業のため送っていない）。リンク文だけ直した11本には送らなくてよい
 - 優先：`https://kaigai-digital.com/china/vpn-comparison`（PR #467、12/26朝の更新。登録済みで、最終クロールは11/23＝12/7・12/12の版もまだ読まれていない。無人の作業のため送っていない）
@@ -92,6 +93,13 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-27）
+- 朝：**#403（banking-access）・#406（travel-insurance）の判定は夕方以降へ送った**。12/27のレポートが未着（普段は18:20〜20:45に届く）で、最新の12/26のレポートは12/23まで（変更後6日分）。参考の途中経過：travel-insurance は72表示・26.7位（基準 89表示・29.5位）、banking-access は表示なし
+- 朝：PR #478（Issue #477）：新記事 `/guide/travel-data-usage`（海外旅行に必要なギガ数）。4/13以来の新記事。使い方4タイプ×日数の早見表、アプリ別の通信量、韓国7日のeSIM4社の料金差、画質を下げたときの差額、楽天モバイル・ahamoで足りる日数、自作グラフ（SVG）とトリファの公式画面。CTAはトリファ3か所。マージ09:16、本番の表示・サイトマップ・ブログ村ping成功。**判定：登録は1/4・1/11のカバレッジ、表示とCTAは1/24のレポート**
+- 朝の残り：(1) 登録済み記事からのリンク（BACKLOG S-54①、判定が終わった記事から1本ずつ） (2) トリファの割引が終わったら料金・差額・画像を直す（S-54②） (3) 次の新記事は1週間以上あけ、この記事が登録されるかを見てから決める (4) トップの「準備・ノウハウガイド」（新しい順に6本）から `/guide/kabeneko-review` が、「最新記事」から `/taiwan/netflix-chiebukuro` が外れた。#413 の判定（12/28）で考慮する (5) #455・#464 の記事（best-esim・rakuten）に新記事からのリンクが1本ずつ増えた。新記事は未クロールなので判定への影響はほぼない
+- 朝のメモ：ahamo のデータ量のコラム（ahamo.com/column/column75）は404。mineo の検証は WebFetch では空になるが、作業用ブラウザなら読める。トリファの料金は `…/web/countries/KOR?period=7&gigabyte=unlimited` のように日数を変えて見られる
+- 次の候補：夕方に #403・#406。12/28に多数（#394・#397 の最終判定、#410、#413 ほか）。改善は S-54①、S-49、S-50②、かべネコ2記事の検索語の割れ（いずれも12/28の判定のあと）
 
 ## 完了（2026-12-26）
 - 夕：期限の来た7日判定はなし（次は12/27のレポートで #403・#406）。最新のデータは昼と同じ12/26のレポート
