@@ -55,7 +55,7 @@ export const countries: Country[] = [
         { label: "中国でVPNは違法？条文と処分の例", href: "/china/vpn-legal-chiebukuro" },
       ],
       serviceId: "trifa",
-      ctaText: "トリファで中国のeSIM料金を見る（日本語サポート）",
+      ctaText: "中国のeSIM料金を見る",
     },
   },
   {
@@ -158,7 +158,7 @@ export const countries: Country[] = [
         { label: "ドバイでLINE電話ができない理由と日本への連絡方法", href: "/uae/line-call-chiebukuro" },
       ],
       serviceId: "trifa",
-      ctaText: "トリファのUAEプランの料金を見る",
+      ctaText: "UAEのeSIM料金を見る",
     },
   },
 ];
