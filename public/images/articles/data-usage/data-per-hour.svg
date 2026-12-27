@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="720" height="640" role="img" aria-label="アプリ別の1時間あたりの通信量" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">
+<rect width="720" height="640" fill="#ffffff"/>
+<text x="24" y="42" font-size="26" font-weight="700" fill="#1a2e4a">1時間に使うデータ量の目安</text>
+<text x="24" y="70" font-size="18" fill="#52606d">動画とSNSが大半。地図とLINE音声通話はわずか</text>
+<text x="250" y="124" font-size="20" text-anchor="end" fill="#1f2933">地図アプリ</text>
+<path d="M262 106h1.5q1.5 0 1.5 1.5v19.0q0 1.5 -1.5 1.5h-1.5z" fill="#2a5082"/>
+<text x="275.0" y="124" font-size="20" font-weight="700" fill="#1f2933">10MB</text>
+<text x="250" y="174" font-size="20" text-anchor="end" fill="#1f2933">LINE音声通話</text>
+<path d="M262 156h1.5q1.5 0 1.5 1.5v19.0q0 1.5 -1.5 1.5h-1.5z" fill="#2a5082"/>
+<text x="275.0" y="174" font-size="20" font-weight="700" fill="#1f2933">18MB</text>
+<text x="250" y="224" font-size="20" text-anchor="end" fill="#1f2933">音楽（ストリーミング）</text>
+<path d="M262 206h7.9q4.0 0 4.0 4.0v14.0q0 4.0 -4.0 4.0h-7.9z" fill="#2a5082"/>
+<text x="283.9" y="224" font-size="20" font-weight="700" fill="#1f2933">87MB</text>
+<text x="250" y="274" font-size="20" text-anchor="end" fill="#1f2933">Netflix（自動）</text>
+<path d="M262 256h30.2q4.0 0 4.0 4.0v14.0q0 4.0 -4.0 4.0h-30.2z" fill="#2a5082"/>
+<text x="306.2" y="274" font-size="20" font-weight="700" fill="#1f2933">約250MB</text>
+<text x="250" y="324" font-size="20" text-anchor="end" fill="#1f2933">LINEビデオ通話</text>
+<path d="M262 306h38.0q4.0 0 4.0 4.0v14.0q0 4.0 -4.0 4.0h-38.0z" fill="#2a5082"/>
+<text x="314.0" y="324" font-size="20" font-weight="700" fill="#1f2933">307MB</text>
+<text x="250" y="374" font-size="20" text-anchor="end" fill="#1f2933">YouTube 480p</text>
+<path d="M262 356h63.8q4.0 0 4.0 4.0v14.0q0 4.0 -4.0 4.0h-63.8z" fill="#2a5082"/>
+<text x="339.8" y="374" font-size="20" font-weight="700" fill="#1f2933">約500MB</text>
+<text x="250" y="424" font-size="20" text-anchor="end" fill="#1f2933">TikTok</text>
+<path d="M262 406h64.4q4.0 0 4.0 4.0v14.0q0 4.0 -4.0 4.0h-64.4z" fill="#2a5082"/>
+<text x="340.4" y="424" font-size="20" font-weight="700" fill="#1f2933">約500MB</text>
+<text x="250" y="474" font-size="20" text-anchor="end" fill="#1f2933">Instagram</text>
+<path d="M262 456h113.7q4.0 0 4.0 4.0v14.0q0 4.0 -4.0 4.0h-113.7z" fill="#2a5082"/>
+<text x="389.7" y="474" font-size="20" font-weight="700" fill="#1f2933">430〜860MB</text>
+<text x="250" y="524" font-size="20" text-anchor="end" fill="#1f2933">Zoom 1対1（720p）</text>
+<path d="M262 506h143.8q4.0 0 4.0 4.0v14.0q0 4.0 -4.0 4.0h-143.8z" fill="#2a5082"/>
+<text x="419.8" y="524" font-size="20" font-weight="700" fill="#1f2933">約1,080MB</text>
+<text x="250" y="574" font-size="20" text-anchor="end" fill="#1f2933">YouTube 1080p</text>
+<path d="M262 556h304.0q4.0 0 4.0 4.0v14.0q0 4.0 -4.0 4.0h-304.0z" fill="#2a5082"/>
+<text x="580.0" y="574" font-size="20" font-weight="700" fill="#1f2933">約2,250MB</text>
+<line x1="262" y1="100" x2="262" y2="592" stroke="#9aa5b1" stroke-width="1"/>
+<text x="24" y="620" font-size="16" fill="#52606d">Instagramの棒は上限の860MB。出典は本文の表のとおり（kaigai-digital.com 作成）</text></svg>
