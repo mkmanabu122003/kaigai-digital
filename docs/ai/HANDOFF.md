@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-28 昼 時点）
+# 引き継ぎ（2026-12-28 夕 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -35,6 +35,7 @@
 - ヘッダー（`Header.tsx`）の「Wise・PayPal・銀行送金を比較」とトップのカード「Wise vs PayPal vs 銀行」が、12/24に書き直した海外送金の記事と少しずれる。サイト共通の文言なので変えていない（変えるなら「銀行5行の手数料とWise・PayPalの比べ方」）
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- PR #494（12/28夕、楽天・ahamoの条件の訂正）の5本：`https://kaigai-digital.com/compare/best-sim-number`・`/korea/sim-chiebukuro`・`/vietnam/net-guide`・`/vietnam/sim-chiebukuro`・`/uae/esim-chiebukuro`。無人の作業のため送っていない
 - `https://kaigai-digital.com/guide/smartphone-settings-before-travel`（PR #491、12/28昼の訂正。12/28のカバレッジは「検出 - インデックス未登録」。無人の作業のため送っていない）。1か所だけ直した `/korea/sim-chiebukuro` もあわせて。`/china/net-guide`・`/compare/airalo-vs-trifa` は登録されたので、下の行の分は送らなくてよい
 - `https://kaigai-digital.com/uae/whatsapp-line`（PR #489、12/28朝の訂正。12/21のカバレッジは「検出 - インデックス未登録」。無人の作業のため送っていない）。数文だけ直した `/uae/net-guide`・`/uae/line-call-chiebukuro`・`/uae` もあわせて
 - 優先：`https://kaigai-digital.com/china/kabeneko-trouble`（PR #484・#486、12/27の更新。登録済みで、最終クロールは12/10。無人の作業のため送っていない）。OpenConnectの1〜2文だけ直した `/guide/kabeneko-review`・`/guide/kabeneko-setup`・`/china/kabeneko-vs-nordvpn` には送らなくてよい
@@ -103,6 +104,9 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-28）
+- 夕：PR #494（Issue #493、S-49①の5本と②③のUAE）：楽天モバイルの海外10GBを「キャンペーン中だけ」と書いていた5記事を、公式どおり「毎月10GB。最初の2GBは国内分と合わせて数え、残り8GBは今のキャンペーン中（終了日未定）は数えない」に訂正。ahamoは国内との合計が40GBを超えたときの扱いを追記。出典は楽天モバイル・ahamoの公式ページ（12/28に作業用ブラウザで表示を確認）
+- 夕の残り：同じ誤りが `/taiwan/esim-chiebukuro`（50・54行、12/31の判定のあと）と `/thailand/sim-chiebukuro`（130行、1/4の判定のあと）にある。`/taiwan/net-guide` 104行「うち8GBはキャンペーン扱い」もあいまい（1/2の判定のあと）。楽天のキャンペーンが終わったら、7記事と `/compare/rakuten-mobile-overseas` を見直す（終了後の扱いは公式に書かれていない）
+- 夕：#492 の本番確認済み（12/28昼。ブログ村ping・Vercel成功、500px幅で②の表が読める）
 - 昼：**12/28期日の判定が終わった（夕の回で繰り返さなくてよい）**。12/28のレポートとカバレッジは11時台までに届いていた。登録17→19、書き直した未登録23本のうち3本が前進したので「待つ」。`/china/net-guide` が登録され、統合4本の条件がそろった（無人のため実行していない）。判定と次の日付は `KPI.md` の「12/28 カバレッジ」
 - 昼：PR #491（Issue #490、S-58）：`/guide/smartphone-settings-before-travel` の誤りを訂正。出典は総務省・ドコモ・au・ソフトバンク・Apple・Google・NordVPN・IIJmio・mineoの公式ページ（12/28確認）。`/korea/sim-chiebukuro` のドコモ MAXの海外データを30GB→40GBに（12/1から）
 - 昼：#491 のマージ13:20、本番確認済み（title・画像・CTA3か所・①の表・ブログ村ping・Vercel成功、500px幅）。②の料金の表は「注意」の列がスマホで細くなって読みにくかったので、注意と「1日」の数え方を表の下の箇条書きに、少ない日の上限を別の列にした（料金と条件は同じ。PR #492）
