@@ -129,11 +129,11 @@ export const countries: Country[] = [
       "LINEなどの通話アプリに頼らない準備をする。規制当局は、許可のないアプリでの通話は違法の可能性が高いと案内している。日本との連絡は、メッセージを中心に考える。",
     sources: [
       { label: "UAEの規制当局TDRAのFAQ", href: "https://tdra.gov.ae/en/FAQs" },
-      { label: "TDRA「遠隔学習のための追加アプリ」（2020年3月）", href: "https://tdra.gov.ae/en/media/tdra-statements/additional-apps-for-distance-learning" },
+      { label: "TDRA「許可された通話アプリの一覧」", href: "https://tdra.gov.ae/en/About/tdra-sectors/information-and-digital-government/departments/policy-and-programs-department/internet-guidelines#voice-over-ip" },
       { label: "トリファ「UAEのeSIM」", href: "https://www.trifa.co/ja/web/countries/ARE" },
     ],
-    sourcesCheckedAt: "2026年12月27日",
-    updatedAt: "2026-12-27",
+    sourcesCheckedAt: "2026年12月28日",
+    updatedAt: "2026-12-28",
     notice: {
       heading: "UAEではLINE・WhatsAppの通話に頼らない",
       points: [
@@ -143,7 +143,7 @@ export const countries: Country[] = [
         },
         {
           label: "代わりに使う",
-          text: "メッセージと、TDRAが2020年に例外として認めたTeams・Zoomなど。例外が今も続いているかの新しい発表は見つかっていない。",
+          text: "メッセージと、TDRAの許可一覧にあるTeams・Zoom・Google Meet（会議のみ）など。LINE・WhatsApp・FaceTimeは一覧に入っていない。",
         },
         {
           label: "VPN経由の通話",
