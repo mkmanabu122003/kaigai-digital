@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-27 夜・週次振り返り 時点）
+# 引き継ぎ（2026-12-28 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -15,7 +15,7 @@
 ## オーナー承認待ち
 
 - **先頭（誤った記載が残っている）**：トップページの中国の帯の「出発前にVPN準備が必須」と「LINEを使うVPN →」（`src/app/page.tsx`）を、「使う方法は2つ。VPN不要タイプのeSIMか、中国向けの方式を持つVPN」「LINEを使う方法 →」に直してよいか。おすすめは直す。前例が割れているため経営判断エージェントがオーナー確認に回した（12/27昼）。あわせて、トップの文の事実の誤りの訂正を今後エージェントが決めてよいか
-- **`/uae/whatsapp-line`（ヘッダーのUAEメニューのリンク先）が「VPN経由ならLINE通話もできる」と手順まで書いていて、規制当局TDRAの案内・`/uae/line-call-chiebukuro`・12/27に直した `/uae` と逆**。INDEX-TRIAGE の統合候補。おすすめは、統合（line-call へ301）とヘッダーのリンク先を `/uae/net-guide` にすること
+- `/uae/whatsapp-line`（ヘッダーのUAEメニューのリンク先）：**「VPNで通話できる」の誤りは12/28朝 PR #489 で訂正済み**。TDRAの許可一覧（代わりに使えるアプリ）の記事になり、`/uae/line-call-chiebukuro` との重なりは減った。残る判断は、このまま残すか line-call へ301で統合するか（急がない。おすすめは、登録されるかを1月のカバレッジで見てから決める）と、ヘッダーのリンク先を `/uae/net-guide` にするか
 - トップと国別トップの「ネット規制レベル」の星は自作の評価で、根拠を示していない（Freedom Houseではベトナム22点がUAEより厳しいのに、星はUAEのほうが多い）。星を外すか、Freedom Houseの点数に替えるか。おすすめは外す（12/7の星評価の撤去と同じ考え方）
 - メニューの「海外おすすめVPN 3選」（`MobileNav.tsx`）・「NordVPN・Surfshark・かべネコを徹底比較」（`Header.tsx`）が、12/26に4社の比較にした `/compare/best-vpn` と合わない（S-53）。サイトデザインなので変えていない。おすすめは「海外で使うVPNの比較」。UAE・ベトナムのメニューの質問とまとめて答えればよい
 - テスト `npm run test:indexable`・`test:affiliates`・`test:heading-ids` は CI（GitHub Actions）で動いていない。ワークフローに足すかはオーナー判断（botの設定ファイル）。12/22夕 PR #437 のSEOレビューで指摘
@@ -28,12 +28,13 @@
 - （済）週次インデックス確認のワークフローの修正（BACKLOG D-7）：12/13 オーナー「修正して」で PR #371 をマージ。12/14分は実行され、`reports/data/coverage/2026-12-14.json` が main に保存された（12/15朝に確認）。手動実行の依頼は不要になった
 - `/china/expat-digital-prep` を `/china/expat-net-chiebukuro` へ301で統合する件（INDEX-TRIAGE）。12/15 PR #382 で統合先の記事を書き直したので、統合元の中身（WeChatの準備など）を取り込むかを含め、オーナーの承認後に別PRで行う
 - タイの統合候補 `/thailand/vpn-chiebukuro`（→ net-guide）と noindex 候補 `/thailand/netflix-vpn`（INDEX-TRIAGE）。12/14 PR #376 でハブからのリンクを外した（ページは残す）。netflix-vpn へのリンクは vpn-chiebukuro からの1本だけになった
-- ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明が残る統合候補）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
+- ヘッダーのUAEメニュー（`src/components/layout/Header.tsx` 60〜64行）のリンク先が `/uae/whatsapp-line`（VPNで通話の説明は12/28に訂正済み）で、説明文は「LINE通話・WhatsApp通話の規制と対策」。`/uae/net-guide` などへ差し替えるか。サイト全体のナビの変更はサイトデザインに当たる（12/11の前例）ため、12/13夕はエージェントでは変えていない
 
 - `/guide/overseas-remittance-chiebukuro`（INDEX-TRIAGE の統合候補、未認識）を `/compare/overseas-remittance` へ301で統合するか。12/24 PR #449 で統合先を公式料金に書き直したので、この記事に残る「Wise約600円」「銀行の1/10以下」などの出典のない数字と食い違う。おすすめは統合
 - ヘッダー（`Header.tsx`）の「Wise・PayPal・銀行送金を比較」とトップのカード「Wise vs PayPal vs 銀行」が、12/24に書き直した海外送金の記事と少しずれる。サイト共通の文言なので変えていない（変えるなら「銀行5行の手数料とWise・PayPalの比べ方」）
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/uae/whatsapp-line`（PR #489、12/28朝の訂正。12/21のカバレッジは「検出 - インデックス未登録」。無人の作業のため送っていない）。数文だけ直した `/uae/net-guide`・`/uae/line-call-chiebukuro`・`/uae` もあわせて
 - 優先：`https://kaigai-digital.com/china/kabeneko-trouble`（PR #484・#486、12/27の更新。登録済みで、最終クロールは12/10。無人の作業のため送っていない）。OpenConnectの1〜2文だけ直した `/guide/kabeneko-review`・`/guide/kabeneko-setup`・`/china/kabeneko-vs-nordvpn` には送らなくてよい
 - `https://kaigai-digital.com/china`・`/uae`・`/taiwan`・`/korea`・`/thailand`・`/vietnam`（PR #481、12/27昼の国別トップの説明の更新。無人の作業のため送っていない）
 - 優先：`https://kaigai-digital.com/guide/travel-data-usage`（PR #478、12/27朝の新記事。無人の作業のため送っていない）。リンクを1本足した `/compare/airalo-vs-trifa`・`/taiwan/netflix-chiebukuro` には送らなくてよい
@@ -98,6 +99,11 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-28）
+- 朝：**12/28期日の判定は昼か夕の回へ送った**。12/28のSEOレポートとカバレッジが9:15時点で未着（最近のレポートは10〜11時ごろ、カバレッジは月曜の11〜19時半ごろに届いている）。次の回で：①カバレッジで書き直した未登録23本をまとめて見る（登録・クロールが3本以上なら待つ、2本以下ならリンク先を5本までに絞る）②`/china/net-guide` が登録されていれば報告する（統合は12/12に了承済み。無人の回では実行せず報告に書く）③#410・#413・#350/#356/#359・#320/#323/#326/#379・#376・#394/#397・#400・UAEの記事。基準は `KPI.md`
+- 朝：PR #489（Issue #488）：`/uae/whatsapp-line` の「VPNで通話できる」という誤りを訂正。12/13に404だったTDRAの一覧が、`…/information-and-digital-government/departments/policy-and-programs-department/internet-guidelines#voice-over-ip`（途中に departments が入った）で読めることを作業用ブラウザで確認した。FAQの原文「TDRA urges you not to use such software」も確認し、「使わないよう求めている」の表現はそのままでよい（S-38）
+- 朝の残り：(1) duの公式ページに通話パックの終了とBOTIMの扱いが書かれているが、WebFetchが robots で断られるので出典に使っていない (2) `/guide/smartphone-settings-before-travel` の「中国やUAEではVPNの公式サイトにアクセスできない」に出典がない（BACKLOG S-58） (3) `articles-data/batch-1.csv` 15行に旧titleとVPNの指定が残る（記事生成のデータなので触っていない。S-31と同じ扱い） (4) INDEX-TRIAGE の「重複」の理由は今回の訂正で古くなった。作り直すときに見直す
 
 ## 完了（2026-12-27）
 - 夜：週次振り返り（12/14〜12/27。12/20の回は動かなかったので2週間分）。#382 expat-net-chiebukuro・#385 vpn-legal-chiebukuro は続ける（未クロールのため保留）。検索の減りの切り分け、数字が動いた変更、**判定待ちの一覧**は `KPI.md`。来週の重点は下の「次にやること」の先頭
