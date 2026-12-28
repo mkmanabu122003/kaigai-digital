@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-28 朝 時点）
+# 引き継ぎ（2026-12-28 昼 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -20,6 +20,7 @@
 - メニューの「海外おすすめVPN 3選」（`MobileNav.tsx`）・「NordVPN・Surfshark・かべネコを徹底比較」（`Header.tsx`）が、12/26に4社の比較にした `/compare/best-vpn` と合わない（S-53）。サイトデザインなので変えていない。おすすめは「海外で使うVPNの比較」。UAE・ベトナムのメニューの質問とまとめて答えればよい
 - テスト `npm run test:indexable`・`test:affiliates`・`test:heading-ids` は CI（GitHub Actions）で動いていない。ワークフローに足すかはオーナー判断（botの設定ファイル）。12/22夕 PR #437 のSEOレビューで指摘
 - 振り分けのうち統合（301＝URL変更）とnoindexの実行（`docs/ai/INDEX-TRIAGE.md`）。「再登録を狙う」記事の加筆はエージェントが判断して進める
+- **（12/28昼：条件がそろった）`/china/net-guide` が登録された。次にオーナーのいる作業で、下の4本の301統合のPRを出す**
 - 12/12 オーナー決定「インデックス後に統合」「Ok」：`/china/google-chiebukuro`・`/china/map-apps`・`/china/instagram-twitter-vpn`・`/china/youtube-chiebukuro` は、`/china/net-guide` がインデックスされたのを確かめてから net-guide へ301で統合する（承認済み。実行はインデックス確認後）。`/china/vpn-chiebukuro`・`/china/vpn-free-trial`（→ vpn-comparison へ301）と `/china/chatgpt-vpn`（noindex）は PR #353 で実施済み
 - 12/17夕に誤って作ったブランチ `travel-insurance-rewrite-1217`（PR #406 と同じ中身、未マージのまま不要）の削除。この作業環境から削除できなかったため、GitHubの画面から削除する
 - 12/19夕に誤って作ったブランチ `guide-wifi-rental-1219`（PR #425 の1回目のコミットと同じ中身、不要）と、マージ済みの中身だけの作業用ブランチ `claude/project-thread-wo8bkx` の削除。この作業環境から削除できなかったため、GitHubの画面から削除する
@@ -34,6 +35,7 @@
 - ヘッダー（`Header.tsx`）の「Wise・PayPal・銀行送金を比較」とトップのカード「Wise vs PayPal vs 銀行」が、12/24に書き直した海外送金の記事と少しずれる。サイト共通の文言なので変えていない（変えるなら「銀行5行の手数料とWise・PayPalの比べ方」）
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/guide/smartphone-settings-before-travel`（PR #491、12/28昼の訂正。12/28のカバレッジは「検出 - インデックス未登録」。無人の作業のため送っていない）。1か所だけ直した `/korea/sim-chiebukuro` もあわせて。`/china/net-guide`・`/compare/airalo-vs-trifa` は登録されたので、下の行の分は送らなくてよい
 - `https://kaigai-digital.com/uae/whatsapp-line`（PR #489、12/28朝の訂正。12/21のカバレッジは「検出 - インデックス未登録」。無人の作業のため送っていない）。数文だけ直した `/uae/net-guide`・`/uae/line-call-chiebukuro`・`/uae` もあわせて
 - 優先：`https://kaigai-digital.com/china/kabeneko-trouble`（PR #484・#486、12/27の更新。登録済みで、最終クロールは12/10。無人の作業のため送っていない）。OpenConnectの1〜2文だけ直した `/guide/kabeneko-review`・`/guide/kabeneko-setup`・`/china/kabeneko-vs-nordvpn` には送らなくてよい
 - `https://kaigai-digital.com/china`・`/uae`・`/taiwan`・`/korea`・`/thailand`・`/vietnam`（PR #481、12/27昼の国別トップの説明の更新。無人の作業のため送っていない）
@@ -101,6 +103,10 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-28）
+- 昼：**12/28期日の判定が終わった（夕の回で繰り返さなくてよい）**。12/28のレポートとカバレッジは11時台までに届いていた。登録17→19、書き直した未登録23本のうち3本が前進したので「待つ」。`/china/net-guide` が登録され、統合4本の条件がそろった（無人のため実行していない）。判定と次の日付は `KPI.md` の「12/28 カバレッジ」
+- 昼：PR #491（Issue #490、S-58）：`/guide/smartphone-settings-before-travel` の誤りを訂正。出典は総務省・ドコモ・au・ソフトバンク・Apple・Google・NordVPN・IIJmio・mineoの公式ページ（12/28確認）。`/korea/sim-chiebukuro` のドコモ MAXの海外データを30GB→40GBに（12/1から）
+- 昼：#489 の本番確認済み（09:19、ブログ村ping・Vercel成功）
+- 次の候補（夕）：事実の誤りの確認を1件。候補は BACKLOG S-55⑥（サイトマップの lastmod）、`/china/google-chiebukuro` などは統合予定なので触らない。12/29期日は vietnam/net-guide（1/4のカバレッジまで保留）・vietnam/sim・wifi-rental・esim-setup・#434 で、どれも12/28時点で未クロールなので判定は保留
 - 朝：**12/28期日の判定は昼か夕の回へ送った**。12/28のSEOレポートとカバレッジが9:15時点で未着（最近のレポートは10〜11時ごろ、カバレッジは月曜の11〜19時半ごろに届いている）。次の回で：①カバレッジで書き直した未登録23本をまとめて見る（登録・クロールが3本以上なら待つ、2本以下ならリンク先を5本までに絞る）②`/china/net-guide` が登録されていれば報告する（統合は12/12に了承済み。無人の回では実行せず報告に書く）③#410・#413・#350/#356/#359・#320/#323/#326/#379・#376・#394/#397・#400・UAEの記事。基準は `KPI.md`
 - 朝：PR #489（Issue #488）：`/uae/whatsapp-line` の「VPNで通話できる」という誤りを訂正。12/13に404だったTDRAの一覧が、`…/information-and-digital-government/departments/policy-and-programs-department/internet-guidelines#voice-over-ip`（途中に departments が入った）で読めることを作業用ブラウザで確認した。FAQの原文「TDRA urges you not to use such software」も確認し、「使わないよう求めている」の表現はそのままでよい（S-38）
 - 朝の残り：(1) duの公式ページに通話パックの終了とBOTIMの扱いが書かれているが、WebFetchが robots で断られるので出典に使っていない (2) `/guide/smartphone-settings-before-travel` の「中国やUAEではVPNの公式サイトにアクセスできない」に出典がない（BACKLOG S-58） (3) `articles-data/batch-1.csv` 15行に旧titleとVPNの指定が残る（記事生成のデータなので触っていない。S-31と同じ扱い） (4) INDEX-TRIAGE の「重複」の理由は今回の訂正で古くなった。作り直すときに見直す
