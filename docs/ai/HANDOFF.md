@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-29 朝 時点）
+# 引き継ぎ（2026-12-29 昼 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -35,6 +35,7 @@
 - ヘッダー（`Header.tsx`）の「Wise・PayPal・銀行送金を比較」とトップのカード「Wise vs PayPal vs 銀行」が、12/24に書き直した海外送金の記事と少しずれる。サイト共通の文言なので変えていない（変えるなら「銀行5行の手数料とWise・PayPalの比べ方」）
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/guide/how-many-cards-chiebukuro`（PR #498、12/29昼の訂正。12/28のカバレッジは「検出 - インデックス未登録」。無人の作業のため送っていない）
 - `https://kaigai-digital.com/guide/expat-credit-card-chiebukuro`（PR #496、12/29朝の訂正。12/28のカバレッジは「検出 - インデックス未登録」。無人の作業のため送っていない）
 - PR #494（12/28夕、楽天・ahamoの条件の訂正）の5本：`https://kaigai-digital.com/compare/best-sim-number`・`/korea/sim-chiebukuro`・`/vietnam/net-guide`・`/vietnam/sim-chiebukuro`・`/uae/esim-chiebukuro`。無人の作業のため送っていない
 - `https://kaigai-digital.com/guide/smartphone-settings-before-travel`（PR #491、12/28昼の訂正。12/28のカバレッジは「検出 - インデックス未登録」。無人の作業のため送っていない）。1か所だけ直した `/korea/sim-chiebukuro` もあわせて。`/china/net-guide`・`/compare/airalo-vs-trifa` は登録されたので、下の行の分は送らなくてよい
@@ -105,6 +106,10 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2026-12-29）
+- 昼：12/29のSEOレポート（11/29〜12/26）は13:03に到着。表示1,286・クリック19・平均22.5位、CTA表示117・アフィリエイトクリック3で、12/28とほぼ同じ。この日に新しく判定できるものはなし。次は12/31の `/taiwan/esim-chiebukuro`（参考：表示40→38、27.4→29.3位、クリック1）
+- 昼：PR #498（Issue #497、S-55⑤の2本目）：`/guide/how-many-cards-chiebukuro` の誤りを訂正。「中国はVisaがほぼ使えない」→マークのある店で使える、「3枚が最適解」→ブランドの違う2枚が基本（三井住友カード・三菱UFJニコスの案内）、「270万円は最高水準」と集計の記録がない「知恵袋の声」を削除、サインレスの古い説明を訂正。地域別の事情は公的な統計（ECB・米連銀・豪中銀）とタイ国政府観光庁・JCBの案内に。Wiseのデビットカードは、手数料を確かめられなかったと明記した。節の並び・URL・canonical・noindex は変えていない（INDEX-TRIAGE の noindex 候補のまま、オーナー待ち。候補の理由「3,000字未満」は当てはまらなくなった）。量は書き直し並みで、朝の決定の範囲を超えた（表2つとH3を1つ追加）。1/3の週次までは、訂正は誤りのある文と表の行の直しと削除だけにし、節・表の追加とtitleの変更はしない
+- 昼：#496 の本番確認済み（12/29 9時台。500px幅の比較表・画像・ボタン3か所・広告表記、Vercel・ブログ村ping成功）
+- 昼の残り：`/guide/expat-credit-card-chiebukuro` 68行の「三井住友の緊急カードの手数料は確かめられなかった」は、公式のお知らせ（cardinfo4010523、2022年）に11,000円とある。今も同じ額かを確かめて次に触るときに直す。あわせて how-many-cards へのリンクを足す
 - 朝：期日の来た判定で、新しく判定できるものはなし。12/29のSEOレポートは9時台で未着（最近は10〜11時ごろ着）。12/29のレポートで見るはずだった `/vietnam/net-guide`（#419）は1/3のレポートと1/4のカバレッジへ、`/vietnam/sim-chiebukuro`（#422）・`/guide/wifi-rental-chiebukuro`（#425）は12/28のカバレッジで未クロールのため保留（12/28昼に決めたとおり）
 - 朝：PR #496（Issue #495、S-55⑤の1本目）：`/guide/expat-credit-card-chiebukuro` の誤りを公式情報で訂正。楽天カードの疾病治療「なし」→200万円（パックツアー代の支払いが条件）、緊急カード「非対応」→Visa・JCBは対応、付帯保険の期限（90日・3か月）、更新カードの受け取り、認証コードの届き先。出典のない「先輩駐在員の声」を削除し、title・description も中身に合わせた。URL・canonical・noindex は変えていない（INDEX-TRIAGE の noindex 候補のまま、オーナー待ち。候補の理由「3,000字未満」は当てはまらなくなった）
 - 朝：`/guide/travel-insurance-credit-card-chiebukuro`（判定待ち、1/14）は、上の記事へのリンク文を1か所だけ新しい内容に合わせた。本文・title・CTAは同じで、判定の日付は動かさない
