@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-28 夕 時点）
+# 引き継ぎ（2026-12-29 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -35,6 +35,7 @@
 - ヘッダー（`Header.tsx`）の「Wise・PayPal・銀行送金を比較」とトップのカード「Wise vs PayPal vs 銀行」が、12/24に書き直した海外送金の記事と少しずれる。サイト共通の文言なので変えていない（変えるなら「銀行5行の手数料とWise・PayPalの比べ方」）
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/guide/expat-credit-card-chiebukuro`（PR #496、12/29朝の訂正。12/28のカバレッジは「検出 - インデックス未登録」。無人の作業のため送っていない）
 - PR #494（12/28夕、楽天・ahamoの条件の訂正）の5本：`https://kaigai-digital.com/compare/best-sim-number`・`/korea/sim-chiebukuro`・`/vietnam/net-guide`・`/vietnam/sim-chiebukuro`・`/uae/esim-chiebukuro`。無人の作業のため送っていない
 - `https://kaigai-digital.com/guide/smartphone-settings-before-travel`（PR #491、12/28昼の訂正。12/28のカバレッジは「検出 - インデックス未登録」。無人の作業のため送っていない）。1か所だけ直した `/korea/sim-chiebukuro` もあわせて。`/china/net-guide`・`/compare/airalo-vs-trifa` は登録されたので、下の行の分は送らなくてよい
 - `https://kaigai-digital.com/uae/whatsapp-line`（PR #489、12/28朝の訂正。12/21のカバレッジは「検出 - インデックス未登録」。無人の作業のため送っていない）。数文だけ直した `/uae/net-guide`・`/uae/line-call-chiebukuro`・`/uae` もあわせて
@@ -102,6 +103,13 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-29）
+- 朝：期日の来た判定で、新しく判定できるものはなし。12/29のSEOレポートは9時台で未着（最近は10〜11時ごろ着）。12/29のレポートで見るはずだった `/vietnam/net-guide`（#419）は1/3のレポートと1/4のカバレッジへ、`/vietnam/sim-chiebukuro`（#422）・`/guide/wifi-rental-chiebukuro`（#425）は12/28のカバレッジで未クロールのため保留（12/28昼に決めたとおり）
+- 朝：PR #496（Issue #495、S-55⑤の1本目）：`/guide/expat-credit-card-chiebukuro` の誤りを公式情報で訂正。楽天カードの疾病治療「なし」→200万円（パックツアー代の支払いが条件）、緊急カード「非対応」→Visa・JCBは対応、付帯保険の期限（90日・3か月）、更新カードの受け取り、認証コードの届き先。出典のない「先輩駐在員の声」を削除し、title・description も中身に合わせた。URL・canonical・noindex は変えていない（INDEX-TRIAGE の noindex 候補のまま、オーナー待ち。候補の理由「3,000字未満」は当てはまらなくなった）
+- 朝：`/guide/travel-insurance-credit-card-chiebukuro`（判定待ち、1/14）は、上の記事へのリンク文を1か所だけ新しい内容に合わせた。本文・title・CTAは同じで、判定の日付は動かさない
+- 朝：12/28夕の PR #494 は本番確認済み（12/28 18時台。5ページ・ブログ村ping・Vercel成功）
+- 朝の残り：S-55⑤の2本目 `/guide/how-many-cards-chiebukuro`（「疾病治療270万円は年会費無料カードで最高水準」「中国はVisaがほぼ使えない」、記録のない体験談。Wiseデビットをすすめているが手数料の出典がない）。1/3の週次までは誤りの訂正と削除にとどめ、構成は変えない（経営判断エージェント）。`/guide/expat-checklist`・`/guide/epos-overseas-cashing` から今回の記事へのリンクは、判定が終わってから足す
 
 ## 完了（2026-12-28）
 - 夕：PR #494（Issue #493、S-49①の5本と②③のUAE）：楽天モバイルの海外10GBを「キャンペーン中だけ」と書いていた5記事を、公式どおり「毎月10GB。最初の2GBは国内分と合わせて数え、残り8GBは今のキャンペーン中（終了日未定）は数えない」に訂正。ahamoは国内との合計が40GBを超えたときの扱いを追記。出典は楽天モバイル・ahamoの公式ページ（12/28に作業用ブラウザで表示を確認）
