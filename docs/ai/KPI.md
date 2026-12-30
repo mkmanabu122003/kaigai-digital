@@ -123,6 +123,7 @@
 - 変更日から28日たっても未クロールなら、判定を待たず、週次で次の手（リンクを足す・切り口を変える・統合をオーナーに提案）を決める。個別の行に別の期限があればそちらを使う
 
 ### 判定待ちの記事（2026-12-27 時点、公開中の65本のうち42本と国別トップ6ページ）
+- **12/30朝の追加**：未登録の `/china/free-wifi`（#502、12/28のカバレッジは「検出 - インデックス未登録」、GSC表示なし）。月曜のカバレッジでクロールか登録を確かめてから判定を始める。表示0だけでは戻さない。上部CTAをトリファに変えたので、CTAの表示→クリックも見る
 - **12/29夕の追加**：登録済みの `/china/kabeneko-vs-nordvpn`（#297、1/4のカバレッジ）。12/17に「続ける」としたが、最終クロールが11/16で書き直し前だったので保留に戻した。#434 の1/1の確認は、リンク元5本のうち12/22以降に読まれたのが `/china/vpn-comparison`（12/27）だけなので、残り4本は未クロールで保留、vpn-comparison は1/6のレポートで見る。kabeneko-vs-nordvpn の順位の動き（7位→12.9位）は書き直し前の版のもので、#434 の影響と数えない
 - **12/28昼の更新（上の「12/28 カバレッジ」の節が新しい）**：未登録28本のうち `/china/net-guide`（1/6）と `/compare/airalo-vs-trifa`（1/3）が登録され、判定を始めた。`/vietnam/net-guide` は12/24にクロール済みで未登録（1/4のカバレッジで登録されるかを見る）。`/china/vpn-comparison` は1/6へ。`/guide/smartphone-settings-before-travel`（#491、検出-未登録）は事実の訂正で、登録されたら見る
 - **登録済み14本**（日付はもとの判定日。変更後のクロールが確かめられたら、上の決まりどおり「クロール日＋10日」と遅いほうのレポートで判定。まだなら「未クロール」で保留）：12/28のカバレッジで確認 `/china/credit-card-chiebukuro`（#410）・`/guide/kabeneko-review`（#413、リンク元5本のクロールも見る）・`/uae/esim-chiebukuro`（#368）／12/31 `/taiwan/esim-chiebukuro`（#282・#311）／1/3 `/taiwan/vpn-chiebukuro`（#452）・`/compare/overseas-remittance`（#449）・`/compare/best-esim`（#455）／1/4 `/thailand/sim-chiebukuro`（#458）・`/guide/paypay-overseas`（#461）・`/compare/rakuten-mobile-overseas`（#464）／1/5 `/china/vpn-comparison`（#467）・`/compare/best-vpn`（#471）／1/6 `/china/kabeneko-trouble`（#486）／1/7 `/guide/travel-insurance-credit-card-chiebukuro`（#406、12/28のカバレッジで未クロールなら1/14）。日付は判定に使うレポートの日

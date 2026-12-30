@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-29 夕 時点）
+# 引き継ぎ（2026-12-30 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -35,6 +35,7 @@
 - ヘッダー（`Header.tsx`）の「Wise・PayPal・銀行送金を比較」とトップのカード「Wise vs PayPal vs 銀行」が、12/24に書き直した海外送金の記事と少しずれる。サイト共通の文言なので変えていない（変えるなら「銀行5行の手数料とWise・PayPalの比べ方」）
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/china/free-wifi`（PR #502、12/30朝の訂正。12/28のカバレッジは「検出 - インデックス未登録」。無人の作業のため送っていない）。1文だけ直した `/guide/expat-credit-card-chiebukuro` は下の行の分とあわせて
 - 優先：`https://kaigai-digital.com/china/kabeneko-vs-nordvpn`（PR #500、12/29夕の訂正。登録済みで、最終クロールは11/16＝12/7の版もまだ読まれていない。無人の作業のため送っていない）
 - `https://kaigai-digital.com/guide/how-many-cards-chiebukuro`（PR #498、12/29昼の訂正。12/28のカバレッジは「検出 - インデックス未登録」。無人の作業のため送っていない）
 - `https://kaigai-digital.com/guide/expat-credit-card-chiebukuro`（PR #496、12/29朝の訂正。12/28のカバレッジは「検出 - インデックス未登録」。無人の作業のため送っていない）
@@ -105,6 +106,14 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2026-12-30）
+- 朝：新しく判定できるものはなし。12/30のSEOレポートは9時台で未着（最新は12/29）。12/30が7日目の #441（`/taiwan/net-guide`）・#444（ベトナム・UAE・韓国のハブへのリンク）・#447 は、`KPI.md` のとおり1/2のレポートで見る。次は12/31の `/taiwan/esim-chiebukuro`
+- 朝：PR #502（Issue #501、S-55③の一部）：`/china/free-wifi`（4/11から未更新、未登録、INDEX-TRIAGE の統合候補でオーナー待ち）の誤りを訂正。「北京首都空港は中国の電話番号がないと接続できない」→3空港（上海浦東・北京首都・北京大興）はパスポートで認証できる（市・空港の案内、12/30確認）。「中国の番号が付くeSIMでWi-Fi認証」「VPNが必須」を直し、引用元の記録がない「駐在者の口コミ」と、出典のない速度・時間制限・高速鉄道のFAQを削除。3空港の箇条書きは表に置き換え、本文と逆だった上部CTAを NordVPN→トリファに。title・見出し・節の構成・URL・canonical・noindex は同じ。**1/3までの決まり（節・表の追加はしない）を、箇条書き→表の1か所で超えた。本文の大半の段落も替わり、量は書き直し並み**（#498 に続き2回目。経営判断エージェントは、読みやすさの合格に必要だったとして認め、1/3までは同じ例外を認めないと決めた。表や段落の入れ替えが要る記事は、誤りの文を消すだけにするか週次のあとに回す。週次では「書き直し」1本に数え、「新しい書き直し0件」の目安は未達と報告する）
+- 朝：同じPRで `/guide/expat-credit-card-chiebukuro` の緊急カードの1文を直した（三井住友は2023年1月のお知らせに11,000円。NLの名指しはなく、今の額は確かめられなかった）
+- 朝：#500 の本番確認済み（12/29 18時台。500px幅の比較表・画像・ボタン・広告表記・FAQ、Vercel・ブログ村ping成功。12/29夕の回の記録より）
+- 朝：かべネコの wallcats.net は、12/30朝も作業用ブラウザから接続の時間切れで開けなかった（S-60④）
+- 朝の残り：BACKLOG S-61（free-wifi の title・画像・ほかの空港、`/china/business-trip-chiebukuro`・`/china/zoom-teams` に残る誤り）
 
 ## 完了（2026-12-29）
 - 夕：新しく判定できるものはなし（次は12/31の `/taiwan/esim-chiebukuro`）。12/29のSEOレポートは昼に確認済み
