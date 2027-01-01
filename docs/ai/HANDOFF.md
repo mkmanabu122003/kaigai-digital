@@ -1,4 +1,4 @@
-# 引き継ぎ（2027-01-01 昼 時点）
+# 引き継ぎ（2027-01-01 夕 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -112,6 +112,10 @@
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
 
 ## 完了（2027-01-01）
+- 夕：公開した変更はなし。新しく判定できるものもなし（1/1のレポートの判定は昼に済み）
+- 夕：**Nomadの半額は、18:00ごろ（日本時間）もまだ公式に出ていた**。[タイのページ](https://www.nomadesim.com/thailand-eSIM)の帯は「Until 31 Dec: 50% off 15D and 30D data + calls plans」のまま、15日・通話付きは30ドルが15ドル、30日は44ドルが22ドル。米国太平洋時間の12/31が終わる17:00を過ぎても残っているので、帯の期限どおりには切り替わっていない。記事は変えず、1/2朝の回へ（手順は「次にやること」の先頭）。ほかのドルの料金（3GB 5ドル、10GB 9ドルなど）も見たが、円表示は3日の1,295円と5日の1,619円だけを画面で確かめた（記事の5日は1,617円。差は換算の動きとみられる）
+- 夕：1/3と1/4に見るものの比べる値を `KPI.md`「1/3・1/4 の判定の準備」に用意した。1/3に実際に判定できそうなのは `/compare/overseas-remittance` と `/compare/airalo-vs-trifa` の2本だけで、ほかは12/28のカバレッジの時点で変更後のクロールがない
+- 夕：1月のコアアップデートは、[Googleの状況ページ](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history)（1/1 15:51時点の写し）でまだ予告（情報）の扱い
 - 昼：公開した変更はなし。1/1のSEOレポート（12/2〜12/29）は11:16に到着。表示1,296・クリック18・平均22.0位、CTA表示128・アフィリエイトクリック1。**1/1の判定2件はどちらも保留**（数字は `KPI.md`「1/1 の判定」）
   - `/guide/esim-setup-chiebukuro`（#431）：未クロール。1/4のカバレッジへ
   - #434 の内部リンク：リンク先2本とリンク元4本は、リンクを足したあとのクロールなし（1/4のカバレッジへ）。`/china/vpn-comparison` は順位が同じ（33.2→32.9位）、表示は119→79（減りの多くはクロール前）で、1/6のレポートで #467 と一緒に見る
@@ -427,7 +431,7 @@
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
-- **期限つきの直し（日付が来たら、その回の判定の次に必ず行う）**：①1/1夕（朝・昼は半額が残っていた） `/thailand/sim-chiebukuro` のNomadの半額（FAQ1問目と料金表の15日の行。公式の半額の表示が消えたのを見てから。残っていたら次の回にまた見る。パッチ：`/mnt/project-files/.task-notes/cmsg_01YUDsD5EGtgdBMkZVTxgG1qTp1Q6kQJrYtFLoYtsRb6Hf/2027-01-01-nomad-end.patch`、当てたら `updatedAt` も直す）②1/5昼 Ubigiの15%引き（同じ記事の「15%引きのコード」の項目と、`/compare/best-esim` の「割引前の値だ」の段落）。①は1/1朝・昼とも半額がまだ残っていた。**次は1/1夕**（米国太平洋時間で終わるなら1/1 17:00ごろ）。夕にも残っていたら、1/2朝に15日プランの実際の価格を見る。通常価格に戻っていれば、帯が残っていても直す。半額のままなら、期限の過ぎた「12月31日まで」の文をどう直すかをその回で決める
+- **期限つきの直し（日付が来たら、その回の判定の次に必ず行う）**：①**1/2朝** `/thailand/sim-chiebukuro` のNomadの半額（FAQ1問目と料金表の15日の行。1/1は朝・昼・夕とも半額が残っていた）。公式の15日・通話付きの実際の価格を見て、次のどちらかを当てる。**通常価格（30ドル、4,800円台）に戻っていれば**、帯が残っていても終了版のパッチ `/mnt/project-files/.task-notes/cmsg_01YUDsD5EGtgdBMkZVTxgG1qTp1Q6kQJrYtFLoYtsRb6Hf/2027-01-01-nomad-end.patch`。**半額のままなら**、期限の過ぎた「12月31日まで」を外して「1月2日の時点では半額」に替える継続版のパッチ `/mnt/project-files/.task-notes/cmsg_01YUDsD5EGtgdBMkZVTxgG1qMPNWL5qoovHR8XwGrVa4zA/2027-01-02-nomad-still-half.patch`（2,428円は1/1昼の値なので、その日の円の値に直す。1/2以外の日に当てるなら日付も直す）。どちらも `updatedAt` を直し、3つのレビューと経営判断エージェントを通す。title・description・見出し・ボタンは変えない。継続版を当てたあとは、1/5昼のUbigiの回で半額が終わったかをもう一度見て、終わっていれば消す ②1/5昼 Ubigiの15%引き（同じ記事の「15%引きのコード」の項目と、`/compare/best-esim` の「割引前の値だ」の段落）。
 - **1/5昼（Ubigiと同じ回）：NordVPN・Surfsharkの料金が変わっていないかを公式で見る**。Surfsharkの期間限定の残り時間が、表示どおりなら1/4 17:00ごろに終わる（延長や次のセールもありうる）。2年・1年・1か月の3つとも見る。変わっていたら、次の場所を公式の値と確認日に直す：
   - 共通の比較表・ボタン：`src/lib/affiliates.ts`（NordVPN「月額$2.99〜」、Surfshark「月額$2.09〜」と、ボタンの文2つ）
   - ドルの料金が本文にある記事14本：`/china/` line-vpn・net-guide・short-trip・vpn-comparison・youtube-chiebukuro・nordvpn-trouble（Surfsharkだけ）・kabeneko-vs-nordvpn（NordVPNだけ）・expat-net-chiebukuro（「2.99ドル」の書き方なので `$` の検索では出ない。54行の1年あたり約35.88ドルも計算し直す）、`/thailand/net-guide`、`/uae/net-guide`、`/guide/` hotel-wifi-safety・kabeneko-review・surfshark-setup・nordvpn-setup（NordVPNだけ）
