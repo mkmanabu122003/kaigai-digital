@@ -1,4 +1,4 @@
-# 引き継ぎ（2026-12-31 夕 時点）
+# 引き継ぎ（2027-01-01 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -110,6 +110,14 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2027-01-01）
+- 朝：公開した変更はなし。1/1のSEOレポートは9時時点で未着（最新は12/31分）。1/1の判定2件（#434 のリンク元5本、`/guide/esim-setup-chiebukuro` #431）は、届いたあとの昼の回で行う。見る値と見通しは `KPI.md`「1/1 の判定の準備」
+- 朝：**Nomadの半額は、8:58（日本時間）の時点では公式にまだ出ていた**。[タイのページ](https://www.nomadesim.com/thailand-eSIM)の帯は「Until 31 Dec: 50% off 15D and 30D data + calls plans」のままで、15日は30ドルが15ドル。どの国の時刻で終わるかは書かれていない。協定世界時なら1/1 9:00、米国太平洋時間なら1/1 17:00（日本時間）に12/31が終わるので、**昼の回で残っていたら、夕の回でもう一度見る**（終わる時刻は推測）
+- 朝：**NordVPNとSurfsharkの料金を公式で確かめた。直すものはなし**。[NordVPN](https://nordvpn.com/ja/pricing/)のベーシック2年は月$2.99・最初の27か月$80.73・更新は年$139.08、[Surfshark](https://surfshark.com/pricing)のStarter 2年は月$2.09・最初の27か月$56.43で、`src/lib/affiliates.ts` と記事の2年プランの値と同じ（1年・1か月プランとSurfsharkの更新料金は、今回は確かめていない）
+- 朝：**ただし、どちらも期間限定の値段として出ている**。Surfsharkは残り時間の表示から計算して**1/4 17:00ごろ（日本時間）**まで。NordVPNは「ホリデーセール」とあるだけで、終わる日は見つからなかった。終わったあとに値段が変わるか、同じ値段の別のセールになるかは分からない。変わると料金を書いた記事と共通の比較表がまとめて古くなるので、確かめる日と直す場所を「次にやること」に書いた
+- 朝：ソフトバンク「海外パケットし放題」は、[公式ページ](https://www.softbank.jp/mobile/service/global/overseas/packet-flat-rate/)がまだ「2026年12月以降の別途案内する日」のまま。記事の文は今も正しい（S-59②）
+- 朝：1月のコアアップデートは、[Googleの状況ページ](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history)でまだ予告（情報）の扱い
 
 ## 完了（2026-12-31）
 - 夕：公開した変更はなし。新しく判定できるものもなし（12/31のレポートの判定は昼に済み）
@@ -413,7 +421,13 @@
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
-- **期限つきの直し（日付が来たら、その回の判定の次に必ず行う）**：①1/1昼 `/thailand/sim-chiebukuro` のNomadの半額（FAQ1問目と料金表の15日の行。公式の半額の表示が消えたのを見てから。残っていたら次の回にまた見る。パッチ：`/mnt/project-files/.task-notes/cmsg_01YUDsD5EGtgdBMkZVTxgG1qTp1Q6kQJrYtFLoYtsRb6Hf/2027-01-01-nomad-end.patch`、当てたら `updatedAt` も直す）②1/5昼 Ubigiの15%引き（同じ記事の「15%引きのコード」の項目と、`/compare/best-esim` の「割引前の値だ」の段落）
+- **期限つきの直し（日付が来たら、その回の判定の次に必ず行う）**：①1/1昼 `/thailand/sim-chiebukuro` のNomadの半額（FAQ1問目と料金表の15日の行。公式の半額の表示が消えたのを見てから。残っていたら次の回にまた見る。パッチ：`/mnt/project-files/.task-notes/cmsg_01YUDsD5EGtgdBMkZVTxgG1qTp1Q6kQJrYtFLoYtsRb6Hf/2027-01-01-nomad-end.patch`、当てたら `updatedAt` も直す）②1/5昼 Ubigiの15%引き（同じ記事の「15%引きのコード」の項目と、`/compare/best-esim` の「割引前の値だ」の段落）。①は1/1昼に半額がまだ残っていたら、1/1夕にもう一度見る（米国時間で終わるなら1/1 17:00ごろ）
+- **1/5昼（Ubigiと同じ回）：NordVPN・Surfsharkの料金が変わっていないかを公式で見る**。Surfsharkの期間限定の表示が1/4 17:00ごろに終わる。2年・1年・1か月の3つとも見る。変わっていたら、次の場所を公式の値と確認日に直す：
+  - 共通の比較表・ボタン：`src/lib/affiliates.ts`（NordVPN「月額$2.99〜」、Surfshark「月額$2.09〜」と、ボタンの文2つ）
+  - ドルの料金が本文にある記事13本：`/china/` line-vpn・net-guide・short-trip・vpn-comparison・youtube-chiebukuro・nordvpn-trouble（Surfsharkだけ）・kabeneko-vs-nordvpn（NordVPNだけ）、`/thailand/net-guide`、`/uae/net-guide`、`/guide/` hotel-wifi-safety・kabeneko-review・surfshark-setup・nordvpn-setup（NordVPNだけ）
+  - 円の合計を計算している記事：`/compare/best-vpn`（71行からの期間別の表と、その下の説明）、`/china/vpn-comparison`（期間別の表）、`/guide/surfshark-setup`
+  - 更新料金（NordVPN 年$139.08、Surfshark 年$79）も一緒に見る。上のほかに `/china/expat-net-chiebukuro` にも書いてある（NordVPN）
+  - 判定待ちの記事が多く含まれるが、期限つきの料金の訂正なので判定を待たない（title・見出し・CTAの位置は変えない）。古い料金のまま残っている統合・noindex 候補（月$3.39・$1.99 など、S-18）はこの確認の対象外
 - **1/4の `/guide/paypay-overseas` の判定のあと**：#282 で消えていた `/taiwan/esim-chiebukuro` へのリンクを、eSIMの案内の段落に1本戻す。1/4が「未クロール」で保留になっても、その回でリンクだけは戻す（title・見出し・CTAは変えない。SEOだけの修正。`KPI.md`「12/31 の判定」）。パッチは12/31夕に用意：`/mnt/project-files/.task-notes/cmsg_01YUDsD5EGtgdBMkZVTxgG1qDhWjoz3eES4ZuwffibwFnj/2027-01-04-paypay-taiwan-link.patch`（1文の追加。リンクだけなので `updatedAt` は変えない）
 - **1/10のレポート（週次の日）**：`/taiwan/esim-chiebukuro` をもう一度見る。12/10のクリックが集計から外れたあとの数字で確かめる（基準は `KPI.md`「12/31 の判定」）。それまで本文・title・CTAは変えない（S-48②・S-54①の台湾の分もそのあと）
 - **記事を書き直すときは、効果を測っている内部リンク（`KPI.md` の表にあるもの）が残っているかを、差分で確かめる**。#291 で #282 のリンクが消え、12/31まで気づかなかった
