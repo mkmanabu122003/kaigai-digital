@@ -421,13 +421,15 @@
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
-- **期限つきの直し（日付が来たら、その回の判定の次に必ず行う）**：①1/1昼 `/thailand/sim-chiebukuro` のNomadの半額（FAQ1問目と料金表の15日の行。公式の半額の表示が消えたのを見てから。残っていたら次の回にまた見る。パッチ：`/mnt/project-files/.task-notes/cmsg_01YUDsD5EGtgdBMkZVTxgG1qTp1Q6kQJrYtFLoYtsRb6Hf/2027-01-01-nomad-end.patch`、当てたら `updatedAt` も直す）②1/5昼 Ubigiの15%引き（同じ記事の「15%引きのコード」の項目と、`/compare/best-esim` の「割引前の値だ」の段落）。①は1/1昼に半額がまだ残っていたら、1/1夕にもう一度見る（米国時間で終わるなら1/1 17:00ごろ）
-- **1/5昼（Ubigiと同じ回）：NordVPN・Surfsharkの料金が変わっていないかを公式で見る**。Surfsharkの期間限定の表示が1/4 17:00ごろに終わる。2年・1年・1か月の3つとも見る。変わっていたら、次の場所を公式の値と確認日に直す：
+- **期限つきの直し（日付が来たら、その回の判定の次に必ず行う）**：①1/1昼 `/thailand/sim-chiebukuro` のNomadの半額（FAQ1問目と料金表の15日の行。公式の半額の表示が消えたのを見てから。残っていたら次の回にまた見る。パッチ：`/mnt/project-files/.task-notes/cmsg_01YUDsD5EGtgdBMkZVTxgG1qTp1Q6kQJrYtFLoYtsRb6Hf/2027-01-01-nomad-end.patch`、当てたら `updatedAt` も直す）②1/5昼 Ubigiの15%引き（同じ記事の「15%引きのコード」の項目と、`/compare/best-esim` の「割引前の値だ」の段落）。①は1/1昼に半額がまだ残っていたら、1/1夕にもう一度見る（米国太平洋時間で終わるなら1/1 17:00ごろ）。夕にも残っていたら、1/2朝に15日プランの実際の価格を見る。通常価格に戻っていれば、帯が残っていても直す。半額のままなら、期限の過ぎた「12月31日まで」の文をどう直すかをその回で決める
+- **1/5昼（Ubigiと同じ回）：NordVPN・Surfsharkの料金が変わっていないかを公式で見る**。Surfsharkの期間限定の残り時間が、表示どおりなら1/4 17:00ごろに終わる（延長や次のセールもありうる）。2年・1年・1か月の3つとも見る。変わっていたら、次の場所を公式の値と確認日に直す：
   - 共通の比較表・ボタン：`src/lib/affiliates.ts`（NordVPN「月額$2.99〜」、Surfshark「月額$2.09〜」と、ボタンの文2つ）
-  - ドルの料金が本文にある記事13本：`/china/` line-vpn・net-guide・short-trip・vpn-comparison・youtube-chiebukuro・nordvpn-trouble（Surfsharkだけ）・kabeneko-vs-nordvpn（NordVPNだけ）、`/thailand/net-guide`、`/uae/net-guide`、`/guide/` hotel-wifi-safety・kabeneko-review・surfshark-setup・nordvpn-setup（NordVPNだけ）
+  - ドルの料金が本文にある記事14本：`/china/` line-vpn・net-guide・short-trip・vpn-comparison・youtube-chiebukuro・nordvpn-trouble（Surfsharkだけ）・kabeneko-vs-nordvpn（NordVPNだけ）・expat-net-chiebukuro（「2.99ドル」の書き方なので `$` の検索では出ない。54行の1年あたり約35.88ドルも計算し直す）、`/thailand/net-guide`、`/uae/net-guide`、`/guide/` hotel-wifi-safety・kabeneko-review・surfshark-setup・nordvpn-setup（NordVPNだけ）
   - 円の合計を計算している記事：`/compare/best-vpn`（71行からの期間別の表と、その下の説明）、`/china/vpn-comparison`（期間別の表）、`/guide/surfshark-setup`
-  - 更新料金（NordVPN 年$139.08、Surfshark 年$79）も一緒に見る。上のほかに `/china/expat-net-chiebukuro` にも書いてある（NordVPN）
-  - 判定待ちの記事が多く含まれるが、期限つきの料金の訂正なので判定を待たない（title・見出し・CTAの位置は変えない）。古い料金のまま残っている統合・noindex 候補（月$3.39・$1.99 など、S-18）はこの確認の対象外
+  - 更新料金（NordVPN 年$139.08、Surfshark 年$79）も一緒に見る
+  - 1か月プランだけを書いている記事：`/taiwan/vpn-chiebukuro`（NordVPN 14.99ドルと、円に直した約2,420円）
+  - 計算で出した文も古くなる：`/compare/best-vpn` の「年$60ほど安い」、`/guide/nordvpn-setup` の「$5.88高いだけ」、`/guide/surfshark-setup` の「合計$123.85」、`/china/kabeneko-vs-nordvpn` の「約$59.88」
+  - 判定待ちの記事が多く含まれるが、期限つきの料金の訂正なので判定を待たない。ただし事実の変更なので、3つのレビューと経営判断エージェントは通す（title・見出し・CTAの位置は変えない）。古い料金のまま残っている統合・noindex 候補（月$3.39・$1.99 など、S-18）はこの確認の対象外
 - **1/4の `/guide/paypay-overseas` の判定のあと**：#282 で消えていた `/taiwan/esim-chiebukuro` へのリンクを、eSIMの案内の段落に1本戻す。1/4が「未クロール」で保留になっても、その回でリンクだけは戻す（title・見出し・CTAは変えない。SEOだけの修正。`KPI.md`「12/31 の判定」）。パッチは12/31夕に用意：`/mnt/project-files/.task-notes/cmsg_01YUDsD5EGtgdBMkZVTxgG1qDhWjoz3eES4ZuwffibwFnj/2027-01-04-paypay-taiwan-link.patch`（1文の追加。リンクだけなので `updatedAt` は変えない）
 - **1/10のレポート（週次の日）**：`/taiwan/esim-chiebukuro` をもう一度見る。12/10のクリックが集計から外れたあとの数字で確かめる（基準は `KPI.md`「12/31 の判定」）。それまで本文・title・CTAは変えない（S-48②・S-54①の台湾の分もそのあと）
 - **記事を書き直すときは、効果を測っている内部リンク（`KPI.md` の表にあるもの）が残っているかを、差分で確かめる**。#291 で #282 のリンクが消え、12/31まで気づかなかった
