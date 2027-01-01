@@ -44,7 +44,7 @@
 |---|---|---|
 | `/guide/esim-setup-chiebukuro`（#431） | **保留（未クロール）** | 1/1のレポートにもGSCの表示・CTA表示の記録なし。12/28のカバレッジは「URL が Google に認識されていません」（12/21は「検出 - インデックス未登録」）。まだ読まれていないので、表示0は内容の評価にならない。1/4のカバレッジへ |
 | #434 のリンク先2本 | **保留（リンクを足したあとのクロールなし）** | `/china/short-trip` はGSCの表示なし、CTA 中盤1表示・0クリック、「クロール済み - インデックス未登録」（最終クロール9/10）。`/guide/hotel-wifi-safety` は表示・CTA表示なし、「検出 - インデックス未登録」でクロールの記録なし（どちらも12/28のカバレッジ）。1/4のカバレッジへ |
-| #434 のリンク元のうち `/china/vpn-comparison` | **保留（クロール後10日待ち）** | 12/27にクロール済み。12/22のレポート119表示・1クリック・33.2位 → 1/1は79・0・32.9位。順位は同じ。クロール後はまだ3日分なので、1/6のレポートで見る |
+| #434 のリンク元のうち `/china/vpn-comparison` | **保留（クロール後10日待ち）** | 12/27にクロール済み。12/22のレポート119表示・1クリック・33.2位 → 1/1は79・0・32.9位。順位は同じだが、表示は減った。119→93の減りは12/26までのデータ（12/29のレポート）で、クロール前に起きている。クロール後はまだ3日分なので、1/6のレポートで見る。12/26の更新（#467）も同じクロールで読まれたので、1/6もリンクだけの効果は分けられない。#467 と一緒に見る |
 | #434 のリンク元の残り4本 | **保留（未クロール）** | 12/22のレポート → 1/1（表示・クリック・順位）：credit-card-chiebukuro 21・0・63.0位 → 13・0・56.2位、kabeneko-vs-nordvpn 12・1・7.0位 → 16・1・12.8位、best-vpn 17・0・24.9位 → 16・0・28.8位、taiwan/esim-chiebukuro 33・2・17.6位 → 43・1・32.2位。12/28のカバレッジではどれも12/22より前のクロールが最後。リンクを足す前の版の数字なので、#434 の効果とも悪影響とも数えない。1/4のカバレッジへ |
 
 - 12/31から増えた2クリックは、`/china/kabeneko-trouble`（6→7）と `/taiwan/vpn-chiebukuro`（2→3）
@@ -56,7 +56,7 @@
 ### 1/2 の判定の準備（1/1昼に用意。基準は変えていない。必ず1/2のレポートの数字で決める）
 レポートは12/31・1/1とも11時台に着いたので、朝に無ければ昼の回で見る。**1/2のレポートを待たずに分かるのは、クロールの状況（最新のカバレッジは12/28）だけ。**
 
-| 対象 | 判定前 → 1/1のレポート（表示・クリック・順位） | 12/28のカバレッジ | 見通し（推測） |
+| 対象 | 判定前 → 1/1のレポート（GSCの表示・クリック・順位） | 12/28のカバレッジ | 見通し（推測） |
 |---|---|---|---|
 | `/taiwan/net-guide`（#441、12/23） | 表示なし → 表示なし | 検出 - 未登録、クロールなし | 保留（未クロール）。1/4のカバレッジへ |
 | 子記事 `/taiwan/esim-chiebukuro`（#441 で落ちていないか） | 33・2・17.6位 → 43・1・32.2位。CTA 上部3表示・1クリック、中盤6・0 → 上部2・0、中盤4・0 | 登録済み、最終クロール12/17（日本時間）＝#441 より前 | ハブがまだ読まれていないので、この動きは #441 のせいと言えない。ハブのtitleは戻さない |
@@ -201,7 +201,7 @@
 - **登録済み14本**（日付はもとの判定日。変更後のクロールが確かめられたら、上の決まりどおり「クロール日＋10日」と遅いほうのレポートで判定。まだなら「未クロール」で保留）：12/28のカバレッジで確認 `/china/credit-card-chiebukuro`（#410）・`/guide/kabeneko-review`（#413、リンク元5本のクロールも見る）・`/uae/esim-chiebukuro`（#368）／12/31 `/taiwan/esim-chiebukuro`（#282・#311。**12/31判定済み：続ける。次は1/10**）／1/3 `/taiwan/vpn-chiebukuro`（#452）・`/compare/overseas-remittance`（#449）・`/compare/best-esim`（#455）／1/4 `/thailand/sim-chiebukuro`（#458）・`/guide/paypay-overseas`（#461）・`/compare/rakuten-mobile-overseas`（#464）／1/5 `/china/vpn-comparison`（#467）・`/compare/best-vpn`（#471）／1/6 `/china/kabeneko-trouble`（#486）／1/7 `/guide/travel-insurance-credit-card-chiebukuro`（#406、12/28のカバレッジで未クロールなら1/14）。日付は判定に使うレポートの日
 - **未登録28本**（月曜のカバレッジでまとめて確認）：書き直し済みの23本（`/china/` nordvpn-trouble・line-vpn・net-guide・short-trip・expat-net-chiebukuro・vpn-legal-chiebukuro・banking-access、`/compare/` streaming-vpn・airalo-vs-trifa・best-sim-number、`/guide/` kabeneko-setup・japan-radio-abroad・nordvpn-setup・expat-checklist・hotel-wifi-safety・wifi-rental-chiebukuro、`/uae/` net-guide・line-call-chiebukuro、`/korea/` net-guide・sim-chiebukuro、`/thailand/net-guide`、`/vietnam/` net-guide・sim-chiebukuro）と、12/21以降に変えた5本（`/guide/` epos-overseas-cashing・esim-setup-chiebukuro・surfshark-setup・travel-data-usage、`/taiwan/net-guide`）
 - 国別トップ6ページ（#481）：1/6
-- ほかに確かめるもの：1/1 #434 のリンク元5本、1/2 #441 の子記事 `/taiwan/esim-chiebukuro`、1/2 #444・#447 のリンク元（どれも表示・順位が落ちていないか）。月曜のカバレッジで `/taiwan/netflix-chiebukuro` が登録に戻るか（12/3に書き直し〈#278〉、最終クロール11/29、12/21に未登録へ）
+- ほかに確かめるもの：1/1 #434 のリンク元5本（1/1判定済み：保留）、1/2 #441 の子記事 `/taiwan/esim-chiebukuro`、1/2 #444・#447 のリンク元（どれも表示・順位が落ちていないか）。月曜のカバレッジで `/taiwan/netflix-chiebukuro` が登録に戻るか（12/3に書き直し〈#278〉、最終クロール11/29、12/21に未登録へ）
 
 | 変更 | マージ日 | 7日判定の日 | 判定前の値（直前の日次SEOレポート、28日） |
 |---|---|---|---|
