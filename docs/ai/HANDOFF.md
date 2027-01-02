@@ -1,4 +1,4 @@
-# 引き継ぎ（2027-01-01 夕 時点）
+# 引き継ぎ（2027-01-02 朝 時点）
 
 ## 日次作業の手順（2026-12-02〜、Issue #272）
 この節はbotの設定にあたる。変えるときはオーナー確認が要る（`docs/ai/decision-policy.md`）。日々の更新は、この節より下だけを書き換える。
@@ -38,6 +38,7 @@
 - ヘッダー（`Header.tsx`）の「Wise・PayPal・銀行送金を比較」とトップのカード「Wise vs PayPal vs 銀行」が、12/24に書き直した海外送金の記事と少しずれる。サイト共通の文言なので変えていない（変えるなら「銀行5行の手数料とWise・PayPalの比べ方」）
 
 ## Search Console 登録リクエスト未送信（次にMacのChromeにつながったとき送る）
+- `https://kaigai-digital.com/thailand/sim-chiebukuro`・`/thailand/net-guide`（PR #514、1/2朝の数文の訂正。無人の作業のため送っていない）
 - `https://kaigai-digital.com/taiwan/esim-chiebukuro`・`/taiwan/net-guide`・`/thailand/sim-chiebukuro`（PR #506、12/30夕の1〜2文の訂正。無人の作業のため送っていない）
 - `https://kaigai-digital.com/china/free-wifi`（PR #502、12/30朝の訂正。12/28のカバレッジは「検出 - インデックス未登録」。無人の作業のため送っていない）。1文だけ直した `/guide/expat-credit-card-chiebukuro` は下の行の分とあわせて
 - 優先：`https://kaigai-digital.com/china/kabeneko-vs-nordvpn`（PR #500、12/29夕の訂正。登録済みで、最終クロールは11/16＝12/7の版もまだ読まれていない。無人の作業のため送っていない）
@@ -110,6 +111,14 @@
 - 8〜20位リフレッシュ（12/7）：`https://kaigai-digital.com/china/kabeneko-trouble`・`/guide/travel-insurance-credit-card-chiebukuro`・`/compare/overseas-remittance`・`/guide/kabeneko-review`（PR #303）、`/compare/rakuten-mobile-overseas`（PR #305）。kabeneko-trouble で1回試したが同じ送信エラー。サイトマップと通常のクロールに任せる
 - `https://kaigai-digital.com/guide/paypay-overseas`（PR #291、12/6の全面書き直し）。12/6 20:20、クラウドブラウザから送ったが同じ「送信中に問題が発生しました」で失敗。URL検査では「URL は Google に登録されています」なので、通常のクロールで新しい内容に置き換わるのを待つ
 - `https://kaigai-digital.com/guide/paypay-overseas`、`https://kaigai-digital.com/compare/rakuten-mobile-overseas`（PR #282、12/3の内部リンク追加分）。12/3 22:43、作業スレッドのクラウドブラウザがオーナーのGoogleアカウントでSearch Consoleに入れたが、「インデックス登録をリクエスト」で「送信中に問題が発生しました。しばらくしてからもう一度お試しください」と出て送れなかった。URL検査は使えるので、次はクラウドブラウザでも試す
+
+## 完了（2027-01-02）
+- 朝：**`/thailand/sim-chiebukuro` と `/thailand/net-guide` の、期限に関わる文を直した（Issue #513、PR #514）**
+  - Nomadの15日・通話付きの半額：期限の過ぎた「12月31日までは」を、1/2に公式で見た表示（4,857円→2,428円）に替えた。プランの詳細で、通話付きは本人確認（eKYC）が必要なことも確かめた
+  - Trueの10日・データ専用SIM：使い放題は2027年1月までの特典で、通常は50GB。ファクトチェックで見つかった書き漏れで、2本に条件を足した
+  - Nomadの回線：「AISかTrue」を公式の表記どおり「AISかdtac」に（公式ページは「AIS / DTAC」、3GBのプランはAIS、15日・通話付きはDTAC）
+  - title・description・見出し・CTA・URLは同じ
+- 朝：1/2のSEOレポートは9時の時点で未着（最新は1/1分）。**1/2の判定（#441・#444・#447）は昼の回へ**。比べる値は `KPI.md`「1/2 の判定の準備」
 
 ## 完了（2027-01-01）
 - 夕：公開した変更はなし。新しく判定できるものもなし（1/1のレポートの判定は昼に済み）
@@ -431,7 +440,8 @@
 - かべネコ記事の素材：オーナーの指示（12/2）で素材は自動で集める。登録後の画面・アプリ画面・日本からの速度測定は扱わない
 
 ## 次にやること（優先順）
-- **期限つきの直し（日付が来たら、その回の判定の次に必ず行う）**：①**1/2朝** `/thailand/sim-chiebukuro` のNomadの半額（FAQ1問目と料金表の15日の行。1/1は朝・昼・夕とも半額が残っていた）。公式の15日・通話付きの実際の価格を見て、次のどちらかを当てる。**通常価格（30ドル、4,800円台）に戻っていれば**、帯が残っていても終了版のパッチ `/mnt/project-files/.task-notes/cmsg_01YUDsD5EGtgdBMkZVTxgG1qTp1Q6kQJrYtFLoYtsRb6Hf/2027-01-01-nomad-end.patch`。**半額のままなら**、期限の過ぎた「12月31日まで」を外して「1月2日の時点では半額」に替える継続版のパッチ `/mnt/project-files/.task-notes/cmsg_01YUDsD5EGtgdBMkZVTxgG1qMPNWL5qoovHR8XwGrVa4zA/2027-01-02-nomad-still-half.patch`（通常の4,857円と半額の2,428円は1/1昼の値なので、その日の円の値に直す。1/2以外の日に当てるなら日付も直す）。**どちらでもなければ**（割引率が変わった、プランが無くなったなど）、その日の公式の値で書き直し、ファクトチェックに回す。どちらも `updatedAt` を直し、3つのレビューと経営判断エージェントを通す。title・description・見出し・ボタンは変えない。継続版を当てたあとは、1/5昼のUbigiの回で半額が終わったかをもう一度見て、終わっていれば消す ②1/5昼 Ubigiの15%引き（同じ記事の「15%引きのコード」の項目と、`/compare/best-esim` の「割引前の値だ」の段落）。
+- **期限つきの直し（日付が来たら、その回の判定の次に必ず行う）**：①（1/2朝に直した、PR #514）`/thailand/sim-chiebukuro` のNomadの半額。1/2 9:00ごろも公式は半額のまま（15日・通話付き 4,857円→2,428円、帯は「Until 31 Dec」のまま）だったので、「12月31日まで」を外し、1/2の時点の表示として書いた。**1/5昼の回で [公式](https://www.nomadesim.com/thailand-eSIM) をもう一度見る。** 通常価格に戻っていれば、FAQ1問目の「ただし15日なら」から「いつ終わるかは分かりません」までと、料金表の15日の行のかっこの中を消し、料金表の下の注とFAQの確認日も合わせる。まだ半額なら日付だけ1/5に直す ②1/5昼 Ubigiの15%引き（同じ記事の「15%引きのコード」の項目と、`/compare/best-esim` の「割引前の値だ」の段落）。
+- **1/31夕か2/1朝：Trueの10日・データ専用SIM（349バーツ）の使い放題が終わっていないかを見る**。[公式](https://www.true.th/prepaid/sim/tourist)は「50GB（取り消し線）Unlimited、Special Upgrade speed until Jan 2027」（1/2確認）。1月の何日までかは書かれていない。終わっていれば、次の場所を「50GBまで」に直す：`/thailand/sim-chiebukuro`（description の「最高速度の使い放題は現地SIMが約1,690円から」、FAQ1問目、結論の見出しと表、日数別の表と下の注、「表から分かること」の約230円の比較、6社の表、知恵袋の節、まとめ）と `/thailand/net-guide`（手順2の文、データ通信の表、まとめ）。10日以内の使い放題でいちばん安いものが変わる（8日499バーツのAIS・True、NomadのeSIMと比べ直す）
 - **1/5昼（Ubigiと同じ回）：NordVPN・Surfsharkの料金が変わっていないかを公式で見る**。Surfsharkの期間限定の残り時間が、表示どおりなら1/4 17:00ごろに終わる（延長や次のセールもありうる）。2年・1年・1か月の3つとも見る。変わっていたら、次の場所を公式の値と確認日に直す：
   - 共通の比較表・ボタン：`src/lib/affiliates.ts`（NordVPN「月額$2.99〜」、Surfshark「月額$2.09〜」と、ボタンの文2つ）
   - ドルの料金が本文にある記事14本：`/china/` line-vpn・net-guide・short-trip・vpn-comparison・youtube-chiebukuro・nordvpn-trouble（Surfsharkだけ）・kabeneko-vs-nordvpn（NordVPNだけ）・expat-net-chiebukuro（「2.99ドル」の書き方なので `$` の検索では出ない。54行の1年あたり約35.88ドルも計算し直す）、`/thailand/net-guide`、`/uae/net-guide`、`/guide/` hotel-wifi-safety・kabeneko-review・surfshark-setup・nordvpn-setup（NordVPNだけ）
